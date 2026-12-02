@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self Assessment Tax Calculator 2025-26 (UK, self-employed, free)</title>
+<meta name="description" content="Free UK self-employed tax calculator for the 2025-26 tax return due 31 January 2027. Estimate your income tax, Class 4 National Insurance and payments on account. England, Wales, NI and Scotland.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/self-assessment-calculator.html">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.field{margin-bottom:14px}
+.money{position:relative}
+.money:before{content:"£";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.money input{padding-left:26px}
+table.sum{width:100%;border-collapse:collapse;font-size:15px}
+table.sum td{padding:7px 0;border-bottom:1px solid var(--line)}
+table.sum td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+table.sum tr.total td{border-bottom:0;font-size:17px}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
+.radio{display:flex;gap:16px;flex-wrap:wrap}
+.radio label{font-weight:500;display:flex;align-items:center;gap:6px;margin:0}
+.radio input{width:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="money-leak-finder.html">Money</a><a href="self-assessment-calculator.html">Tax</a><a href="daily-plan-maker.html">Daily plan</a></nav></header>
+
+<h1>Self Assessment tax calculator 2025-26</h1>
+<p class="lede">For sole traders and the self-employed in the UK. See roughly how much income tax and National Insurance you'll owe on your 2025-26 tax return, and what you need to pay by 31 January 2027. Nothing you type leaves your device.</p>
+
+<div class="card">
+  <h2>1. Your business</h2>
+  <p class="hint" style="margin-top:-6px">Tax year 6 April 2025 to 5 April 2026.</p>
+  <div class="two">
+    <div class="field"><label for="turn">Turnover <span class="hint">(all money in)</span></label><div class="money"><input id="turn" type="number" min="0" step="1" inputmode="decimal" value="28000"></div></div>
+    <div class="field"><label for="exp">Allowable expenses</label><div class="money"><input id="exp" type="number" min="0" step="1" inputmode="decimal" value="4500"></div></div>
+  </div>
+  <div class="field">
+    <label><input type="checkbox" id="ta" style="width:auto;margin-right:6px">Use the £1,000 trading allowance instead of expenses</label>
+    <p class="hint" style="margin:4px 0 0">You can claim one or the other, not both. Tick this only if your expenses are under £1,000.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h2>2. Anything else</h2>
+  <div class="two">
+    <div class="field"><label for="emp">Salary from a job <span class="hint">(before tax, if you also work for an employer)</span></label><div class="money"><input id="emp" type="number" min="0" step="1" inputmode="decimal" value="0"></div></div>
+    <div class="field"><label for="poa">Payments on account you've already made for 2025-26 <span class="hint">(Jan and Jul 2026)</span></label><div class="money"><input id="poa" type="number" min="0" step="1" inputmode="decimal" value="0"></div></div>
+  </div>
+  <div class="field">
+    <label>Where do you live?</label>
+    <div class="radio"><label><input type="radio" name="where" value="ruk" checked>England, Wales or Northern Ireland</label><label><input type="radio" name="where" value="sco">Scotland</label></div>
+  </div>
+</div>
+
+<div class="card" aria-live="polite">
+  <h2>3. Your estimate</h2>
+  <p style="margin:0">Tax and National Insurance on your 2025-26 self-employed profit</p>
+  <div class="big" id="bill">£0</div>
+  <table class="sum">
+    <tr><td>Taxable profit</td><td id="profit">£0</td></tr>
+    <tr><td>Income tax on your profit</td><td id="it">£0</td></tr>
+    <tr><td>Class 4 National Insurance</td><td id="c4">£0</td></tr>
+    <tr><td>Less payments on account already made</td><td id="paid">£0</td></tr>
+    <tr><td>Balancing payment</td><td id="bal">£0</td></tr>
+    <tr><td>First payment on account for 2026-27 <span class="hint" id="poaWhy"></span></td><td id="poa1">£0</td></tr>
+    <tr class="total"><td><b>To pay by 31 January 2027</b></td><td id="jan">£0</td></tr>
+    <tr><td>Second payment on account, due 31 July 2027</td><td id="jul">£0</td></tr>
+  </table>
+  <p class="hint" style="margin-bottom:0">Put aside about <b id="pct">0%</b> of your profit for tax and NI.</p>
+  <div class="note" id="msg"></div>
+</div>
+
+<div class="cta">
+  <img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1k8am9gfj146ojr41hgkf6r15gf1e.png" alt="UK Self-Employed Tax Tracker 2025-26 spreadsheet cover">
+  <div>
+    <h3>Get your real figures: UK Self-Employed Tax Tracker 2025-26</h3>
+    <p>An Excel and Google Sheets spreadsheet for sole traders. Log income, expenses and mileage through the year, and it fills in the SA103S boxes for your tax return and keeps a running tax and NI estimate. £7, instant download.</p>
+    <a class="btn" href="https://payhip.com/b/tSE5I">See the Tax Tracker</a>
+  </div>
+</div>
+
+<div class="card" style="margin-top:18px">
+  <h2>Self Assessment 2025-26: the key facts</h2>
+  <details open><summary>When is the deadline?</summary><p>Your 2025-26 online tax return and any tax you owe are due by <b>31 January 2027</b>. If you file late, HMRC charges a £100 penalty straight away, even if you owe no tax. Paper returns were due by 31 October 2026.</p></details>
+  <details><summary>What are payments on account?</summary><p>If your Self Assessment bill is £1,000 or more, HMRC usually asks you to pay towards next year's bill in advance. Each payment is half of this year's bill, due on 31 January and 31 July. You don't make them if your bill is under £1,000, or if more than 80% of your tax was already taken through PAYE. That's why your first January bill can feel so big: it's this year's tax plus half of next year's.</p></details>
+  <details><summary>Trading allowance or expenses?</summary><p>You can take £1,000 off your turnover tax-free with the trading allowance, or claim your actual allowable expenses, but not both. If your expenses are more than £1,000, claiming them saves you more. If your turnover is £1,000 or less, you may not need to file a return for it at all.</p></details>
+  <details><summary>What are the 2025-26 rates?</summary><p>Personal allowance £12,570, reduced by £1 for every £2 of income over £100,000. In England, Wales and Northern Ireland: 20% basic rate up to £50,270, 40% higher rate up to £125,140, and 45% above that. Scotland has six bands, from 19% to 48%. Class 4 National Insurance is 6% on profits between £12,570 and £50,270 and 2% above that. Class 2 is no longer charged, but you can pay it voluntarily (£3.50 a week) if your profit is under £6,845, to protect your State Pension.</p></details>
+  <details><summary>What mileage can I claim?</summary><p>For 2025-26, cars and vans: 45p a mile for the first 10,000 business miles and 25p after that. Motorcycles: 24p a mile. If you claim mileage, you can't also claim fuel or running costs for that vehicle.</p></details>
+</div>
+
+<footer>A rough estimate for planning, not tax advice. It assumes all your income is self-employed profit or a salary taxed through PAYE, with no savings, dividends, student loan, pension contributions, Gift Aid or High Income Child Benefit Charge. Check your figures on <a href="https://www.gov.uk/self-assessment-tax-returns" rel="noopener">GOV.UK</a>, and use HMRC's own calculation when you file.</footer>
+</div>
+
+<script>
+var PA=12570, TAPER=100000;
+var BANDS={ruk:[[37700,.20],[125140,.40],[Infinity,.45]],
+  sco:[[2827,.19],[14921,.20],[31092,.21],[62430,.42],[125140,.45],[Infinity,.48]]};
+function num(id){var v=parseFloat(document.getElementById(id).value);return v>0?v:0;}
+function gbp(n){return "£"+Math.round(n).toLocaleString("en-GB");}
+function tax(income,where){
+  var pa=Math.max(0,PA-Math.max(0,income-TAPER)/2);
+  var taxable=Math.max(0,income-pa), t=0, lo=0;
+  BANDS[where].forEach(function(b){var hi=b[0];if(taxable>lo){t+=(Math.min(taxable,hi)-lo)*b[1];}lo=hi;});
+  return t;
+}
+function calc(){
+  var where=document.querySelector('input[name=where]:checked').value;
+  var turn=num("turn"), ta=document.getElementById("ta").checked;
+  document.getElementById("exp").disabled=ta;
+  var exp=ta?Math.min(1000,turn):num("exp");
+  var profit=Math.max(0,turn-exp), emp=num("emp"), paid=num("poa");
+  var it=tax(profit+emp,where)-tax(emp,where);
+  var c4=Math.max(0,Math.min(profit,50270)-12570)*.06+Math.max(0,profit-50270)*.02;
+  var bill=it+c4, bal=bill-paid;
+  var totalTax=tax(profit+emp,where)+c4, payeShare=totalTax>0?tax(emp,where)/totalTax:0;
+  var needPoa=bill>=1000 && payeShare<=0.8;
+  var poa1=needPoa?bill/2:0;
+  var jan=Math.max(0,bal+poa1);
+  document.getElementById("profit").textContent=gbp(profit);
+  document.getElementById("it").textContent=gbp(it);
+  document.getElementById("c4").textContent=gbp(c4);
+  document.getElementById("paid").textContent=paid?"−"+gbp(paid):"£0";
+  document.getElementById("bal").textContent=bal<0?"−"+gbp(-bal)+" (refund or credit)":gbp(bal);
+  document.getElementById("poa1").textContent=gbp(poa1);
+  document.getElementById("poaWhy").textContent=needPoa?"(half this year's bill)":(bill<1000?"(not needed: bill under £1,000)":"(not needed: most tax paid through PAYE)");
+  document.getElementById("jan").textContent=gbp(jan);
+  document.getElementById("jul").textContent=gbp(poa1);
+  document.getElementById("bill").textContent=gbp(bill);
+  document.getElementById("pct").textContent=profit?Math.round(bill/profit*100)+"%":"0%";
+  var m=[];
+  if(turn<=1000) m.push("With turnover of £1,000 or less, the trading allowance may mean you don't need to report this income at all.");
+  else if(!ta && exp<1000 && bill>0) m.push("Your expenses are under £1,000, so the £1,000 trading allowance would lower your bill. Tick the box above to compare.");
+  if(needPoa && paid===0) m.push("Your first January is the big one: you pay this year's bill plus half of next year's in advance. Then again in July.");
+  if(profit+emp>100000) m.push("Over £100,000, your personal allowance shrinks, so the effective rate on that slice is much higher.");
+  if(profit<6845 && profit>0) m.push("Your profit is under £6,845, so you could pay voluntary Class 2 NI (£3.50 a week) to keep building your State Pension.");
+  if(!m.length) m.push("Keep a running total of income and expenses through the year so January has no surprises.");
+  document.getElementById("msg").textContent=m.join(" ");
+}
+document.querySelectorAll("input").forEach(function(i){i.addEventListener("input",calc);i.addEventListener("change",calc);});
+calc();
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"When is the 2025-26 Self Assessment deadline?","acceptedAnswer":{"@type":"Answer","text":"Online tax returns for 2025-26 and any tax owed are due by 31 January 2027. Late filing gets an immediate £100 penalty."}},
+{"@type":"Question","name":"What are payments on account?","acceptedAnswer":{"@type":"Answer","text":"If your Self Assessment bill is £1,000 or more, HMRC usually asks for two advance payments towards next year's bill, each half of this year's bill, due 31 January and 31 July. They are not needed if more than 80% of your tax was paid through PAYE."}},
+{"@type":"Question","name":"What is Class 4 National Insurance for 2025-26?","acceptedAnswer":{"@type":"Answer","text":"6% on profits between £12,570 and £50,270, and 2% on profits above £50,270."}}
+]}
+</script>
+</body>
+</html>
