@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Self-Employed Expenses Checklist UK 2025-26 (free, with totals)</title>
+<meta name="description" content="Free UK checklist of allowable expenses for sole traders, for the 2025-26 tax return due 31 January 2027. Tick what you spent, add the amounts and get your total. Includes mileage and working from home flat rates.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/self-employed-expenses-checklist.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.exp{display:grid;grid-template-columns:28px 1fr 120px;gap:8px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}
+.exp input[type=checkbox]{width:20px;height:20px;margin-top:3px}
+.exp small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.exp .amt{position:relative}
+.exp .amt:before{content:"£";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.exp .amt input{padding-left:22px}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-top:14px}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.calc{grid-template-columns:1fr}.exp{grid-template-columns:24px 1fr 96px}}
+@media print{.noprint{display:none}.exp{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site noprint"><a class="brand" href="index.html">Calm Tools</a><nav><a href="self-assessment-calculator.html">Tax</a><a href="money-leak-finder.html">Money</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>Self-employed expenses checklist (UK, 2025-26)</h1>
+<p class="lede">Every pound of allowable expenses comes off your profit before tax. Go down the list, tick what you paid for between 6 April 2025 and 5 April 2026, and add the amounts. Your total is worked out as you type, saved on this device only, and you can print it.</p>
+
+<div class="card">
+<h2>Mileage and working from home</h2>
+<p>If you use simplified expenses, work these out here and they're added to your total.</p>
+<div class="calc">
+  <div><label for="miles">Business miles driven by car or van</label><input id="miles" type="number" min="0" inputmode="decimal" placeholder="0"><small id="milesOut" style="color:var(--soft)">45p a mile for the first 10,000, then 25p</small></div>
+  <div><label for="homeBand">Hours you worked from home each month</label>
+  <select id="homeBand"><option value="0">Not using the flat rate</option><option value="10">25 to 50 hours a month (£10)</option><option value="18">51 to 100 hours a month (£18)</option><option value="26">101 hours or more a month (£26)</option></select>
+  <label for="months" style="margin-top:8px">Number of months</label><input id="months" type="number" min="0" max="12" placeholder="0"><small id="homeOut" style="color:var(--soft)"></small></div>
+</div>
+<div class="note">If you claim mileage, don't also claim fuel, insurance, repairs or road tax for that vehicle below. You can't use mileage for a vehicle you've already claimed capital allowances on, and once you use it you stick with it for that vehicle. Parking still goes under Travel. The working from home flat rate doesn't cover phone or internet: claim those under Office.</div>
+<div class="note" id="warn" style="display:none;background:#fdf0dc"></div>
+</div>
+
+<div class="card" id="list"></div>
+
+<div class="card">
+<div class="total"><span>Your allowable expenses (ticked rows)</span><span id="grand">£0.00</span></div>
+<p style="font-size:14px;color:var(--soft);margin-top:6px">If your turnover is under £90,000 you can enter this as one total figure on the short self-employment pages (SA103S).</p>
+<p class="noprint"><button class="btn" onclick="window.print()">Print my checklist</button> <button class="btn" style="background:var(--tint);color:inherit" onclick="if(confirm('Clear everything?')){localStorage.removeItem('cpsExp');location.reload()}">Clear</button></p>
+</div>
+
+<div class="card noprint">
+<h2>Not usually allowed</h2>
+<p>Everyday clothes (even if you only wear them for work), travel between home and a permanent workplace, your own lunches on a normal working day, entertaining clients, parking or speeding fines, and the personal share of anything you also use privately.</p>
+<h2>Small expenses? Compare the trading allowance</h2>
+<p>Instead of claiming expenses you can take a flat £1,000 trading allowance. You can't claim both. It's only worth it if your allowable expenses come to less than £1,000, and if your turnover is £1,000 or less it covers you completely.</p>
+</div>
+
+<div class="card noprint">
+<h3>Keep track all year without the January panic</h3>
+<p>The UK Self-Employed Tax Tracker 2025-26 is an Excel and Google Sheets spreadsheet. Log income, expenses and mileage as you go, and it fills in your SA103S boxes and keeps a running tax and NI estimate. £7, instant download.</p>
+<a class="btn" href="https://payhip.com/b/tSE5I">See the Tax Tracker</a>
+<p style="margin-top:14px">Next step: <a href="self-assessment-calculator.html">estimate your tax bill with the free calculator</a>.</p>
+</div>
+
+<footer>A checklist for planning, not tax advice. Rules can change, so check <a href="https://www.gov.uk/expenses-if-youre-self-employed" rel="noopener">GOV.UK: expenses if you're self-employed</a> before you file. Nothing you type leaves your device.</footer>
+</div>
+<script>
+const items=[
+["Office, phone and stationery","Phone and broadband bills (business share), printer ink, postage, software and app subscriptions"],
+["Stock and materials","Goods you resell and raw materials you use to make things or do the job"],
+["Tools and equipment","Tools, laptop or computer used for the business (most small businesses can claim the full cost in the year you buy; not cars: those go through capital allowances)"],
+["Repairs and maintenance","Repairs to business equipment, tools and premises"],
+["Equipment hire or leasing","Hiring or leasing tools, machines or equipment for the business"],
+["Vehicle costs","Fuel, insurance, repairs, servicing, road tax, business share only. Skip if you claim mileage above"],
+["Travel","Train, bus and taxi fares, parking, hotel stays and meals on overnight business trips"],
+["Business premises","Rent, business rates, heating, lighting and insurance for a unit, shop or office"],
+["Use of home (actual costs)","Business share of heating, electricity and so on. Skip if you use the flat rate above"],
+["Clothing","Uniforms, protective clothing and costumes needed for the job"],
+["Staff and subcontractors","Wages, employer's NI, pension contributions and payments to subcontractors"],
+["Advertising and marketing","Website, adverts, business cards, flyers and listing fees"],
+["Bank and payment fees","Business account charges, card reader and PayPal fees, interest on business loans"],
+["Insurance","Public liability, professional indemnity and other business insurance"],
+["Accountancy and legal fees","Accountant, bookkeeping software and legal advice for the business"],
+["Training","Courses that update skills you already use in the business"],
+["Professional memberships","Subscriptions to trade bodies and professional organisations"],
+["Licences and registrations","Trade licences and registration fees you need to trade"]
+];
+const st=JSON.parse(localStorage.getItem('cpsExp')||'{}');
+const L=document.getElementById('list');
+L.innerHTML='<h2>Allowable expenses</h2>'+items.map((it,i)=>`<div class="exp"><input type="checkbox" id="c${i}" aria-label="${it[0]}"><label for="c${i}" style="margin:0;font-weight:600">${it[0]}<small>${it[1]}</small></label><div class="amt"><input id="a${i}" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for ${it[0]}" placeholder="0.00"></div></div>`).join('');
+const ids=['miles','homeBand','months'].concat(items.flatMap((_,i)=>['c'+i,'a'+i]));
+items.forEach((_,i)=>document.getElementById('a'+i).addEventListener('input',e=>{if(+e.target.value>0)document.getElementById('c'+i).checked=true}));
+ids.forEach(id=>{const e=document.getElementById(id);if(st[id]!==undefined){e.type==='checkbox'?e.checked=st[id]:e.value=st[id]}e.addEventListener('input',calc);e.addEventListener('change',calc)});
+const f=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){
+ const s={};ids.forEach(id=>{const e=document.getElementById(id);s[id]=e.type==='checkbox'?e.checked:e.value});localStorage.setItem('cpsExp',JSON.stringify(s));
+ const m=Math.max(0,+s.miles||0),mil=Math.min(m,10000)*0.45+Math.max(m-10000,0)*0.25;
+ document.getElementById('milesOut').textContent=m?`Mileage claim: ${f(mil)}`:'45p a mile for the first 10,000, then 25p';
+ const h=(+s.homeBand||0)*Math.min(12,Math.max(0,+s.months||0));
+ document.getElementById('homeOut').textContent=h?`Working from home claim: ${f(h)}`:'';
+ let t=mil+h;items.forEach((_,i)=>{const a=Math.max(0,+s['a'+i]||0);if(s['c'+i])t+=a});
+ const vi=items.findIndex(x=>x[0]==='Vehicle costs'),hi=items.findIndex(x=>x[0].startsWith('Use of home'));const w=[];
+ if(m&&s['c'+vi]&&(+s['a'+vi]>0))w.push('You\'ve entered mileage and vehicle costs. Use one method per vehicle.');
+ if(h&&s['c'+hi]&&(+s['a'+hi]>0))w.push('You\'ve entered the working from home flat rate and actual use of home costs. Pick one.');
+ const W=document.getElementById('warn');W.style.display=w.length?'block':'none';W.textContent=w.join(' ');
+ document.getElementById('grand').textContent=f(t);
+}
+calc();
+</script>
+</body>
+</html>
