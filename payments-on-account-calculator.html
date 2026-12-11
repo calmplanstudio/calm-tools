@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payments on Account Calculator UK: What You Pay in January and July</title>
+<meta name="description" content="Free UK payments on account calculator. Enter your 2025-26 Self Assessment bill and see what's due on 31 January 2027 and 31 July 2027, including your first year of payments on account.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/payments-on-account-calculator.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.money{position:relative}
+.money:before{content:"£";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.money input{padding-left:26px}
+.field{margin-bottom:14px}
+table.sum{width:100%;border-collapse:collapse;font-size:15px}
+table.sum td{padding:8px 0;border-bottom:1px solid var(--line)}
+table.sum td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+table.sum tr.total td{border-bottom:0;font-size:17px}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="self-assessment-calculator.html">Tax</a><a href="self-employed-expenses-checklist.html">Expenses</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>Payments on account calculator</h1>
+<p class="lede">Your first Self Assessment bill can be bigger than you expect, because HMRC may also ask for an advance towards next year's tax, equal to half this year's bill. Enter your figures to see what's due on 31 January 2027 and 31 July 2027.</p>
+
+<div class="card">
+<div class="field"><label for="bill">Tax still to pay through Self Assessment for 2025-26 (income tax and Class 4 NI, after PAYE, before payments on account)</label><div class="money"><input id="bill" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+<div class="field"><label for="paye">Income tax already taken at source for 2025-26 (PAYE, for example)</label><div class="money"><input id="paye" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+<div class="field"><label for="paid">Payments on account you already made for 2025-26 (0 if this is your first year)</label><div class="money"><input id="paid" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+<p style="font-size:14px;color:var(--soft)">Don't know your bill yet? <a href="self-assessment-calculator.html">Estimate it with the free tax calculator</a>.</p>
+</div>
+
+<div class="card">
+<h2>What you'll pay</h2>
+<table class="sum">
+<tr><td>Balancing payment for 2025-26</td><td id="bal">£0.00</td></tr>
+<tr><td>First payment on account for 2026-27</td><td id="poa1">£0.00</td></tr>
+<tr class="total"><td>Due 31 January 2027</td><td id="jan">£0.00</td></tr>
+<tr class="total"><td>Second payment on account, due 31 July 2027</td><td id="jul">£0.00</td></tr>
+</table>
+<div class="note" id="why"></div>
+</div>
+
+<div class="card">
+<h2>How payments on account work</h2>
+<details open><summary>Who has to make them</summary><p>You make payments on account if your last Self Assessment bill was £1,000 or more, unless more than 80% of all the tax you owed was already taken at source, for example through PAYE.</p></details>
+<details><summary>How much they are</summary><p>Each payment is half of your last tax bill (income tax and Class 4 National Insurance). The first is due on 31 January, the second on 31 July. Class 2 National Insurance, capital gains tax and student loan repayments are never included.</p></details>
+<details><summary>Why the first year hurts</summary><p>In your first year you pay the whole of last year's bill plus half of it again as your first payment on account, all on 31 January. That's 150% of your bill in one go.</p></details>
+<details><summary>If you'll earn less next year</summary><p>You can ask HMRC to reduce your payments on account, online or with form SA303. If you reduce them too far you'll pay interest on the shortfall.</p></details>
+</div>
+
+<div class="card">
+<h3>Know your numbers all year, not just in January</h3>
+<p>The UK Self-Employed Tax Tracker 2025-26 is an Excel and Google Sheets spreadsheet. Log income and expenses as you go, and it fills in your SA103S boxes, estimates your tax and NI, and works out your payments on account. £7, instant download.</p>
+<a class="btn" href="https://payhip.com/b/tSE5I">See the Tax Tracker</a>
+<p style="margin-top:14px">Next: <a href="self-employed-expenses-checklist.html">make sure you've claimed every expense</a>.</p>
+</div>
+
+<footer>A rough guide for planning, not tax advice. Check <a href="https://www.gov.uk/understand-self-assessment-bill/payments-on-account" rel="noopener">GOV.UK: payments on account</a> and use HMRC's own figures when you pay. Nothing you type leaves your device.</footer>
+</div>
+<script>
+const g=id=>Math.max(0,+document.getElementById(id).value||0);
+const f=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const K='cpsPoa';const S=JSON.parse(localStorage.getItem(K)||'{}');
+['bill','paye','paid'].forEach(id=>{const e=document.getElementById(id);if(S[id]!==undefined)e.value=S[id];e.addEventListener('input',calc)});
+function calc(){
+ const bill=g('bill'),paye=g('paye'),paid=g('paid');
+ localStorage.setItem(K,JSON.stringify({bill:document.getElementById('bill').value,paye:document.getElementById('paye').value,paid:document.getElementById('paid').value}));
+ const total=bill+paye;const needed=bill>=1000&&!(total>0&&paye/total>0.8);
+ const half=needed?Math.round(bill*50)/100:0;
+ const bal=bill-paid;
+ document.getElementById('bal').textContent=bal<0?'-'+f(-bal)+' (refund or credit)':f(bal);
+ document.getElementById('poa1').textContent=f(half);
+ document.getElementById('jan').textContent=f(Math.max(0,bal)+half);
+ document.getElementById('jul').textContent=f(half);
+ const w=document.getElementById('why');
+ if(!bill){w.textContent='Enter your tax bill to see your payments.';return}
+ w.textContent=needed?`Your bill is £1,000 or more and 80% or less of your tax was taken at source, so HMRC will usually ask for two payments on account of ${f(half)} each towards 2026-27.`:(bill<1000?'Your bill is under £1,000, so you won\'t usually need to make payments on account.':'More than 80% of your tax was taken at source, so you won\'t usually need to make payments on account.');
+}
+calc();
+</script>
+</body>
+</html>
