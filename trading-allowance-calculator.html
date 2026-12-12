@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trading Allowance Calculator UK: £1,000 Allowance or Actual Expenses?</title>
+<meta name="description" content="Free UK trading allowance calculator. See if the £1,000 trading allowance or your actual expenses gives you the lower taxable profit, and whether you need to tell HMRC.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/trading-allowance-calculator.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.money{position:relative}
+.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px}
+.check input{margin-top:4px;width:auto}
+.money:before{content:"£";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.money input{padding-left:26px}
+.field{margin-bottom:14px}
+table.sum{width:100%;border-collapse:collapse;font-size:15px}
+table.sum td{padding:8px 0;border-bottom:1px solid var(--line)}
+table.sum td:last-child{text-align:right;font-weight:600;white-space:nowrap}
+table.sum tr.total td{border-bottom:0;font-size:17px}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="self-assessment-calculator.html">Tax</a><a href="self-employed-expenses-checklist.html">Expenses</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>Trading allowance calculator</h1>
+<p style="margin:-6px 0 10px;color:var(--soft);font-size:14px">For 2025-26 and 2026-27: the allowance is £1,000 in both years.</p>
+<p class="lede">If you earn from self-employment or a side hustle, you can take £1,000 off your income instead of claiming your actual expenses. Enter your figures to see which gives you the lower taxable profit, and whether you need to tell HMRC.</p>
+
+<div class="card">
+<div class="field"><label for="inc">Gross trading income for the tax year (everything you were paid, before expenses)</label><div class="money"><input id="inc" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+<div class="field"><label for="exp">Your actual allowable expenses for the same year</label><div class="money"><input id="exp" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+<p style="font-size:14px;color:var(--soft);margin-top:0">Not sure? <a href="self-employed-expenses-checklist.html">Add them up with the free expenses checklist</a>.</p>
+<p style="margin:14px 0 4px;font-weight:600">Does any of your trading income come from:</p>
+<label class="check"><input type="checkbox" id="x1"> a company you, or someone connected to you, owns or controls?</label>
+<label class="check"><input type="checkbox" id="x2"> a partnership where you, or someone connected to you, is a partner?</label>
+<label class="check"><input type="checkbox" id="x3"> your employer, or your spouse's or civil partner's employer?</label>
+</div>
+
+<div class="card">
+<h2>Your result</h2>
+<table class="sum">
+<tr><td>Taxable profit using the £1,000 allowance</td><td id="pa">£0.00</td></tr>
+<tr><td>Taxable profit using your actual expenses</td><td id="pe">£0.00</td></tr>
+<tr class="total"><td id="bestl">Better option</td><td id="best">-</td></tr>
+</table>
+<div class="note" id="why">Enter your income to see your result.</div>
+</div>
+
+<div class="card">
+<h2>How the trading allowance works</h2>
+<details open><summary>Income of £1,000 or less</summary><p>If your gross trading income for the tax year is £1,000 or less, the allowance covers all of it. You usually don't need to tell HMRC or pay tax on it. You may still want to register for Self Assessment, for example to claim a loss or pay voluntary Class 2 National Insurance.</p></details>
+<details><summary>Income over £1,000</summary><p>You must register for Self Assessment and file a return. On the return you choose either to deduct the £1,000 allowance or to deduct your actual expenses. You can't do both, and you can't claim capital allowances as well as the trading allowance.</p></details>
+<details><summary>Who can't use it</summary><p>You can't use the trading allowance in a tax year if you have trading income from a company you or a connected person owns or controls, a partnership where you or a connected person is a partner, or your employer or your spouse's or civil partner's employer.</p></details>
+<details><summary>One allowance, not one per business</summary><p>The £1,000 covers all your trading income added together, even if you have more than one side business. There's a separate £1,000 property allowance for rental income.</p></details>
+</div>
+
+<div class="card noprint">
+<h3>Keep the numbers ready all year</h3>
+<p>The UK Self-Employed Tax Tracker 2025-26 is an Excel and Google Sheets spreadsheet. Log income and expenses as you go, and it checks whether the £1,000 trading allowance beats your expenses, fills in your SA103S boxes and estimates your tax and NI. £7, instant download.</p>
+<a class="btn" href="https://payhip.com/b/tSE5I">See the Tax Tracker</a>
+<p style="margin:10px 0 0;font-size:14px">Use code <b>CALMTOOLS</b> at checkout for 20% off: £5.60 instead of £7.</p>
+<p style="margin-top:14px">Next: <a href="self-assessment-calculator.html">estimate your tax and National Insurance</a>.</p>
+</div>
+
+<footer>A rough guide for planning, not tax advice. Check <a href="https://www.gov.uk/guidance/tax-free-allowances-on-property-and-trading-income" rel="noopener">GOV.UK: tax-free allowances on property and trading income</a>. Nothing you type leaves your device.</footer>
+</div>
+<script>
+const g=id=>Math.max(0,+document.getElementById(id).value||0);
+const f=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const K='cpsTa';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+['inc','exp'].forEach(id=>{const e=document.getElementById(id);if(S[id]!==undefined)e.value=S[id];e.addEventListener('input',calc)});
+['x1','x2','x3'].forEach(id=>{const e=document.getElementById(id);if(S[id])e.checked=true;e.addEventListener('change',calc)});
+function calc(){
+ const inc=g('inc'),exp=g('exp'),ex=['x1','x2','x3'].some(id=>document.getElementById(id).checked);
+ try{localStorage.setItem(K,JSON.stringify({inc:document.getElementById('inc').value,exp:document.getElementById('exp').value,x1:document.getElementById('x1').checked,x2:document.getElementById('x2').checked,x3:document.getElementById('x3').checked}))}catch(e){}
+ const pa=Math.max(0,inc-1000),pe=Math.max(0,inc-exp);
+ const A=document.getElementById('pa'),E=document.getElementById('pe'),B=document.getElementById('best'),w=document.getElementById('why');
+ A.textContent=ex?'Not allowed':f(pa);E.textContent=f(pe);
+ if(!inc){B.textContent='-';w.textContent='Enter your income to see your result.';return}
+ if(ex){B.textContent='Actual expenses';w.textContent='Because some of your trading income comes from one of the sources above, you can\'t use the trading allowance this year. Claim your actual expenses instead.'+(inc>1000?' Your income is over £1,000, so you need to register for Self Assessment.':' You may need to tell HMRC about this income, so check GOV.UK.');return}
+ if(inc<=1000){B.textContent='£1,000 allowance';w.textContent='Your income is £1,000 or less, so the allowance covers all of it. You usually don\'t need to tell HMRC or pay tax on it.'+(exp>inc?' Your expenses are higher than your income (a loss of '+f(exp-inc)+'), so if you want to claim the loss you\'d need to register and use actual expenses instead.':'');return}
+ const diff=Math.abs(pa-pe);
+ if(pa<pe){B.textContent='£1,000 allowance';w.textContent=`The allowance gives you ${f(diff)} less taxable profit than your actual expenses. If this profit falls in the basic-rate band, that's about ${f(diff*0.26)} less Income Tax and Class 4 National Insurance (20% + 6%). It's less if your total income is under £12,570 and more for higher-rate taxpayers. Scottish rates differ. Your income is over £1,000, so you need to register for Self Assessment by 5 October after the end of the tax year.`}
+ else if(pe<pa){B.textContent='Actual expenses';w.textContent=`Your expenses give you ${f(diff)} less taxable profit than the allowance. If this profit falls in the basic-rate band, that's about ${f(diff*0.26)} less Income Tax and Class 4 National Insurance (20% + 6%). It's less if your total income is under £12,570 and more for higher-rate taxpayers. Scottish rates differ. Your income is over £1,000, so you need to register for Self Assessment by 5 October after the end of the tax year.`}
+ else{B.textContent='Either';w.textContent='Both options give the same profit. Your income is over £1,000, so you need to register for Self Assessment.'}
+}
+calc();
+</script>
+</body>
+</html>
