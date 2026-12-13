@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vinted &amp; eBay HMRC Checker: Do I Need to Tell HMRC?</title>
+<meta name="description" content="Free UK checker for Vinted, eBay, Depop and Etsy sellers. See if a platform will report you to HMRC (30 sales or €2,000) and whether you need to tell HMRC.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/vinted-ebay-hmrc-checker.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.field{margin-bottom:14px}
+.prow{display:grid;grid-template-columns:1fr 110px 140px;gap:8px;align-items:center;margin-bottom:8px}
+.prow.head{font-size:13px;color:var(--soft);font-weight:600;margin-bottom:4px}
+.prow .name{font-weight:600;font-size:15px}
+.money{position:relative}
+.money:before{content:"£";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.money input{padding-left:26px}
+.res{font-size:14px;margin:-2px 0 10px;padding:0 2px}
+.res.yes{color:#a4511a;font-weight:600}
+.res.no{color:var(--accent)}
+.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px;font-weight:500}
+.check input{margin-top:4px;width:auto}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:14px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
+@media(max-width:520px){.prow{grid-template-columns:1fr 80px 110px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="self-assessment-calculator.html">Tax</a><a href="trading-allowance-calculator.html">Allowance</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>Vinted &amp; eBay HMRC checker</h1>
+<p class="lede">Selling on Vinted, eBay, Depop or Etsy? Check whether a platform will send your details to HMRC, and whether you actually need to tell HMRC or pay tax. Being reported doesn't mean you owe tax.</p>
+
+<div class="card">
+<h2>1. Will a platform report you?</h2>
+<p style="margin-top:0;font-size:15px">Each platform counts your sales on its own site for the calendar year (January to December). Enter what you've sold on each one this year.</p>
+<div class="prow head"><span>Platform</span><span>Sales</span><span>Money paid to you</span></div>
+<div id="plats"></div>
+<p style="font-size:13px;color:var(--soft);margin:4px 0 0">Use what the platform paid you after its fees. (Section 2 below uses your sales before fees.) Platforms work in euros: €2,000 is about £1,700, so totals near that line are shown as "close".</p>
+</div>
+
+<div class="card">
+<h2>2. Do you need to tell HMRC?</h2>
+<div class="field"><label for="ty">Tax year (6 April to 5 April)</label>
+<select id="ty"><option value="2526">2025-26 (Apr 2025 to Apr 2026)</option><option value="2627" selected>2026-27 (Apr 2026 to Apr 2027)</option></select></div>
+<p style="margin:0 0 4px;font-weight:600">What did you sell?</p>
+<label class="check"><input type="radio" name="kind" value="own"> Only my own used things, like clothes I've worn or a clear-out</label>
+<label class="check"><input type="radio" name="kind" value="trade"> Things I bought to resell, or made to sell (or a mix of both)</label>
+<div class="field" id="incf" style="margin-top:12px"><label for="inc">Money from items you bought to resell or made, in that tax year <span class="hint">(all platforms plus any other side income, before fees and costs; leave out your own used things)</span></label><div class="money"><input id="inc" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+<label class="check"><input type="checkbox" id="big"> I sold a single item, or a set (like a matching collection), for more than £6,000</label>
+<div class="note" id="why">Choose what you sold to see your answer.</div>
+</div>
+
+<div class="card">
+<h2>What the rules mean</h2>
+<details open><summary>When does a platform report you?</summary><p>Since January 2024, sites like Vinted, eBay, Depop and Etsy have to send HMRC details of sellers who make 30 or more sales, or receive more than €2,000 (about £1,700), on that platform in a calendar year. Sellers under both limits aren't reported. The report goes to HMRC early in the next year, and the platform must give you a copy of what it sent, by 31 January.</p></details>
+<details><summary>Reported doesn't mean you owe tax</summary><p>The reporting rules aren't a new tax. Selling your own unwanted things, like clothes you've worn, usually isn't trading, so there's no Income Tax on it even if you're reported. And staying under the limits doesn't mean you can ignore tax: if you're trading, the £1,000 rule below still applies.</p></details>
+<details><summary>When is selling trading?</summary><p>HMRC says you're trading if you buy things to sell on for a profit, or make things to sell, including hobby items like crafts or bakes. Your trading income from all your side businesses is added together.</p></details>
+<details><summary>The £1,000 trading allowance</summary><p>If your trading income for the tax year is £1,000 or less (before costs), you usually don't need to tell HMRC. Over £1,000, you need to register for Self Assessment by 5 October after the tax year ends and file a return. You can then deduct either £1,000 or your actual costs, like stock, fees and postage. <a href="trading-allowance-calculator.html">See which is better</a>. The government plans to raise the allowance, and the point where you must tell HMRC, to £3,000 from 6 April 2027.</p></details>
+<details><summary>Calendar year and tax year are different</summary><p>A platform's report covers January to December, but Income Tax runs from 6 April to 5 April. Use your own records, not the platform's totals, for your tax return.</p></details>
+<details><summary>Items over £6,000</summary><p>Selling a personal item, or a set of items, for more than £6,000 can mean Capital Gains Tax, even if it isn't trading. This is rare for clothes, but it can apply to things like jewellery, watches or art.</p></details>
+</div>
+
+<div class="card noprint">
+<h3>Know your real profit on every item</h3>
+<p>The Vinted &amp; eBay Seller Tax Tracker logs what you paid, what each item sold for, fees, postage and days to sell. It counts each platform's sales against the 30 sales / €2,000 limits, keeps your own clear-out sales apart from your trading, checks the £1,000 allowance and fills in your Self Assessment boxes. Excel and Google Sheets, £7, instant download.</p>
+<a class="btn" href="https://payhip.com/b/zhe1Q">See the Seller Tax Tracker</a>
+<p style="margin-top:14px">Next: <a href="self-assessment-calculator.html">estimate your tax and National Insurance</a>.</p>
+</div>
+
+<footer>A rough guide for planning, not tax advice. Check <a href="https://www.gov.uk/guidance/check-if-you-need-to-tell-hmrc-about-your-income-from-online-platforms" rel="noopener">GOV.UK: income from online platforms</a> and <a href="https://www.gov.uk/guidance/reporting-rules-for-digital-platforms" rel="noopener">reporting rules for digital platforms</a>. Nothing you type leaves your device.</footer>
+</div>
+<script>
+const P=['Vinted','eBay','Depop','Etsy','Other site'];
+const K='cpsHm';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const box=document.getElementById('plats');
+P.forEach((p,i)=>{box.insertAdjacentHTML('beforeend',`<div class="prow"><span class="name">${p}</span><input id="n${i}" type="number" min="0" step="1" inputmode="numeric" placeholder="0" aria-label="${p} sales"><div class="money"><input id="m${i}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" aria-label="${p} money paid to you"></div></div><div class="res" id="r${i}"></div>`)});
+const ids=[...P.flatMap((p,i)=>['n'+i,'m'+i]),'inc','ty'];
+ids.forEach(id=>{const e=document.getElementById(id);if(S[id]!==undefined)e.value=S[id];e.addEventListener('input',calc)});
+const big=document.getElementById('big');if(S.big)big.checked=true;big.addEventListener('change',calc);
+document.querySelectorAll('input[name=kind]').forEach(r=>{if(S.kind===r.value)r.checked=true;r.addEventListener('change',calc)});
+const v=id=>Math.max(0,+document.getElementById(id).value||0);
+const f=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){
+ const st={big:big.checked,kind:(document.querySelector('input[name=kind]:checked')||{}).value};ids.forEach(id=>st[id]=document.getElementById(id).value);
+ try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
+ let anyRep=false;
+ P.forEach((p,i)=>{const n=Math.floor(v('n'+i)),m=v('m'+i),r=document.getElementById('r'+i);
+  if(!n&&!m){r.textContent='';r.className='res';return}
+  if(n>=30||m>1800){anyRep=true;r.className='res yes';r.textContent=`${p} will report you: `+(n>=30?`${n} sales is 30 or more`:`${f(m)} is well over €2,000 (about £1,700)`)+'.'}
+  else if(m>1600){r.className='res yes';r.textContent=`${p}: close to the €2,000 limit (about £1,700). Check the exact figure in euros.`}
+  else{r.className='res no';r.textContent=`${p}: under both limits (${n} of 30 sales so far).`}
+ });
+ const w=document.getElementById('why'),kind=st.kind,inc=v('inc'),y=document.getElementById('ty').value;
+ document.getElementById('incf').style.display=kind==='own'?'none':'';
+ const cgt=big.checked?' You sold something for more than £6,000, so check whether Capital Gains Tax applies (see below).':'';
+ const rep=anyRep?' A platform will still report you, so keep a note of what you sold and that it was your own stuff, in case HMRC asks.':'';
+ const repT=anyRep?' A platform will still report you, so keep records of your sales and costs in case HMRC asks.':'';
+ if(!kind){w.textContent='Choose what you sold to see your answer.';return}
+ if(kind==='own'){w.textContent='Selling your own used things usually isn\'t trading, so you probably don\'t need to tell HMRC or pay Income Tax on these sales.'+rep+cgt;return}
+ if(!inc){w.textContent='Enter the money from items you bought to resell or made.'+cgt;return}
+ if(inc<=1000){w.textContent=`Your trading income of ${f(inc)} is within the £1,000 trading allowance, so you usually don't need to tell HMRC or pay tax on it. If you also sell your own used things, leave those out of this figure.`+repT+cgt;return}
+ const dl=y==='2526'?'The deadline to register for 2025-26 was 5 October 2026, so register now if you haven\'t: HMRC can charge a penalty for telling it late. Then file your return and pay any tax by 31 January 2027.':'Register for Self Assessment by 5 October 2027, then file your return and pay any tax by 31 January 2028.';
+ w.textContent=`Your trading income of ${f(inc)} is over £1,000, so you need to tell HMRC. ${dl} You'll pay tax on your profit: you can deduct either £1,000 or your actual costs (stock, fees, postage), whichever is higher. If you already file a Self Assessment return, you don't need to register again: just add it to your return.`+cgt;
+}
+calc();
+</script>
+</body>
+</html>
