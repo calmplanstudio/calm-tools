@@ -136,6 +136,7 @@ details p,details ul{margin:8px 0 0}
 <div id="lines"></div>
 <button type="button" class="ghost" id="addLine">+ Add a line</button>
 <div class="field" style="margin-top:14px"><label for="discount">Discount <span class="hint">(optional, £ off the total before VAT)</span></label><input id="discount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+<div class="field"><label for="paid">Deposit already paid <span class="hint">(optional, £ taken off the amount due)</span></label><input id="paid" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
 </div>
 
 <div class="card">
@@ -155,7 +156,7 @@ details p,details ul{margin:8px 0 0}
 <button type="button" id="print">Print or save as PDF</button>
 <button type="button" class="ghost" id="next">Start the next invoice</button>
 </div>
-<p class="small" style="margin-top:-6px">To get a PDF, press Print and choose "Save as PDF" as the printer. On a phone, use Print, then Share or Save.</p>
+<p class="small" style="margin-top:-6px">To get a PDF, press Print and choose "Save as PDF" as the printer. On a phone, use Print, then Share or Save. Need to price a job first? Use the <a href="free-quote-template-uk.html">free quote template</a>.</p>
 <div class="inv" id="inv"></div>
 </div>
 
@@ -188,7 +189,7 @@ const TRADES={
  tutor:{label:'Tutor',vat:'ex',kit:['TyjwU','UK Tutor Business Kit','o_1k9cdg3nh12g9fdo4rr1k8g2kk1f.png','Invoice spreadsheet, student enrolment form, tutoring agreement, session records, progress reports for parents and a safeguarding record.'],lines:[['Maths tutoring, 1 hour',4,35]]}
 };
 const K='cpsInvoice';
-const F=['dueDate','yName','yTrading','yAddr','yEmail','yPhone','coNo','coWhere','coOffice','vatNo','cName','cAddr','invNo','invDate','supDate','terms','bName','bSort','bAcc','notes','discount'];
+const F=['dueDate','yName','yTrading','yAddr','yEmail','yPhone','coNo','coWhere','coOffice','vatNo','cName','cAddr','invNo','invDate','supDate','terms','bName','bSort','bAcc','notes','discount','paid'];
 const KEEP=['yName','yTrading','yAddr','yEmail','yPhone','coNo','coWhere','coOffice','vatNo','terms','bName','bSort','bAcc','notes'];
 const $=id=>document.getElementById(id);
 let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
@@ -294,7 +295,9 @@ function render(){
   const net=sub-disc;row('Total excl. VAT',money(net));
   Object.keys(vatBy).sort((a,b)=>(b==='ex'?-1:b)-(a==='ex'?-1:a)).forEach(rate=>{const share=sub?vatBy[rate]/sub:0;const base=Math.round((vatBy[rate]-disc*share)*100)/100;const vv=Math.floor(base*rate+1e-6)/100;if(rate==='ex'){row('VAT-exempt items',money(base));return}vatTotal+=vv;row('VAT at '+rate+'%',money(vv))});
  }
- const total=sub-disc+vatTotal;row('Total due',money(total),'due');inv.appendChild(T);
+ const total=sub-disc+vatTotal,paid=Math.min(total,Math.max(0,num($('paid').value)));
+ if(paid){row(vat?'Total including VAT':'Total',money(total),'due');row('Less deposit paid','−'+money(paid));row('Balance due',money(total-paid),'due')}else row('Total due',money(total),'due');
+ inv.appendChild(T);
  // pay + notes
  const pay=el('div','pay');
  const bank=[v('bName')&&'Account name: '+v('bName'),v('bSort')&&'Sort code: '+v('bSort'),v('bAcc')&&'Account number: '+v('bAcc'),(v('bSort')||v('bAcc'))&&('Reference: '+(v('invNo')||'invoice number'))].filter(Boolean).join('\n');
@@ -333,7 +336,7 @@ $('print').addEventListener('click',()=>window.print());
 $('next').addEventListener('click',()=>{
  const n=$('invNo').value.trim(),m=n.match(/^(.*?)(\d+)(\D*)$/);
  $('invNo').value=m?m[1]+String(+m[2]+1).padStart(m[2].length,'0')+m[3]:n;
- ['cName','cAddr','discount'].forEach(id=>$(id).value='');
+ ['cName','cAddr','discount','paid'].forEach(id=>$(id).value='');
  $('invDate').value=today();$('supDate').value=today();
  lines=[{d:'',q:1,p:'',v:20}];drawLines();render();window.scrollTo({top:$('cName').closest('.card').offsetTop-10,behavior:'smooth'});
 });
