@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>50/30/20 Budget Calculator UK: Free and Instant</title>
-<meta name="description" content="Free UK 50/30/20 budget calculator. Enter your monthly take-home pay to see how much to spend on needs, wants and savings or debt, and compare it with what you spend now.">
+<title>50/30/20 Budget Calculator UK: Weekly, Fortnightly or Monthly Pay</title>
+<meta name="description" content="Free UK 50/30/20 budget calculator for weekly, fortnightly (biweekly), 4-weekly or monthly pay. See what to spend on needs, wants and savings or debt.">
 <link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/budget-calculator-50-30-20.html">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
@@ -14,24 +14,28 @@
 <div class="wrap">
 <header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="money-leak-finder.html">Money</a><a href="self-assessment-calculator.html">Tax</a><a href="daily-plan-maker.html">Daily plan</a></nav></header>
 <h1>50/30/20 budget calculator (UK)</h1>
-<p class="lede">The 50/30/20 rule splits your take-home pay three ways: half for needs, 30% for wants and 20% for savings or paying off debt. Type in your monthly pay to see your numbers. Nothing you type leaves your device.</p>
+<p class="lede">The 50/30/20 rule splits your take-home pay three ways: half for needs, 30% for wants and 20% for savings or paying off debt. Type in your pay, weekly, fortnightly, 4-weekly or monthly, to see your numbers. Nothing you type leaves your device.</p>
 
 <div class="card">
-  <h2>1. Your monthly take-home pay</h2>
-  <label for="pay">Pay after tax, National Insurance, pension and student loan <span class="hint">(the amount that lands in your account)</span></label>
+  <h2>1. Your take-home pay</h2>
+  <label for="freq">How often are you paid?</label>
+  <select id="freq" style="margin-bottom:12px"><option value="12">Monthly</option><option value="13">Every 4 weeks</option><option value="26">Fortnightly (every 2 weeks, biweekly)</option><option value="52">Weekly</option></select>
+  <label for="pay">Pay after tax, National Insurance, pension and student loan, each time you're paid <span class="hint">(the amount that lands in your account)</span></label>
   <input id="pay" type="number" inputmode="decimal" min="0" step="10" value="2000">
-  <label for="other" style="margin-top:12px">Any other regular income <span class="hint">(optional, e.g. Universal Credit, Child Benefit, side income)</span></label>
+  <label for="other" style="margin-top:12px">Other regular income per month <span class="hint">(optional, e.g. Universal Credit, Child Benefit, side income)</span></label>
   <input id="other" type="number" inputmode="decimal" min="0" step="10" value="0">
 </div>
 
 <div class="card">
-  <h2>2. Your 50/30/20 budget</h2>
+  <h2>2. Your monthly 50/30/20 budget</h2>
   <div class="stats">
     <div class="stat"><span>Needs (50%)</span><b id="n">£1,000</b><span>Rent or mortgage, bills, council tax, food shop, travel, minimum debt payments</span></div>
     <div class="stat"><span>Wants (30%)</span><b id="w">£600</b><span>Eating out, takeaways, subscriptions, clothes, hobbies, holidays</span></div>
     <div class="stat"><span>Savings and debt (20%)</span><b id="s">£400</b><span>Emergency fund, savings goals, overpaying debts</span></div>
   </div>
-  <p class="hint" style="margin-top:12px">Per week that's about <b id="wk"></b> for wants and <b id="wks"></b> to savings.</p>
+  <p class="hint" id="wkline" style="margin-top:12px">Per week that's about <b id="wk"></b> for wants and <b id="wks"></b> to savings.</p>
+  <p class="hint" id="perpay" aria-live="polite" style="margin-top:6px"></p>
+  <p class="hint" id="note13" style="margin-top:6px;display:none"><span id="n13">Paid every 4 weeks? You get 13 pay days a year, so one month in the year has two.</span> These monthly figures spread every pay day evenly across the year.</p>
 </div>
 
 <div class="card">
@@ -81,7 +85,12 @@
     return "<p>"+name+": "+gbp(now)+" vs "+gbp(target)+". "+(d<=0?'<span class="ok">Within budget.</span>':'<span class="over">'+gbp(d)+' a month over.</span>')+"</p>";
   }
   function draw(){
-    var t=v("pay")+v("other"),n=t*.5,w=t*.3,s=t*.2;
+    var fq=+document.getElementById("freq").value,t=v("pay")*fq/12+v("other"),n=t*.5,w=t*.3,s=t*.2;
+    var pp=v("pay"),nm={13:"4-weekly",26:"fortnightly",52:"weekly"}[fq];
+    document.getElementById("perpay").innerHTML=nm?"From each "+nm+" pay day: <b>"+gbp(pp*.5)+"</b> needs, <b>"+gbp(pp*.3)+"</b> wants and <b>"+gbp(pp*.2)+"</b> savings or debt.":"";
+    var nt={13:"Paid every 4 weeks? You get 13 pay days a year, so one month in the year has two.",26:"Paid fortnightly? You get 26 pay days a year, so two months in the year have three.",52:"Paid weekly? You get 52 pay days a year, so four months in the year have five."}[fq];
+    document.getElementById("note13").style.display=nt?"":"none";if(nt)document.getElementById("n13").textContent=nt;
+    document.getElementById("wkline").style.display=fq===52?"none":"";
     document.getElementById("n").textContent=gbp(n);
     document.getElementById("w").textContent=gbp(w);
     document.getElementById("s").textContent=gbp(s);
@@ -94,7 +103,8 @@
     if(cn!==""&&cw!==""&&cs!==""){var left=t-v("cn")-v("cw")-v("cs");out+="<p class='hint'>"+(left>=0?gbp(left)+" a month isn't assigned yet. Give it a job, such as savings.":"You're spending "+gbp(-left)+" a month more than comes in.")+"</p>"}
     document.getElementById("cmp").innerHTML=out;
   }
-  document.querySelectorAll("input").forEach(function(i){i.addEventListener("input",draw)});
+  document.querySelectorAll("input,select").forEach(function(i){i.addEventListener("input",draw);i.addEventListener("change",draw)});
+  var pay=document.getElementById("pay"),dflt={12:2000,13:1850,26:925,52:460};document.getElementById("freq").addEventListener("change",function(){var x=+pay.value;if(x===2000||x===1850||x===925||x===460)pay.value=dflt[this.value];draw()});
   draw();
 })();
 </script>
