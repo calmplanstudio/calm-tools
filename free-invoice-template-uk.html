@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Invoice Template UK: Make a Printable Invoice Online (No Sign-up)</title>
+<meta name="description" content="Free UK invoice maker for sole traders and small businesses. Fill it in, then print or save as PDF. VAT optional, bank details, your logo, examples for cleaners, gardeners, dog walkers and more. No sign-up.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/free-invoice-template-uk.html">
+<meta property="og:title" content="Free Invoice Template UK (No Sign-up)">
+<meta property="og:description" content="Make a professional UK invoice in your browser, then print it or save it as a PDF. Nothing you type leaves your device.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calmplanstudio.github.io/calm-tools/free-invoice-template-uk.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.field{margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media (max-width:560px){.two,.three{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:flex-start;margin:6px 0 12px;font-size:15px;font-weight:500}
+.check input{margin-top:4px;width:auto}
+textarea.addr{min-height:76px}
+.lines-head,.line{display:grid;grid-template-columns:1fr 70px 100px 36px;gap:8px;align-items:center}
+.vat .lines-head,.vat .line{grid-template-columns:1fr 60px 90px 96px 36px}
+.lines-head{font-size:12px;font-weight:600;color:var(--soft);margin-bottom:4px}
+.line{margin-bottom:8px}
+.line .x{border:0;background:none;font-size:22px;line-height:1;color:var(--soft);cursor:pointer;padding:6px}
+.vatcol{display:none}.vat .vatcol{display:block}
+.line label.m{margin:0;font-weight:400}.line label.m span{display:none;font-size:12px;color:var(--soft)}
+@media (max-width:560px){.line label.m span{display:block}}
+@media (max-width:560px){
+ .lines-head{display:none}
+ .line,.vat .line{grid-template-columns:1fr 1fr 36px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+ .line .d{grid-column:1/-1}
+ .vat .line{grid-template-columns:1fr 1fr 1fr 36px}
+}
+.trades{display:flex;flex-wrap:wrap;gap:8px}
+.trades button{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500;padding:7px 13px;border-radius:20px;font-size:14px}
+.trades button[aria-pressed="true"]{border-color:var(--accent);background:var(--tint);color:var(--accent);font-weight:600}
+.small{font-size:13px;color:var(--soft)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+/* invoice preview */
+.inv{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.06);max-width:794px;margin:0 auto 18px;padding:36px 40px;font-size:13px;line-height:1.45;color:#1f2a2e}
+.inv .top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.inv .logo{max-width:170px;max-height:80px;display:block;margin-bottom:8px}
+.inv .who b{font-size:16px}
+.inv .title{text-align:right}
+.inv .title h2{font-size:30px;margin:0;letter-spacing:1px;color:var(--accent);text-transform:uppercase}
+.inv .meta{border-collapse:collapse;margin-left:auto;margin-top:6px}
+.inv .meta td{padding:1px 0 1px 14px;text-align:right}
+.inv .meta td:first-child{color:#5d6a6e}
+.inv .to{margin:26px 0 18px}
+.inv .lbl{font-size:10px;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent);font-weight:700;margin-bottom:3px}
+.inv table.items{width:100%;border-collapse:collapse}
+.inv table.items th{font-size:10px;text-transform:uppercase;letter-spacing:.8px;text-align:left;color:#fff;background:var(--accent);padding:6px 8px;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.inv table.items td{border-bottom:1px solid #e3ddd2;padding:8px;vertical-align:top}
+.inv .r{text-align:right;white-space:nowrap}
+.inv table.totals{margin-left:auto;margin-top:10px;border-collapse:collapse;min-width:240px}
+.inv table.totals td{padding:4px 8px}
+.inv table.totals tr.due td{font-size:16px;font-weight:800;border-top:2px solid #1f2a2e;padding-top:8px}
+.inv .pay{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.inv .notes{white-space:pre-wrap}
+.inv .foot{margin-top:28px;padding-top:10px;border-top:1px solid #e3ddd2;font-size:11px;color:#5d6a6e}
+.inv .ph{color:#b9b3a8}
+.inv .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.inv .sh{display:none}
+.missing{background:#fff6e6;border:1px solid #f1d29a;border-radius:10px;padding:10px 14px;font-size:14px;margin:0 0 14px}
+.missing ul{margin:4px 0 0;padding-left:20px}
+@media (max-width:640px){.inv{padding:18px;font-size:11.5px}.inv .title h2{font-size:22px}.inv .pay{grid-template-columns:1fr}.inv .lg{display:none}.inv .sh{display:inline}.inv table.items th,.inv table.items td{padding:6px 5px}.inv .top{gap:10px}.inv .meta td{padding-left:8px;white-space:nowrap}.inv .top{flex-direction:column-reverse}.inv .title{text-align:left;width:100%}.inv .meta{margin-left:0}.inv .meta td{text-align:left}.inv .meta td:first-child{padding-left:0}.inv table.items{font-size:10.5px}.inv table.items th{letter-spacing:0;font-size:9px;padding:5px 4px}.inv table.items th.r{white-space:normal}.inv table.items td{padding:6px 4px}}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+details p,details ul{margin:8px 0 0}
+.kit{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.kit img{width:120px;height:120px;object-fit:cover;border-radius:8px;flex:none}
+.kit div{flex:1;min-width:210px}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff}
+ .wrap>*:not(#preview){display:none!important}
+ #preview>*:not(.inv){display:none!important}
+ .inv{border:0;box-shadow:none;border-radius:0;margin:0;max-width:none;padding:0;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="self-assessment-calculator.html">Tax</a><a href="self-employed-expenses-checklist.html">Expenses</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>Free invoice template (UK)</h1>
+<p class="lede">Fill in your details and the invoice builds itself below. Then print it, or choose "Save as PDF" to email it. No sign-up, no watermark, and nothing you type leaves your device. Your business details are remembered on this device for next time.</p>
+
+<div class="card noprint">
+<h2>1. Your trade <span class="hint">(optional: adds example lines you can edit)</span></h2>
+<div class="trades" id="trades"></div>
+</div>
+
+<div class="card">
+<h2>2. Your business</h2>
+<div class="two">
+<div class="field"><label for="yName">Your full name</label><input id="yName" autocomplete="name"></div>
+<div class="field"><label for="yTrading" id="yTradingL">Business or trading name <span class="hint">(optional)</span></label><input id="yTrading" autocomplete="organization"></div>
+</div>
+<div class="field"><label for="yAddr">Business address</label><textarea id="yAddr" class="addr" autocomplete="street-address"></textarea></div>
+<div class="two">
+<div class="field"><label for="yEmail">Email</label><input id="yEmail" type="email" autocomplete="email"></div>
+<div class="field"><label for="yPhone">Phone</label><input id="yPhone" type="tel" autocomplete="tel"></div>
+</div>
+<label class="check"><input type="checkbox" id="isLtd"> I'm a limited company</label>
+<div id="ltdBox" class="hide">
+<div class="two">
+<div class="field"><label for="coNo">Company number</label><input id="coNo"></div>
+<div class="field"><label for="coWhere">Registered in</label><select id="coWhere"><option>England and Wales</option><option>Scotland</option><option>Northern Ireland</option></select></div>
+</div>
+<div class="field"><label for="coOffice">Registered office address <span class="hint">(if different from the address above)</span></label><textarea id="coOffice" class="addr"></textarea></div>
+</div>
+<label class="check"><input type="checkbox" id="isVat"> I'm VAT registered</label>
+<div id="vatBox" class="hide"><div class="field"><label for="vatNo">VAT registration number</label><input id="vatNo" placeholder="GB123456789"></div></div>
+<div class="field"><label for="logo">Logo <span class="hint">(optional, stays on this device)</span></label><input id="logo" type="file" accept="image/*"><button type="button" class="ghost hide" id="logoX" style="margin-top:8px">Remove logo</button></div>
+</div>
+
+<div class="card">
+<h2>3. Who it's for</h2>
+<div class="field"><label for="cName">Customer name</label><input id="cName"></div>
+<div class="field"><label for="cAddr">Customer address</label><textarea id="cAddr" class="addr"></textarea></div>
+<div class="two">
+<div class="field"><label for="invNo">Invoice number</label><input id="invNo"></div>
+<div class="field"><label for="invDate">Invoice date</label><input id="invDate" type="date"></div>
+</div>
+<div class="two">
+<div class="field"><label for="supDate">Date of the work <span class="hint">(or first day, if it ran over several days)</span></label><input id="supDate" type="date"></div>
+<div class="field"><label for="terms">Payment due</label><select id="terms"><option value="0">On receipt</option><option value="7">Within 7 days</option><option value="14" selected>Within 14 days</option><option value="28">Within 28 days</option><option value="30">Within 30 days</option><option value="other">Pick a date</option></select><input id="dueDate" type="date" class="hide" style="margin-top:8px" aria-label="Payment due date"></div>
+</div>
+</div>
+
+<div class="card" id="linesCard">
+<h2>4. What you're charging for</h2>
+<div class="lines-head"><span>Description</span><span>Qty</span><span>Price each</span><span class="vatcol">VAT</span><span></span></div>
+<div id="lines"></div>
+<button type="button" class="ghost" id="addLine">+ Add a line</button>
+<div class="field" style="margin-top:14px"><label for="discount">Discount <span class="hint">(optional, £ off the total before VAT)</span></label><input id="discount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+</div>
+
+<div class="card">
+<h2>5. How to pay you</h2>
+<div class="three">
+<div class="field"><label for="bName">Account name</label><input id="bName"></div>
+<div class="field"><label for="bSort">Sort code</label><input id="bSort" inputmode="numeric" placeholder="12-34-56"></div>
+<div class="field"><label for="bAcc">Account number</label><input id="bAcc" inputmode="numeric" placeholder="12345678"></div>
+</div>
+<div class="field"><label for="notes">Note to the customer <span class="hint">(optional)</span></label><textarea id="notes" class="addr" placeholder="Thank you for your business."></textarea></div>
+</div>
+
+<div id="preview">
+<h2 style="font-size:22px;margin:28px 0 10px">Your invoice</h2>
+<div class="missing hide" id="missing"></div>
+<div class="toolbar">
+<button type="button" id="print">Print or save as PDF</button>
+<button type="button" class="ghost" id="next">Start the next invoice</button>
+</div>
+<p class="small" style="margin-top:-6px">To get a PDF, press Print and choose "Save as PDF" as the printer. On a phone, use Print, then Share or Save.</p>
+<div class="inv" id="inv"></div>
+</div>
+
+<div class="card noprint" id="ctaCard"></div>
+
+<div class="card noprint">
+<h2>What a UK invoice must include</h2>
+<details open><summary>The basics (everyone)</summary><ul class="list"><li>A unique invoice number (numbers should run in order, like 0001, 0002)</li><li>Your name or business name, address and contact details</li><li>The customer's name and address</li><li>A clear description of what you're charging for</li><li>The date of the work (the supply date) and the date of the invoice</li><li>The amount for each item and the total owed, plus any VAT</li></ul></details>
+<details><summary>Sole traders</summary><p>Put your own name on the invoice. If you trade under a business name, show that too and give an address where legal documents can be sent to you. This page shows "Your Name trading as Business Name" for you.</p></details>
+<details><summary>Limited companies</summary><p>Use your full registered company name exactly as it appears on your certificate of incorporation, and show your company number, where it's registered and your registered office address. If you list any directors' names, you must list all of them.</p></details>
+<details><summary>VAT-registered businesses</summary><p>When you sell to another VAT-registered business you must give a VAT invoice. It needs your VAT number, the time of supply, the price of each item before VAT, the VAT rate on each item, the total before VAT and the total VAT. Tick "I'm VAT registered" above and this page adds all of these. If you're not VAT registered, don't charge or show VAT at all.</p></details>
+<details><summary>When a business customer pays late</summary><p>Under the current rules, if your customer is a business and you haven't agreed other terms, you can usually charge statutory interest of 8% plus the Bank of England base rate, plus a fixed sum of £40, £70 or £100 depending on the size of the debt. If no payment date was agreed, payment is due 30 days after the customer gets your invoice. This doesn't apply to customers who are members of the public.</p></details>
+<details><summary>How long to keep copies</summary><p>Sole traders should keep records for at least 5 years after the 31 January Self Assessment deadline for that tax year. Limited companies usually keep them for 6 years. Save each PDF in one folder, named by invoice number.</p></details>
+</div>
+
+<footer>A free tool to help you make invoices, not legal or tax advice. Check <a href="https://www.gov.uk/invoicing-and-taking-payment-from-customers" rel="noopener">GOV.UK: invoicing and taking payment from customers</a>. Nothing you type is uploaded: it's saved in this browser only. <a href="#" id="wipe">Clear everything saved on this device</a>.</footer>
+</div>
+<script>
+const IMG='https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/';
+const TRADES={
+ general:{label:'Any business',lines:[]},
+ cleaner:{label:'Cleaner',kit:['x2NuK','UK Cleaning Business Kit','o_1k980kk6u1v46pke4d01r9q9rn1e.png','Quote and invoice spreadsheet that totals itself, client and key-holding forms, regular, deep and end-of-tenancy checklists, and a COSHH register.'],lines:[['Regular clean (hours)',3,16],['Oven clean',1,45]]},
+ walker:{label:'Dog walker / pet sitter',kit:['H7eWC','UK Dog Walker & Pet Sitter Business Kit','o_1k9cdi6i21rh8dl1a821qql15sv1f.png','Invoice spreadsheet, client and dog registration, service agreement, key holding form, walk report cards and a lost dog plan.'],lines:[['Group walk, 1 hour',5,14],['Home visit, 30 minutes',2,12]]},
+ groomer:{label:'Dog groomer',kit:['ADRPw','UK Dog Grooming Business Kit','o_1k980ndtqrvk1dqj167aqtglig1e.png','Quote and invoice spreadsheet, client registration, grooming consent form, groom record cards and report cards for owners.'],lines:[['Full groom, medium dog',1,50],['Nail clip',1,10]]},
+ gardener:{label:'Gardener',kit:['SusZb','UK Gardener Business Kit','o_1k9k6b1aur6r7k51mq51rjr1imh1f.png','Invoice spreadsheet, garden survey and quote, service agreement, visit log, seasonal planner and a green waste log.'],lines:[['Lawn mow and edging',1,35],['Hedge trimming (hours)',2,25],['Green waste removal',1,15]]},
+ window:{label:'Window cleaner',kit:['nlvae','UK Window Cleaner Business Kit','o_1k9h0dqm1119n1j94vsf1snpkqq1f.png','Invoice spreadsheet, daily round sheet, 4 and 8 week round planner, customer forms, service agreement and cleaned-today calling cards.'],lines:[['Window clean, 3-bed semi, front and back',1,20],['Conservatory roof',1,40]]},
+ car:{label:'Car valeter',kit:['B9jzc','UK Mobile Car Valeting & Detailing Business Kit','o_1k9h0g1fdglhtbe2rjnb71fgq1f.png','Invoice spreadsheet, vehicle check-in damage sheet, service agreement, job cards, price list by car size and aftercare cards.'],lines:[['Full valet, family car',1,90],['Pet hair removal',1,20]]},
+ hair:{label:'Hairdresser',kit:['xRbC1','UK Hairdresser Business Kit','o_1k980rbtncql1qo1johmb1qkd1e.png','Invoice spreadsheet, client consultation form, colour consent and skin test record, aftercare cards and gift vouchers.'],lines:[['Cut and blow-dry',1,45],['Full head colour',1,70]]},
+ nails:{label:'Nail tech',kit:['ZB1Np','UK Nail Tech Business Kit','o_1k980pigbbop1jod17l0h5je831e.png','Invoice spreadsheet, client consultation and consent forms, patch test record, aftercare cards and gift vouchers.'],lines:[['Gel manicure',1,30],['Nail art (per nail)',4,2]]},
+ tutor:{label:'Tutor',vat:'ex',kit:['TyjwU','UK Tutor Business Kit','o_1k9cdg3nh12g9fdo4rr1k8g2kk1f.png','Invoice spreadsheet, student enrolment form, tutoring agreement, session records, progress reports for parents and a safeguarding record.'],lines:[['Maths tutoring, 1 hour',4,35]]}
+};
+const K='cpsInvoice';
+const F=['dueDate','yName','yTrading','yAddr','yEmail','yPhone','coNo','coWhere','coOffice','vatNo','cName','cAddr','invNo','invDate','supDate','terms','bName','bSort','bAcc','notes','discount'];
+const KEEP=['yName','yTrading','yAddr','yEmail','yPhone','coNo','coWhere','coOffice','vatNo','terms','bName','bSort','bAcc','notes'];
+const $=id=>document.getElementById(id);
+let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const money=n=>'£'+(Math.round(n*100)/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=v=>{const n=parseFloat(String(v).replace(/[£,\s]/g,''));return isFinite(n)?n:0};
+const narrow=()=>window.matchMedia('(max-width:640px)').matches&&!window.matchMedia('print').matches;
+const fmtD=dt=>dt.toLocaleDateString('en-GB',{day:'numeric',month:narrow()?'short':'long',year:'numeric'});
+const ukDate=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return fmtD(new Date(y,m-1,d))};
+let trade=S.trade||'general',lines=Array.isArray(S.lines)?S.lines:[],logo=S.logo||'';
+F.forEach(id=>{const e=$(id);if(S[id]!==undefined)e.value=S[id];e.addEventListener('input',render);e.addEventListener('change',render)});
+$('isLtd').checked=!!S.isLtd;$('isVat').checked=!!S.isVat;
+['isLtd','isVat'].forEach(id=>$(id).addEventListener('change',render));
+if(!$('invNo').value)$('invNo').value='0001';
+if(!$('invDate').value)$('invDate').value=today();
+if(!$('supDate').value)$('supDate').value=today();
+if(!lines.length)lines=[{d:'',q:1,p:'',v:20}];
+
+// trades
+const tw=$('trades');
+Object.entries(TRADES).forEach(([k,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t.label;b.dataset.k=k;b.addEventListener('click',()=>pickTrade(k));tw.appendChild(b)});
+function pickTrade(k){
+ trade=k;const t=TRADES[k];
+ const blank=lines.every(l=>!l.d&&!num(l.p));
+ if(t.lines.length&&(blank||confirmReplace())){lines=t.lines.map(([d,q,p])=>({d,q,p,v:t.vat||20}));drawLines()}
+ render();
+}
+// only overwrite lines that are still untouched example lines
+function confirmReplace(){return lines.length&&lines.every(l=>Object.values(TRADES).some(t=>t.lines.some(x=>x[0]===l.d)))}
+// lines
+function drawLines(){
+ const box=$('lines');box.innerHTML='';
+ lines.forEach((l,i)=>{
+  const r=document.createElement('div');r.className='line';
+  r.innerHTML='<input class="d" aria-label="Description"><label class="m"><span>Qty</span><input class="q" type="number" min="0" step="any" inputmode="decimal" aria-label="Quantity" placeholder="Qty"></label><label class="m"><span>Price each</span><input class="p" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Price each in pounds" placeholder="£ each"></label><label class="m vatcol"><span>VAT</span><select class="v" aria-label="VAT rate"><option value="20">20%</option><option value="5">5%</option><option value="0">0%</option><option value="ex">Exempt</option></select></label><button type="button" class="x" aria-label="Remove line">×</button>';
+  r.querySelector('.d').value=l.d;r.querySelector('.q').value=l.q;r.querySelector('.p').value=l.p;r.querySelector('.v').value=String(l.v??20);
+  r.querySelector('.d').placeholder='e.g. '+(i?'Materials':'Work carried out');
+  r.querySelector('.d').addEventListener('input',e=>{l.d=e.target.value;render()});
+  r.querySelector('.q').addEventListener('input',e=>{l.q=e.target.value;render()});
+  r.querySelector('.p').addEventListener('input',e=>{l.p=e.target.value;render()});
+  r.querySelector('.v').addEventListener('change',e=>{l.v=e.target.value==='ex'?'ex':+e.target.value;render()});
+  r.querySelector('.x').addEventListener('click',()=>{lines.splice(i,1);if(!lines.length)lines=[{d:'',q:1,p:'',v:20}];drawLines();render()});
+  box.appendChild(r);
+ });
+}
+$('addLine').addEventListener('click',()=>{lines.push({d:'',q:1,p:'',v:20});drawLines();render();const ds=document.querySelectorAll('#lines .d');ds[ds.length-1].focus()});
+// logo
+$('logo').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,400/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);logo=c.toDataURL('image/png');render()};im.src=rd.result};
+ rd.readAsDataURL(f);
+});
+$('logoX').addEventListener('click',()=>{logo='';$('logo').value='';render()});
+// build invoice
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
+function block(parent,label,text){const d=el('div');d.appendChild(el('div','lbl',label));const t=el('div','notes');if(text)t.textContent=text;else{t.textContent='—';t.classList.add('ph')}d.appendChild(t);parent.appendChild(d);return d}
+function render(){
+ const v=id=>$(id).value.trim();
+ const ltd=$('isLtd').checked,vat=$('isVat').checked;
+ $('ltdBox').classList.toggle('hide',!ltd);$('vatBox').classList.toggle('hide',!vat);
+ $('linesCard').classList.toggle('vat',vat);$('logoX').classList.toggle('hide',!logo);
+ document.querySelectorAll('#trades button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===trade));
+ const inv=$('inv');inv.innerHTML='';
+ // top
+ const top=el('div','top'),who=el('div','who');
+ if(logo){const im=el('img','logo');im.src=logo;im.alt='';who.appendChild(im)}
+ const nm=v('yName'),tn=v('yTrading');
+ $('yTradingL').innerHTML=ltd?'Registered company name <span class="hint">(exactly as on your certificate)</span>':'Business or trading name <span class="hint">(optional)</span>';
+ $('yTrading').placeholder=ltd?'Your Company Ltd':'';
+ let main=ltd?tn:(tn||nm),second=(!ltd&&tn&&nm)?nm+' trading as '+tn:'';
+ who.appendChild(el('b','',main||(ltd?'Your Company Ltd':'Your name or business name')));if(!main)who.lastChild.classList.add('ph');
+ if(second)who.appendChild(el('div','',second));
+ if(v('yAddr'))who.appendChild(el('div','notes',v('yAddr')));
+ [v('yEmail'),v('yPhone')].filter(Boolean).forEach(t=>who.appendChild(el('div','',t)));
+ if(vat&&v('vatNo'))who.appendChild(el('div','','VAT no. '+v('vatNo')));
+ top.appendChild(who);
+ const tt=el('div','title');tt.appendChild(el('h2','',vat?'VAT invoice':'Invoice'));
+ const meta=el('table','meta'),tv=$('terms').value,due=+tv,idt=v('invDate');
+ $('dueDate').classList.toggle('hide',tv!=='other');
+ let dueTxt='On receipt';if(tv==='other')dueTxt=ukDate(v('dueDate'))||'—';else if(due&&idt){const [y,m,d]=idt.split('-').map(Number);const dd=new Date(y,m-1,d+due);dueTxt=fmtD(dd)}
+ [['Invoice no.',v('invNo')||'—'],['Invoice date',ukDate(idt)||'—'],[vat?'Tax point / work date':'Date of work',ukDate(v('supDate'))||'—'],['Payment due',dueTxt]].forEach(([a,b])=>{const r=el('tr');r.appendChild(el('td','',a));r.appendChild(el('td','',b));meta.appendChild(r)});
+ tt.appendChild(meta);top.appendChild(tt);inv.appendChild(top);
+ // to
+ const to=el('div','to');to.appendChild(el('div','lbl','Bill to'));
+ const cn=el('div','',v('cName')||'Customer name');cn.style.fontWeight='600';if(!v('cName'))cn.classList.add('ph');to.appendChild(cn);
+ if(v('cAddr'))to.appendChild(el('div','notes',v('cAddr')));inv.appendChild(to);
+ // items
+ const tb=el('table','items'),hr=el('tr');
+ const heads=vat?[['Description'],['Qty'],['Price each (excl. VAT)','Price ex VAT'],['VAT rate','VAT'],['Amount (excl. VAT)','Amount ex VAT']]:[['Description'],['Qty'],['Price each'],['Amount']];
+ heads.forEach(([h,sh],i)=>{const th=el('th',i?'r':'');if(sh){th.appendChild(el('span','lg',h));th.appendChild(el('span','sh',sh))}else th.textContent=h;hr.appendChild(th)});const th=el('thead');th.appendChild(hr);tb.appendChild(th);
+ const body=el('tbody');let sub=0;const vatBy={};
+ const used=lines.filter(l=>l.d.trim()||num(l.p));
+ used.forEach(l=>{const q=num(l.q),p=num(l.p),a=Math.round(q*p*100)/100;sub+=a;if(vat){vatBy[l.v]=(vatBy[l.v]||0)+a}
+  const r=el('tr');r.appendChild(el('td','',l.d||'—'));r.appendChild(el('td','r',String(q)));r.appendChild(el('td','r',money(p)));if(vat)r.appendChild(el('td','r',l.v==='ex'?'Exempt':l.v+'%'));r.appendChild(el('td','r',money(a)));body.appendChild(r)});
+ if(!used.length){const r=el('tr'),c=el('td','ph','Your items will appear here');c.colSpan=heads.length;r.appendChild(c);body.appendChild(r)}
+ tb.appendChild(body);const tw=el('div','tw');tw.appendChild(tb);inv.appendChild(tw);
+ // totals
+ const disc=Math.min(sub,Math.max(0,num($('discount').value)));
+ const T=el('table','totals'),row=(a,b,c)=>{const r=el('tr',c);r.appendChild(el('td','',a));r.appendChild(el('td','r',b));T.appendChild(r)};
+ let vatTotal=0;
+ if(disc){row(vat?'Subtotal (excl. VAT)':'Subtotal',money(sub));row('Discount','−'+money(disc))}
+ if(vat){
+  const net=sub-disc;row('Total excl. VAT',money(net));
+  Object.keys(vatBy).sort((a,b)=>(b==='ex'?-1:b)-(a==='ex'?-1:a)).forEach(rate=>{const share=sub?vatBy[rate]/sub:0;const base=Math.round((vatBy[rate]-disc*share)*100)/100;const vv=Math.floor(base*rate+1e-6)/100;if(rate==='ex'){row('VAT-exempt items',money(base));return}vatTotal+=vv;row('VAT at '+rate+'%',money(vv))});
+ }
+ const total=sub-disc+vatTotal;row('Total due',money(total),'due');inv.appendChild(T);
+ // pay + notes
+ const pay=el('div','pay');
+ const bank=[v('bName')&&'Account name: '+v('bName'),v('bSort')&&'Sort code: '+v('bSort'),v('bAcc')&&'Account number: '+v('bAcc'),(v('bSort')||v('bAcc'))&&('Reference: '+(v('invNo')||'invoice number'))].filter(Boolean).join('\n');
+ block(pay,'How to pay',bank);
+ block(pay,'Notes',v('notes')||'Thank you for your business.').querySelector('.notes').classList.remove('ph');
+ inv.appendChild(pay);
+ if(ltd){const off=(v('coOffice')||v('yAddr')).replace(/\s*\n\s*/g,', ');const legal=[tn||'Your Company Ltd','Registered in '+$('coWhere').value,v('coNo')&&'Company no. '+v('coNo'),off&&'Registered office: '+off].filter(Boolean).join(' · ');inv.appendChild(el('div','foot',legal))}
+ const miss=[];
+ if(!(ltd?tn:(nm||tn)))miss.push(ltd?'your registered company name':'your name');
+ if(!v('yAddr'))miss.push('your address');
+ if(!v('cName'))miss.push("your customer's name");
+ if(!v('cAddr'))miss.push("your customer's address");
+ if(!used.length)miss.push('at least one item you are charging for');
+ if(used.some(l=>!l.d.trim()))miss.push('a description on every line');
+ if(ltd&&!v('coNo'))miss.push('your company number');
+ if(vat&&!v('vatNo'))miss.push('your VAT number');
+ if(!(v('bSort')&&v('bAcc'))&&!v('notes'))miss.push('how to pay you (bank details, or a note saying how)');
+ const mb=$('missing');mb.classList.toggle('hide',!miss.length);mb.innerHTML='';
+ if(miss.length){mb.appendChild(el('b','','Still missing from your invoice:'));const ul=el('ul');miss.forEach(m=>ul.appendChild(el('li','',m)));mb.appendChild(ul)}
+ drawCta();save();
+}
+function drawCta(){
+ const c=$('ctaCard');c.innerHTML='';const t=TRADES[trade];
+ if(t.kit){const [id,name,img,blurb]=t.kit;
+  c.innerHTML='<div class="kit"><img alt="" loading="lazy" width="120" height="120"><div><h3 style="margin:0 0 6px"></h3><p style="margin:0 0 10px"></p><a class="btn"></a><p class="small" style="margin:10px 0 0">Use code <b>CALMTOOLS</b> at checkout for 20% off: £5.60 instead of £7.</p></div></div>';
+  c.querySelector('img').src=IMG+img;c.querySelector('img').alt=name+' cover';c.querySelector('h3').textContent='Invoicing every week? Get the '+name;
+  c.querySelector('p').textContent='This page makes one invoice at a time and doesn\'t track who has paid. The kit does. '+blurb+' Excel and Google Sheets, printable A4 forms, £7, instant download.';
+  const a=c.querySelector('a');a.href='https://payhip.com/b/'+id;a.textContent='See the kit';
+ }else{
+  c.innerHTML='<h3 style="margin:0 0 6px">Keep track of what you\'re owed, and your tax</h3><p style="margin:0 0 10px">This page makes one invoice at a time. The UK Self-Employed Tax Tracker 2025-26 is an Excel and Google Sheets spreadsheet: log income and expenses as you go, and it fills in your SA103S boxes and estimates your tax and National Insurance. £7, instant download.</p><a class="btn" href="https://payhip.com/b/tSE5I">See the Tax Tracker</a><p class="small" style="margin:10px 0 0">Use code <b>CALMTOOLS</b> at checkout for 20% off: £5.60 instead of £7.</p><p class="small" style="margin:12px 0 0">Trade kits with a quote and invoice spreadsheet, client forms and checklists: <span id="kitlinks"></span>.</p>';
+  const kl=c.querySelector('#kitlinks');Object.values(TRADES).filter(x=>x.kit).forEach((x,i,arr)=>{const a=el('a','',x.label.toLowerCase());a.href='https://payhip.com/b/'+x.kit[0];kl.appendChild(a);if(i<arr.length-1)kl.appendChild(document.createTextNode(', '))});
+ }
+}
+function save(){const o={trade,lines,logo,isLtd:$('isLtd').checked,isVat:$('isVat').checked};F.forEach(id=>o[id]=$(id).value);try{localStorage.setItem(K,JSON.stringify(o))}catch(e){try{o.logo='';localStorage.setItem(K,JSON.stringify(o))}catch(e2){}}}
+$('print').addEventListener('click',()=>window.print());
+$('next').addEventListener('click',()=>{
+ const n=$('invNo').value.trim(),m=n.match(/^(.*?)(\d+)(\D*)$/);
+ $('invNo').value=m?m[1]+String(+m[2]+1).padStart(m[2].length,'0')+m[3]:n;
+ ['cName','cAddr','discount'].forEach(id=>$(id).value='');
+ $('invDate').value=today();$('supDate').value=today();
+ lines=[{d:'',q:1,p:'',v:20}];drawLines();render();window.scrollTo({top:$('cName').closest('.card').offsetTop-10,behavior:'smooth'});
+});
+$('wipe').addEventListener('click',e=>{e.preventDefault();try{localStorage.removeItem(K)}catch(x){}location.reload()});
+drawLines();render();
+</script>
+</body>
+</html>
