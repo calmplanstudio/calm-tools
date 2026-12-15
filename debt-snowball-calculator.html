@@ -21,6 +21,12 @@ table.plan td{padding:8px 4px;border-bottom:1px solid var(--line)}
 table.plan td:last-child,table.plan th:last-child{text-align:right}
 .note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:14px}
 .warn{background:#fdf0e6;border-radius:10px;padding:12px 14px;font-size:15px;margin-top:14px;color:#7a3a12}
+#chart svg{width:100%;height:auto;display:block}
+.sched{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px}
+.sched table.plan{font-size:14px}.sched table.plan th{position:sticky;top:0;background:#fff}
+.sched table.plan td,.sched table.plan th{text-align:right}.sched table.plan td:first-child,.sched table.plan th:first-child{text-align:left}
+.legend{font-size:13px;color:var(--soft);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin:0 6px 0 10px}
+@media print{.sched{max-height:none;overflow:visible}}
 details{border-top:1px solid var(--line);padding:12px 0}
 details summary{font-weight:600;cursor:pointer}
 details p{margin:8px 0 0}
@@ -61,6 +67,14 @@ details p{margin:8px 0 0}
 <div class="note" id="cmp" style="display:none"></div>
 </div>
 
+<div class="card" id="schedCard" style="display:none">
+<h2>4. Month by month</h2>
+<div id="chart" role="img" aria-label="Chart of total debt balance over time"></div>
+<div class="legend"><i style="background:var(--accent)"></i>Your plan<span id="lgMin"><i style="background:#9a9284"></i>Minimums only</span></div>
+<div class="sched" tabindex="0" role="region" aria-label="Month by month payment schedule"><table class="plan"><thead><tr><th>Month</th><th>You pay</th><th>Interest</th><th>Debt left</th></tr></thead><tbody id="sched"></tbody></table></div>
+<p class="note" style="margin-top:12px">Paying more some months? Put the extra on the debt at the top of your payoff order.</p>
+</div>
+
 <div class="card">
 <h2>How it works</h2>
 <details open><summary>Snowball or avalanche?</summary><p>Both pay the minimum on every debt and put all your spare money on one target. When that debt is cleared, its payment rolls onto the next one, so your payments snowball. The avalanche targets the highest interest rate first, which usually costs the least. The snowball targets the smallest balance first, so you clear whole debts sooner, which many people find easier to stick with.</p></details>
@@ -96,16 +110,17 @@ const mon=k=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+k);return 
 const dur=k=>{const y=Math.floor(k/12),m=k%12;return (y?y+' year'+(y>1?'s':''):'')+(y&&m?' ':'')+(m?m+' month'+(m>1?'s':''):'')||'0 months'};
 function sim(D,extra,method){
  const ds=D.map((d,i)=>({...d,i,bal:d.b,int:0,done:0}));
- const pool=ds.reduce((s,d)=>s+d.p,0)+extra;let k=0,tot=0;
- while(ds.some(d=>d.bal>0.005)&&k<600){k++;
-  ds.forEach(d=>{if(d.bal>0){const it=d.bal*d.r/1200;d.bal+=it;d.int+=it;tot+=it}});
+ const pool=ds.reduce((s,d)=>s+d.p,0)+extra;let k=0,tot=0;const H=[];
+ while(ds.some(d=>d.bal>0.005)&&k<600){k++;let mi=0;
+  ds.forEach(d=>{if(d.bal>0){const it=d.bal*d.r/1200;d.bal+=it;d.int+=it;tot+=it;mi+=it}});
   let left=pool;
   ds.forEach(d=>{if(d.bal>0){const pay=Math.min(d.p,d.bal);d.bal-=pay;left-=pay}});
   const act=ds.filter(d=>d.bal>0.005).sort(method==='aval'?(a,b)=>b.r-a.r||a.bal-b.bal:(a,b)=>a.bal-b.bal||b.r-a.r);
   for(const d of act){if(left<=0)break;const pay=Math.min(left,d.bal);d.bal-=pay;left-=pay}
   ds.forEach(d=>{if(d.bal<=0.005&&!d.done){d.bal=0;d.done=k}});
+  H.push({paid:pool-left,it:mi,bal:ds.reduce((s,d)=>s+Math.max(0,d.bal),0)});
  }
- return {k,tot,ds,ok:!ds.some(d=>d.bal>0.005),pool};
+ return {k,tot,ds,ok:!ds.some(d=>d.bal>0.005),pool,H};
 }
 function calc(){
  const D=[...box.querySelectorAll('.drow')].map(r=>({n:r.querySelector('.nm').value.trim(),b:Math.max(0,+r.querySelector('.b').value||0),r:Math.max(0,+r.querySelector('.r').value||0),p:Math.max(0,+r.querySelector('.p').value||0)}));
@@ -115,6 +130,7 @@ function calc(){
  const msg=document.getElementById('msg'),ord=document.getElementById('order'),cmp=document.getElementById('cmp');
  const set=(a,b,c,e,g)=>{document.getElementById('free').textContent=a;document.getElementById('freeIn').textContent=b;document.getElementById('int').textContent=c;document.getElementById('intVs').textContent=e;document.getElementById('pay').textContent=g};
  msg.innerHTML='';cmp.style.display='none';
+ document.getElementById('schedCard').style.display='none';
  if(!A.length){set('-','','-','','-');ord.innerHTML='<tr><td colspan="4" style="color:var(--soft)">Add a debt to see your order.</td></tr>';return}
  const low=A.filter(d=>d.p<=d.b*d.r/1200+0.005&&d.p<d.b);
  const R=sim(A,extra,method),base=sim(A,0,method),other=sim(A,extra,method==='aval'?'snow':'aval');
@@ -136,6 +152,28 @@ function calc(){
   const d=sn.tot-av.tot;
   t+=d<1?'They cost about the same here, so pick the one you\'ll stick with.':`The avalanche saves ${f(d)}`+(first(sn)<first(av)?', but the snowball gives you a quicker first win.':'.');
   cmp.textContent=t}
+ if(R.ok){LAST=[R,base,A.reduce((s,d)=>s+d.b,0)];sched(...LAST)}
+}
+let LAST=null;let LW=0;addEventListener('resize',()=>{const w=document.getElementById('chart').clientWidth;if(LAST&&w!==LW&&document.getElementById('schedCard').style.display!=='none')sched(...LAST)});
+function sched(R,base,start){
+ const same=base.k===R.k&&Math.abs(base.tot-R.tot)<0.01;
+ document.getElementById('schedCard').style.display='';
+ const f2=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const cl={};R.ds.forEach(d=>{if(d.done)(cl[d.done]=cl[d.done]||[]).push(esc(d.n))});
+ const tp=R.H.reduce((a,h)=>a+h.paid,0),ti=R.H.reduce((a,h)=>a+h.it,0);
+ document.getElementById('sched').innerHTML=R.H.map((h,j)=>`<tr><td>${mon(j+1).replace(/^(\w{3})\w*/,'$1')}${cl[j+1]?'<br><small style="color:var(--accent);font-weight:600">✓ '+cl[j+1].join(', ')+' paid off</small>':''}</td><td>${f2(h.paid)}</td><td>${f2(h.it)}</td><td>${f2(h.bal)}</td></tr>`).join('')+`<tr style="font-weight:700"><td>Total</td><td>${f2(tp)}</td><td>${f2(ti)}</td><td></td></tr>`;
+ document.getElementById('chart').setAttribute('aria-label','Chart of total debt: from '+f(start)+' to £0 by '+mon(R.k)+(same?'':', compared with paying minimums only'));
+ document.getElementById('lgMin').style.display=same?'none':'';document.getElementById('lgMin').lastChild.textContent=base.ok?'Minimums only':'Minimums only (debt keeps growing)';
+ const n=Math.max(R.k,same?0:(base.ok?base.k:Math.min(base.H.length,R.k*2))),W=Math.max(300,(LW=document.getElementById('chart').clientWidth)||600),Hh=W<500?180:220,px=56,py=14;
+ const x=i=>px+(W-px-10)*i/n,y=v=>py+(Hh-py-26)*(1-v/start);
+ const line=(H,c,dash)=>'<polyline fill="none" stroke="'+c+'" stroke-width="3"'+(dash?' stroke-dasharray="6 5"':'')+' points="'+[[0,start],...H.slice(0,n).map((h,i)=>[i+1,h.bal])].map(([i,v])=>x(i).toFixed(1)+','+y(Math.min(v,start)).toFixed(1)).join(' ')+'"/>';
+ const yr=[],st=n>120?60:12;for(let m=st;m<=n;m+=st)yr.push(m);
+ document.getElementById('chart').innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'" xmlns="http://www.w3.org/2000/svg" font-size="12" fill="#6b6b6b">'
+  +'<line x1="'+px+'" y1="'+y(0)+'" x2="'+(W-10)+'" y2="'+y(0)+'" stroke="#ddd"/>'
+  +'<text x="'+(px-6)+'" y="'+(y(start)+4)+'" text-anchor="end">'+(start>=100000?'£'+Math.round(start/1000)+'k':f(start))+'</text><text x="'+(px-6)+'" y="'+(y(0)+4)+'" text-anchor="end">£0</text>'
+  +yr.map(m=>'<text x="'+x(m)+'" y="'+(Hh-6)+'" text-anchor="middle">'+(m/12)+'y</text>').join('')
+  +(same?'':line(base.H,'#9a9284',true))+line(R.H,'#2f7d6d',false)+'</svg>';
+ document.getElementById('schedCard').style.display='';
 }
 calc();
 </script>
