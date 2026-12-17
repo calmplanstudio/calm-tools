@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paint Calculator UK: How Much Paint Do I Need? (Litres &amp; Tins)</title>
+<meta name="description" content="Free UK paint calculator for walls and ceilings. Enter each room in metres, take off doors and windows, choose coats and coverage, and see the litres and the best mix of 2.5L, 5L and 10L tins. Print a paint and colour schedule for the job.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/paint-calculator-uk.html">
+<meta property="og:title" content="Paint Calculator UK: Litres and Tins for Every Room">
+<meta property="og:description" content="Room by room: walls and ceilings in litres, the best mix of tins, and a printable paint schedule. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calmplanstudio.github.io/calm-tools/paint-calculator-uk.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="printable.css">
+<link rel="stylesheet" href="form-maker.css">
+<style>.prow{display:grid;grid-template-columns:1.6fr repeat(5,1fr) 56px 56px 28px;gap:6px;align-items:center;margin-bottom:8px}
+.prow.h{font-size:12px;color:var(--soft);font-weight:600;margin-bottom:4px}
+.prow input{padding:8px 6px}
+.prow input[type=checkbox]{width:20px;height:20px;justify-self:center}
+.prow .x{border:0;background:none;font-size:20px;color:var(--soft);cursor:pointer;padding:0}
+.pset{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.pset summary{font-weight:600;cursor:pointer}
+table.ptab{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+table.ptab th{text-align:left;font-size:12px;color:var(--soft);padding:4px 0}
+table.ptab td{padding:6px 0;border-top:1px solid var(--line)}
+table.ptab th:not(:first-child),table.ptab td:not(:first-child){text-align:right}
+#psch table{font-size:12px}
+@media (max-width:640px){
+ .prow{grid-template-columns:repeat(3,1fr);padding-bottom:10px;border-bottom:1px solid var(--line)}
+ .prow .n{grid-column:1/3}
+ .prow .x{grid-column:3;grid-row:1;justify-self:end}
+ .prow.h{display:none}
+ .prow label.m{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:500;margin:0}
+ .prow label.m input{width:20px}
+}
+@media (min-width:641px){.prow label.m span{display:none}.prow label.m{margin:0;display:flex;justify-content:center}}
+.prow .u{position:relative}
+@media (max-width:640px){.prow .u:before{content:attr(data-l);position:absolute;top:-15px;left:2px;font-size:10px;color:var(--soft)}.prow .u{margin-top:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="free-invoice-template-uk.html">Invoice</a><a href="free-quote-template-uk.html">Quote</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>Paint calculator: how much paint do I need?</h1>
+<p class="lede">Add each room in metres. The calculator takes off doors and windows, multiplies by your coats, and shows the litres for walls and ceilings and the mix of 2.5, 5 and 10 litre tins with the least paint left over. Decorators can print a paint and colour schedule for the job.</p>
+<p class="fm-cta-mini noprint">Free, no sign-up and nothing to download. Need every form for the business? The <a href="https://payhip.com/b/IgpdX">UK Painter &amp; Decorator Business Kit</a> has 19 printable pages plus a quote and invoice spreadsheet for £7.</p>
+<div class="card noprint" id="pcalc">
+<h2>1. Your rooms (in metres)</h2>
+<div class="prow h"><span>Room</span><span>Length</span><span>Width</span><span>Height</span><span>Doors</span><span>Windows</span><span>Ceiling</span><span>New plaster</span><span></span></div>
+<div id="prooms"></div>
+<button type="button" class="ghost" id="padd">+ Add a room</button>
+<details class="pset"><summary>Settings: coverage, coats and openings</summary>
+<div class="fm-2" style="margin-top:10px">
+<div><label for="pcov">Coverage (m² per litre per coat)</label><input id="pcov" type="number" min="5" max="20" step="0.5" value="12"></div>
+<div><label for="pcoats">Coats</label><select id="pcoats"><option>1</option><option selected>2</option><option>3</option></select></div>
+<div><label for="pdoor">Area of each door (m²)</label><input id="pdoor" type="number" min="0" step="0.1" value="1.6"></div>
+<div><label for="pwin">Area of each window (m²)</label><input id="pwin" type="number" min="0" step="0.1" value="1.5"></div>
+<div><label for="pextra">Extra for touch-ups and waste</label><select id="pextra"><option value="0">None</option><option value="0.1" selected>10%</option><option value="0.15">15%</option></select></div>
+</div></details>
+</div>
+<div class="card noprint" aria-live="polite">
+<h2>2. Paint you need</h2>
+<div class="stats"><div class="stat"><b id="pwl">0 L</b><span>wall paint (<span id="pwa">0</span> m²)</span></div><div class="stat"><b id="pcl">0 L</b><span>ceiling paint (<span id="pca">0</span> m²)</span></div></div>
+<p id="pmsg" style="font-size:17px;margin:14px 0 4px"></p>
+<table class="ptab" id="ptab"></table>
+</div>
+
+<div class="card noprint" id="settings"></div>
+<div class="toolbar fm-bar noprint"><button type="button" data-act="print">Print or save as PDF</button><button type="button" class="ghost" data-act="blank">Print blank copy</button><button type="button" class="ghost" data-act="clear">Clear answers</button></div>
+<p class="fm-sub noprint">The schedule below fills in from your rooms. Add the brand, colour and finish for each surface, and get the customer's initials so everyone agrees the colours before you start.</p>
+<div class="noprint" id="pick" style="margin:0 0 14px"></div>
+
+<div id="sheets"></div>
+<div class="cta noprint">
+<img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1k9t6gm6p1tgj1dehhpk1p6j15kb1f.png" alt="UK Painter &amp; Decorator Business Kit cover" width="120" height="120" loading="lazy">
+<div><h3>Get the full Painter &amp; Decorator paperwork set</h3>
+<p>Room survey and quote, colour schedule, job agreement, daily job sheet, materials list, room-by-room prep checklist, extra work form and job sign-off and snag list, plus a quote spreadsheet with a paint calculator. Typeable PDFs in A4 and US Letter plus an ink-saver edition, and an invoice and quote workbook for Excel or Google Sheets. £7, instant download.</p>
+<a class="btn" href="https://payhip.com/b/IgpdX">See the UK Painter &amp; Decorator Business Kit</a></div>
+</div>
+<div class="card guide noprint" style="margin-top:18px">
+<h2>How much paint do I need?</h2>
+<p>Work out the area of each wall (length × height), add them up, take off doors and windows, then multiply by the number of coats. Divide by the coverage on the tin to get litres. For a ceiling, the area is simply the room's length × width.</p>
+<h3>The figures this calculator uses</h3>
+<ul>
+<li><b>Coverage:</b> most UK emulsions cover about 10 to 14 m² per litre per coat on smooth, sealed walls. The calculator starts at 12. Check the tin and change it if yours is different.</li>
+<li><b>Doors:</b> about 1.6 m² each. <b>Windows:</b> about 1.5 m² each. Change these in settings if your openings are bigger.</li>
+<li><b>Coats:</b> 2 for most jobs. Use 3 for a big colour change or dark to light.</li>
+<li><b>New plaster:</b> tick it to add a mist coat (watered-down emulsion), because bare plaster soaks up paint.</li>
+<li><b>10% extra</b> is added to cover rough walls, touch-ups and the paint left in the tray.</li>
+</ul>
+<h3>Picking tins</h3>
+<p>Emulsion is usually sold in 2.5 and 5 litre tins, and trade emulsion in 10 litres. The calculator finds the mix with the least paint left over. Buy everything for one room in the same batch, because colour can vary slightly between batches.</p>
+<h3>For decorators</h3>
+<p>Print the paint and colour schedule, fill in the brand, colour and finish for each surface, and get the customer's initials. It ends "that's not the colour I picked" arguments and doubles as your shopping list.</p>
+</div>
+<div class="card guide noprint">
+<h2>Common questions</h2>
+<details class="q"><summary>How much paint do I need for a standard room?</summary><p>A typical 4 m × 3.5 m bedroom with 2.4 m ceilings has about 33 m² of wall after the door and window. Two coats at 12 m² a litre is about 5.5 litres, or 6 litres with 10% extra, so buy a 5 L plus a 2.5 L tin. Ceilings take about 14 m² × 2 coats, around 2.5 litres.</p></details><details class="q"><summary>How many coats of paint do I need?</summary><p>Two coats for most walls. A third for a big colour change, strong colours or over dark paint. New plaster needs a mist coat first.</p></details><details class="q"><summary>Does it work in feet?</summary><p>Enter metres. To convert, divide feet by 3.28 (so 12 feet is about 3.66 m).</p></details><details class="q"><summary>Does it include skirting boards and doors?</summary><p>No, it covers walls and ceilings. Woodwork uses much less paint: a 750 ml tin of gloss or satinwood usually does the skirting and door of an average room. Add woodwork to the schedule's extras table.</p></details><details class="q"><summary>What&#x27;s in the full decorator kit?</summary><p>A room survey and quote form, colour schedule, job agreement with 14-day right to cancel wording, a daily job sheet, a materials list, a room-by-room prep checklist, extra work forms and a job sign-off and snag list, plus a quote and invoice spreadsheet with a paint calculator. £7.</p></details>
+</div>
+<p class="noprint" style="font-size:15px">More free tools for your business: <a href="free-quote-template-uk.html">Free quote template</a> · <a href="free-invoice-template-uk.html">Free invoice template</a> · <a href="job-sheet-template.html">Job sheet template</a></p>
+<footer>A guide: always check the coverage on your tin. Your rooms and settings are saved in this browser so you can come back to them, and your business details are saved too. Nothing leaves your device.</footer>
+</div>
+<script>window.FORM={"id":"paint","stepStart":3,"egName":"Fresh Coat Decorating","foot":"Colours agreed before work starts. Changes after this may cost extra.","sheets":[{"title":"Paint & Colour Schedule","sub":"Job ____________________   Date ________","blocks":[{"t":"fields","items":["Customer","Phone","Address|full"]},{"t":"html","html":"<div id=\"psch\"><\/div>"},{"t":"h","text":"Woodwork, doors & extras"},{"t":"table","cols":["Item","Brand & colour","Finish","Coats","Customer initials"],"rows":4,"widths":["26%","32%","16%","10%","16%"]},{"t":"p","text":"Colours and finishes agreed with {biz}. Please initial each line."},{"t":"sign","parties":["Customer","Decorator"]}]}]};</script>
+<script>(function(){
+var K='cpsPaint',S=null;try{S=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+var rooms=S&&S.rooms&&S.rooms.length?S.rooms:[{n:'Living room',l:'4.5',w:'3.8',h:'2.4',d:'1',wi:'1',c:true,p:false},{n:'Bedroom 1',l:'3.8',w:'3.2',h:'2.4',d:'1',wi:'1',c:true,p:false}];
+var $=function(id){return document.getElementById(id)};
+var E=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+if(S&&S.set){['pcov','pcoats','pdoor','pwin','pextra'].forEach(function(id){if(S.set[id]!=null)$(id).value=S.set[id]})}
+function num(v){var n=parseFloat(v);return isFinite(n)&&n>0?n:0}
+function draw(){$('prooms').innerHTML=rooms.map(function(r,i){return '<div class="prow"><input class="n" data-i="'+i+'" data-k="n" value="'+E(r.n)+'" aria-label="Room name"><div class="u" data-l="Length m"><input data-i="'+i+'" data-k="l" type="number" min="0" step="0.1" inputmode="decimal" value="'+E(r.l)+'" aria-label="Length in metres"></div><div class="u" data-l="Width m"><input data-i="'+i+'" data-k="w" type="number" min="0" step="0.1" inputmode="decimal" value="'+E(r.w)+'" aria-label="Width in metres"></div><div class="u" data-l="Height m"><input data-i="'+i+'" data-k="h" type="number" min="0" step="0.1" inputmode="decimal" value="'+E(r.h)+'" aria-label="Ceiling height in metres"></div><div class="u" data-l="Doors"><input data-i="'+i+'" data-k="d" type="number" min="0" step="1" inputmode="numeric" value="'+E(r.d)+'" aria-label="Doors"></div><div class="u" data-l="Windows"><input data-i="'+i+'" data-k="wi" type="number" min="0" step="1" inputmode="numeric" value="'+E(r.wi)+'" aria-label="Windows"></div><label class="m"><input type="checkbox" data-i="'+i+'" data-k="c"'+(r.c?' checked':'')+' aria-label="Paint the ceiling"><span>Ceiling</span></label><label class="m"><input type="checkbox" data-i="'+i+'" data-k="p"'+(r.p?' checked':'')+' aria-label="New plaster"><span>New plaster</span></label><button class="x" type="button" data-del="'+i+'" aria-label="Remove room">×</button></div>'}).join('')}
+// Cheapest-fit tins: least paint over the need, then fewest tins
+function tins(L){if(L<=0)return {t:[],v:0};var best=null;for(var a=0;a<=Math.ceil(L/10)+1;a++)for(var b=0;b<=3;b++)for(var c=0;c<=3;c++){var v=a*10+b*5+c*2.5;if(v+1e-9<L)continue;var k=[v,a+b+c];if(!best||k[0]<best.k[0]-1e-9||(Math.abs(k[0]-best.k[0])<1e-9&&k[1]<best.k[1]))best={k:k,a:a,b:b,c:c}}var t=[];if(best.a)t.push(best.a+' × 10 L');if(best.b)t.push(best.b+' × 5 L');if(best.c)t.push(best.c+' × 2.5 L');return {t:t,v:best.k[0]}}
+function fmt(n){return (Math.round(n*10)/10).toLocaleString('en-GB')}
+function calc(){
+ var cov=num($('pcov').value)||12,coats=+$('pcoats').value||2,door=+$('pdoor').value||0,win=+$('pwin').value||0,ex=+$('pextra').value||0;
+ try{localStorage.setItem(K,JSON.stringify({rooms:rooms,set:{pcov:$('pcov').value,pcoats:$('pcoats').value,pdoor:$('pdoor').value,pwin:$('pwin').value,pextra:$('pextra').value}}))}catch(e){}
+ var tw=0,tc=0,twl=0,tcl=0,rows='',sch=[];
+ rooms.forEach(function(r){var l=num(r.l),w=num(r.w),h=num(r.h);if(!l||!w)return;var wa=Math.max(0,2*(l+w)*h-num(r.d)*door-num(r.wi)*win),ca=r.c?l*w:0,co=coats+(r.p?1:0);
+  var wl=wa*co/cov*(1+ex),cl=ca*co/cov*(1+ex);tw+=wa;tc+=ca;twl+=wl;tcl+=cl;
+  rows+='<tr><td>'+E(r.n||'Room')+(r.p?' <small>(+ mist coat)</small>':'')+'</td><td>'+fmt(wa)+' m²</td><td>'+fmt(wl)+' L</td><td>'+(r.c?fmt(ca)+' m²':'-')+'</td><td>'+(r.c?fmt(cl)+' L':'-')+'</td></tr>';
+  sch.push([r.n||'Room','Walls',fmt(wa)+' m²',co,fmt(wl)+' L']);if(r.c)sch.push([r.n||'Room','Ceiling',fmt(ca)+' m²',co,fmt(cl)+' L'])});
+ $('pwl').textContent=fmt(twl)+' L';$('pcl').textContent=fmt(tcl)+' L';$('pwa').textContent=fmt(tw);$('pca').textContent=fmt(tc);
+ $('ptab').innerHTML=rows?'<tr><th>Room</th><th>Walls</th><th>Wall paint</th><th>Ceiling</th><th>Ceiling paint</th></tr>'+rows:'';
+ var a=tins(twl),b=tins(tcl),m='';
+ if(twl>0)m+='Walls: buy <b>'+a.t.join(' + ')+'</b> ('+fmt(a.v)+' L). ';
+ if(tcl>0)m+='Ceilings: buy <b>'+b.t.join(' + ')+'</b> ('+fmt(b.v)+' L).';
+ if(!m)m='Add a room with its length and width to see how much paint you need.';
+ else m+=' Based on '+coats+' coat'+(coats>1?'s':'')+' at '+fmt(cov)+' m² per litre'+(ex?', plus '+Math.round(ex*100)+'% extra':'')+'. Same colour on walls and ceilings? Add the litres together.';
+ $('pmsg').innerHTML=m;
+ var ps=$('psch');if(ps){var h='<table class="fm-t"><tr><th style="width:18%">Room</th><th style="width:10%">Surface</th><th style="width:10%">Area</th><th style="width:24%">Brand & colour</th><th style="width:12%">Finish</th><th style="width:7%">Coats</th><th style="width:9%">Litres</th><th style="width:10%">Initials</th></tr>';var f='<td><span class="fill" contenteditable="true"></span></td>';
+  sch.slice(0,14).forEach(function(s){h+='<tr><td class="pre">'+E(s[0])+'</td><td class="pre">'+s[1]+'</td><td class="pre">'+s[2]+'</td>'+f+f+'<td class="pre">'+s[3]+'</td><td class="pre">'+s[4]+'</td>'+f+'</tr>'});
+  for(var i=sch.slice(0,14).length;i<Math.max(sch.length,8)&&i<14;i++)h+='<tr>'+f+f+f+f+f+f+f+f+'</tr>';
+  ps.innerHTML=h+'</table>'}
+}
+$('prooms').addEventListener('input',function(e){var t=e.target;if(t.dataset.i==null)return;rooms[t.dataset.i][t.dataset.k]=t.type==='checkbox'?t.checked:t.value;calc()});
+$('prooms').addEventListener('change',function(e){var t=e.target;if(t.type==='checkbox'){rooms[t.dataset.i][t.dataset.k]=t.checked;calc()}});
+$('prooms').addEventListener('click',function(e){var d=e.target.dataset.del;if(d!=null){rooms.splice(+d,1);draw();calc()}});
+$('padd').onclick=function(){rooms.push({n:'Room '+(rooms.length+1),l:'',w:'',h:'2.4',d:'1',wi:'1',c:true,p:false});draw();calc();var l=$('prooms').querySelectorAll('.n');l[l.length-1].focus()};
+['pcov','pcoats','pdoor','pwin','pextra'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+draw();
+FORM.after=function(){if(window._pc)return;window._pc=1;calc()};
+})();
+</script>
+<script src="form-maker.js"></script>
+</body>
+</html>
