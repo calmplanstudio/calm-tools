@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Do I Need to Do a Self Assessment Tax Return? Free 2025-26 Checker</title>
+<meta name="description" content="Free UK checker: tick what applied to you from 6 April 2025 to 5 April 2026 and see if you need to file a Self Assessment tax return by 31 January 2027, and what to do next.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/do-i-need-to-file-self-assessment.html">
+<meta property="og:title" content="Do I Need to Do a Self Assessment Tax Return? (2025-26 checker)">
+<meta property="og:description" content="Tick what applied to you in 2025-26 and see if you need to file by 31 January 2027. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calmplanstudio.github.io/calm-tools/do-i-need-to-file-self-assessment.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:15px;font-weight:400}
+.check input{margin-top:4px;width:auto;flex:none}
+.check small{display:block;color:var(--soft);font-size:13px}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:14px}
+.verdict{font-size:22px;font-weight:800;margin:0 0 6px}
+.v-yes{color:#b5442c}.v-maybe{color:#a06a12}.v-no{color:var(--accent)}
+.count{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0}
+.count div{background:var(--tint);border-radius:10px;padding:10px 14px;text-align:center;min-width:80px}
+.count b{display:block;font-size:24px}
+.count span{font-size:12px;color:var(--soft)}
+ol.steps li{margin:6px 0}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="self-assessment-calculator.html">Tax</a><a href="self-employed-expenses-checklist.html">Expenses</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>Do I need to do a Self Assessment tax return?</h1>
+<p style="margin:-6px 0 10px;color:var(--soft);font-size:14px">For the 2025-26 tax year (6 April 2025 to 5 April 2026). The online deadline is 31 January 2027.</p>
+<p class="lede">Most people who pay all their tax through their wages or pension don't need to file. Tick anything that applied to you in 2025-26 to see if you do, and what to do next.</p>
+
+<div class="card noprint" id="cd">
+<h2>Time left to file online and pay</h2>
+<div class="count"><div><b id="cdD">-</b><span>days</span></div><div><b id="cdH">-</b><span>hours</span></div><div><b id="cdM">-</b><span>minutes</span></div></div>
+<p style="font-size:14px;color:var(--soft);margin:10px 0 0" id="cdT">Deadline: 11:59pm on Sunday 31 January 2027 (UK time).</p>
+</div>
+
+<div class="card">
+<h2>In 2025-26, did any of these apply to you?</h2>
+<p style="font-weight:600;margin:6px 0 0">Work and business</p>
+<label class="check"><input type="checkbox" data-w="must" id="q1"><span>I was self-employed (a sole trader) and my income was over £1,000 before expenses<small>Includes side hustles, freelancing, gig apps, selling things you made or bought to resell, and CIS subcontracting. The £1,000 is the <a href="trading-allowance-calculator.html">trading allowance</a>.</small></span></label>
+<label class="check"><input type="checkbox" data-w="must" id="q2"><span>I was a partner in a business partnership</span></label>
+<label class="check"><input type="checkbox" data-w="must" id="q3"><span>I was an off-payroll (IR35) worker and I'm repaying a student or postgraduate loan</span></label>
+<p style="font-weight:600;margin:14px 0 0">Letters from HMRC</p>
+<label class="check"><input type="checkbox" data-w="must" id="q4"><span>HMRC sent me a notice or letter asking me to file a 2025-26 return<small>This often happens if you filed last year. If you no longer need to file, ask HMRC to cancel it before 31 January, or you can get a £100 penalty even with no tax to pay.</small></span></label>
+<p style="font-weight:600;margin:14px 0 0">Family</p>
+<label class="check"><input type="checkbox" data-w="hicbc" id="q5"><span>I or my partner got Child Benefit, and my income was over £60,000 and higher than my partner's<small>This is the High Income Child Benefit Charge. You may not need a return if you already pay it through your tax code.</small></span></label>
+<p style="font-weight:600;margin:14px 0 0">Other income</p>
+<label class="check"><input type="checkbox" data-w="must" id="q6"><span>I had income from renting out property or land of more than £1,000 before expenses<small>Not counting a room let in your own home under Rent a Room (up to £7,500), unless you want to claim expenses instead.</small></span></label>
+<label class="check"><input type="checkbox" data-w="must" id="q7"><span>I had savings interest of more than £10,000, or dividends of more than £10,000<small>Interest and dividends inside an ISA don't count.</small></span></label>
+<label class="check"><input type="checkbox" data-w="untaxed" id="q8"><span>I had other income that wasn't taxed, such as tips or commission, of £2,500 or more</span></label>
+<label class="check"><input type="checkbox" data-w="maybe" id="q9"><span>I had smaller untaxed income (savings interest over my tax-free allowance, tips, commission or dividends over £500) but below the limits above<small>HMRC can often collect this through your tax code instead. Tell them, but you may not need a return.</small></span></label>
+<label class="check"><input type="checkbox" data-w="must" id="q10"><span>I had income from abroad, or I lived abroad and had UK income</span></label>
+<p style="font-weight:600;margin:14px 0 0">Selling things</p>
+<label class="check"><input type="checkbox" data-w="cgt" id="q11"><span>I sold or gave away shares, crypto, a second home or another asset and made a gain over the £3,000 tax-free amount<small>If this is your only reason, you can report it with HMRC's <a href="https://www.gov.uk/report-and-pay-your-capital-gains-tax/if-you-have-other-capital-gains-to-report" rel="noopener">real-time Capital Gains Tax service</a> instead (for 2025-26 gains, by 31 December 2026). If you file a return anyway, you also report sales over £50,000 in total, even with no gain. UK property sales may already be reported through the 60-day property service.</small></span></label>
+<label class="check"><input type="checkbox" data-w="maybe" id="q12"><span>I sold my own unwanted stuff on Vinted, eBay or Depop<small>Selling your own things for less than you paid is usually not taxable. <a href="vinted-ebay-hmrc-checker.html">Check with the Vinted and eBay HMRC checker</a>.</small></span></label>
+<p style="font-weight:600;margin:14px 0 0">Claims</p>
+<label class="check"><input type="checkbox" data-w="maybe" id="q13"><span>I'm a higher or additional-rate taxpayer and paid into a personal pension or gave to charity with Gift Aid<small>You can claim extra tax relief. A return is one way to do it; for some people HMRC can adjust the tax code instead.</small></span></label>
+<p style="font-weight:600;margin:14px 0 0">Anything else</p>
+<label class="check"><input type="checkbox" data-w="maybe" id="q14"><span>Something else: I'm a trustee or executor, my pension savings went over my annual allowance, I'm a company director with untaxed income, or I'm a minister of religion or Lloyd's underwriter<small>These can need a return. Check with <a href="https://www.gov.uk/check-if-you-need-tax-return" rel="noopener">HMRC's checker</a>.</small></span></label>
+<label class="check"><input type="checkbox" data-w="none" id="q0"><span>None of these: I only had wages or a pension taxed through PAYE</span></label>
+</div>
+
+<div class="card">
+<h2>Your answer</h2>
+<p class="verdict" id="vd">Tick what applied to you above.</p>
+<div id="vx"></div>
+<div id="next" class="hide">
+<h3 style="margin:18px 0 6px">What to do next</h3>
+<ol class="steps" id="steps"></ol>
+</div>
+</div>
+
+<div class="card noprint">
+<h3>Free: Self Assessment checklist 2025-26</h3>
+<p>A printable checklist of everything to gather before you log in: your UTR, Government Gateway details, P60 or P45, income records, expenses and the key dates. Free download, no catch.</p>
+<a class="btn" href="https://payhip.com/b/WCXs4">Get the free checklist</a>
+</div>
+
+<div class="card noprint">
+<h3>Self-employed? Get your numbers ready in an evening</h3>
+<p>The UK Self-Employed Tax Tracker 2025-26 is an Excel and Google Sheets spreadsheet. Type in your income and expenses and it fills in your SA103S boxes, checks if the £1,000 trading allowance beats your expenses, and estimates your tax, NI and payments on account. £7, instant download.</p>
+<a class="btn" href="https://payhip.com/b/tSE5I">See the Tax Tracker</a>
+<p style="margin:10px 0 0;font-size:14px">Use code <b>CALMTOOLS</b> at checkout for 20% off: £5.60 instead of £7. Also sell on Vinted or eBay? The <a href="https://payhip.com/b/ljqis">Self Assessment bundle</a> adds the Seller Tax Tracker for £10.</p>
+</div>
+
+<div class="card">
+<h2>Common questions</h2>
+<details><summary>I'm employed and have a small side hustle. Do I need to file?</summary><p>Only if your side income was over £1,000 before expenses. Up to £1,000, the trading allowance covers it and you usually don't need to tell HMRC. Over £1,000, you register for Self Assessment and file, even if your expenses wipe out the profit. <a href="trading-allowance-calculator.html">Check with the trading allowance calculator</a>.</p></details>
+<details><summary>I've never filed before. Is it too late for 2025-26?</summary><p>The deadline to register was 5 October 2026, but register now anyway. Your Unique Taxpayer Reference (UTR) comes by post, so don't leave it until the last week. If you file and pay by 31 January 2027, you can usually avoid penalties for registering late.</p></details>
+<details><summary>What happens if I miss 31 January?</summary><p>There's a £100 penalty straight away, even if you owe no tax. After 3 months, daily penalties of £10 start, and there are more at 6 and 12 months, plus interest and late payment penalties on tax you owe. <a href="self-assessment-late-penalty-calculator.html">See what you'd owe with the late penalty calculator</a>.</p></details>
+<details><summary>What do I pay on 31 January?</summary><p>Any tax still owed for 2025-26, plus usually your first payment on account for 2026-27 if your bill is £1,000 or more. <a href="payments-on-account-calculator.html">Work it out with the payments on account calculator</a>, or <a href="self-assessment-calculator.html">estimate your whole tax bill</a>.</p></details>
+<details><summary>Does Making Tax Digital change this?</summary><p>Not for how you file the 2025-26 return: you still file it in the usual way by 31 January 2027. But the return you're filing now decides whether you join Making Tax Digital in April 2027. If your self-employment and property income added together (before expenses) was over £30,000 in 2025-26, you'll need to keep digital records and send quarterly updates from 6 April 2027. The threshold is £50,000 for those who joined in April 2026.</p></details>
+</div>
+
+<footer>A rough guide, not tax advice. Your situation decides whether you need to file: check with <a href="https://www.gov.uk/check-if-you-need-tax-return" rel="noopener">HMRC's official checker on GOV.UK</a>. Nothing you type leaves your device.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const boxes=[...document.querySelectorAll('input[data-w]')];
+const K='cpsNeed';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+boxes.forEach(b=>{if(S[b.id])b.checked=true;b.addEventListener('change',()=>{if(b.id==='q0'&&b.checked)boxes.forEach(o=>{if(o!==b)o.checked=false});else if(b.checked)$('q0').checked=false;calc()})});
+const txt={q1:'you were self-employed with income over £1,000',q2:'you were in a partnership',q3:'you were an off-payroll worker repaying a student loan',q4:'HMRC asked you to file',q6:'you had property income over £1,000',q7:'you had savings or dividend income over £10,000',q8:'you had untaxed income of £2,500 or more',q10:'you had foreign income or lived abroad',q11:'you have Capital Gains Tax to report',q5:'the High Income Child Benefit Charge applies to you'};
+function li(h){return '<li>'+h+'</li>'}
+function calc(){
+ const on=boxes.filter(b=>b.checked),S2={};on.forEach(b=>S2[b.id]=1);try{localStorage.setItem(K,JSON.stringify(S2))}catch(e){}
+ const w=t=>on.some(b=>b.dataset.w===t);
+ const must=on.filter(b=>['must','untaxed','cgt'].includes(b.dataset.w));
+ const vd=$('vd'),vx=$('vx'),st=$('steps'),nx=$('next');
+ vd.className='verdict';let s=[];
+ if(!on.length){vd.textContent='Tick what applied to you above.';vx.innerHTML='';nx.classList.add('hide');return}
+ nx.classList.remove('hide');
+ if(must.length){
+  vd.textContent='Yes, it looks like you need to file.';vd.classList.add('v-yes');
+  vx.innerHTML='<div class="note">Because '+must.map(b=>txt[b.id]).join(', and ')+(w('hicbc')?', and the High Income Child Benefit Charge applies to you':'')+'.</div>';
+  if(must.length===1&&must[0].id==='q11'&&!w('hicbc'))vx.innerHTML+='<div class="note">If Capital Gains Tax is your only reason, you can use HMRC\'s <a href="https://www.gov.uk/report-and-pay-your-capital-gains-tax/if-you-have-other-capital-gains-to-report" rel="noopener">real-time Capital Gains Tax service</a> instead of a full return. For 2025-26 gains, report by 31 December 2026 and pay by 31 January 2027.</div>';
+  s.push(li('<b>Check you\'re registered.</b> If you have a UTR (a 10-digit number on HMRC letters) and filed before, you\'re set. If not, <a href="https://www.gov.uk/register-for-self-assessment" rel="noopener">register on GOV.UK</a> now: the UTR comes by post.'));
+  s.push(li('<b>Gather your paperwork.</b> P60 or P45, income and expense records, bank interest, any letters from HMRC. The <a href="https://payhip.com/b/WCXs4">free checklist</a> lists it all.'));
+  if(w('must')&&($('q1').checked||$('q2').checked))s.push(li('<b>Add up your income and expenses.</b> Use the <a href="self-employed-expenses-checklist.html">expenses checklist</a> and <a href="mileage-calculator-self-employed.html">mileage calculator</a> so you don\'t miss anything you can claim.'));
+  s.push(li('<b>Estimate what you\'ll owe</b> with the <a href="self-assessment-calculator.html">Self Assessment calculator</a> and <a href="payments-on-account-calculator.html">payments on account calculator</a>, so 31 January holds no surprises.'));
+  s.push(li('<b>File online and pay by 31 January 2027.</b> Don\'t leave it to the last day: HMRC\'s phone lines and the website are busiest that week.'));
+ }else if(w('hicbc')){
+  vd.textContent='Maybe: it depends how you pay the charge.';vd.classList.add('v-maybe');
+  vx.innerHTML='<div class="note">If you have no other reason to file, you can usually pay the High Income Child Benefit Charge through your tax code instead of a return. If you haven\'t sorted that out for 2025-26, you need to file, or tell HMRC.</div>';
+  s.push(li('<b>Check how you pay it.</b> Use <a href="https://www.gov.uk/child-benefit-tax-charge" rel="noopener">GOV.UK: High Income Child Benefit Charge</a> to pay through your tax code or register for Self Assessment.'));
+  s.push(li('<b>If you file, do it by 31 January 2027.</b> Your income over £60,000 decides the charge: 1% of the Child Benefit for every £200, and all of it at £80,000.'));
+ }else if(w('maybe')){
+  vd.textContent='Probably not, but tell HMRC or check.';vd.classList.add('v-maybe');
+  vx.innerHTML='<div class="note">What you ticked doesn\'t normally need a full return on its own. HMRC can usually sort it through your tax code, or you may be able to claim without filing.</div>';
+  s.push(li('<b>Confirm with HMRC\'s checker:</b> <a href="https://www.gov.uk/check-if-you-need-tax-return" rel="noopener">GOV.UK: check if you need a tax return</a>.'));
+  if($('q9').checked)s.push(li('<b>Tell HMRC about small untaxed income</b> through your personal tax account or the HMRC app so they can adjust your tax code.'));
+  if($('q13').checked)s.push(li('<b>Claim your extra pension or Gift Aid relief</b>: it can be worth 20% or more of what you paid in. A return is one way to claim.'));
+ }else{
+  vd.textContent='No, you probably don\'t need to file.';vd.classList.add('v-no');
+  vx.innerHTML='<div class="note">If your only income was wages or a pension taxed through PAYE, you usually don\'t need a return. Only file if HMRC has asked you to.</div>';
+  s.push(li('<b>Got a letter asking you to file?</b> Then you must file, or ask HMRC to withdraw it before 31 January to avoid a £100 penalty.'));
+  s.push(li('<b>Thinking of starting a side hustle in 2027?</b> Keep records from day one. Income over £1,000 means you\'ll file for 2026-27, due 31 January 2028.'));
+ }
+ st.innerHTML=s.join('');
+}
+function tick(){
+ const end=Date.UTC(2027,0,31,23,59,59);let ms=end-Date.now();
+ if(ms<=0){$('cdD').textContent='0';$('cdH').textContent='0';$('cdM').textContent='0';$('cdT').textContent='The 31 January 2027 deadline has passed. File as soon as you can to keep penalties down.';return}
+ $('cdD').textContent=Math.floor(ms/864e5);$('cdH').textContent=Math.floor(ms%864e5/36e5);$('cdM').textContent=Math.floor(ms%36e5/6e4);
+}
+tick();setInterval(tick,30000);calc();
+</script>
+</body>
+</html>
