@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinking Funds Calculator UK: What to Save Each Month for 2027</title>
+<meta name="description" content="Free UK sinking funds calculator. List your yearly costs (car insurance, MOT, TV Licence, Christmas, birthdays) and when they're due, and see exactly what to save each month and each pay day in 2027.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/sinking-funds-calculator.html">
+<meta property="og:title" content="Sinking Funds Calculator (UK, 2027)">
+<meta property="og:description" content="See what to save each month for car insurance, the MOT, Christmas and every other yearly bill. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calmplanstudio.github.io/calm-tools/sinking-funds-calculator.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.fr{display:grid;grid-template-columns:1fr 110px 120px 100px 32px;gap:8px;align-items:center;margin-bottom:8px}
+.fr.h{font-size:13px;color:var(--soft);font-weight:600;margin-bottom:4px}
+.fr input,.fr select{padding:8px 9px}
+.fr .x{border:0;background:none;font-size:20px;color:var(--soft);cursor:pointer;padding:0}
+.money{position:relative}
+.money:before{content:"£";position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.money input{padding-left:20px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+table.sum{width:100%;border-collapse:collapse;font-size:15px}
+table.sum th{text-align:left;font-size:13px;color:var(--soft);padding:4px 0}
+table.sum th:not(:first-child),table.sum td:not(:first-child){text-align:right}
+table.sum td{padding:8px 0;border-top:1px solid var(--line)}
+table.sum tr.total td{font-weight:700;font-size:16px}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:14px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
+@media (max-width:560px){
+ .fr{grid-template-columns:1fr 1fr 1fr 32px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+ .fr .n{grid-column:1/4}
+ .fr.h{display:none}
+ .fr .x{grid-row:1;grid-column:4}
+ .row2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="budget-calculator-50-30-20.html">Budget</a><a href="debt-snowball-calculator.html">Debt</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>Sinking funds calculator</h1>
+<p class="lede">A sinking fund is money you put aside each month for a bill you know is coming, so car insurance, the MOT or Christmas never land on one pay day. List your yearly costs and when they're due to see what to save.</p>
+
+<div class="card">
+<div class="row2">
+<div><label for="start">I'll start saving in</label><select id="start"></select></div>
+<div><label for="freq">I'm paid</label><select id="freq"><option value="12">Monthly</option><option value="13">Every 4 weeks</option><option value="26">Fortnightly</option><option value="52">Weekly</option></select></div>
+</div>
+<div class="fr h"><span>What it's for</span><span>Cost</span><span>Next due</span><span>Saved so far</span><span></span></div>
+<div id="list"></div>
+<button class="ghost noprint" id="add" type="button">+ Add another</button>
+<button class="ghost noprint" id="eg" type="button" style="margin-left:6px">Fill in example amounts</button>
+</div>
+
+<div class="card">
+<h2>Your sinking funds plan</h2>
+<table class="sum">
+<thead><tr><th>Fund</th><th>Save a month</th><th>From then on</th></tr></thead>
+<tbody id="out"></tbody>
+</table>
+<div class="note" id="msg">Add a cost and when it's due to see your plan.</div>
+<p class="noprint" style="margin:14px 0 0"><button type="button" onclick="window.print()">Print my plan</button></p>
+</div>
+
+<div class="cta noprint">
+<img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1k9odthd1q6t18av1p8nt7218bv1f.png" alt="UK Budget Spreadsheet 2027 cover" width="120" loading="lazy">
+<div>
+<h3>Run every sinking fund from one spreadsheet</h3>
+<p>The UK Budget Spreadsheet 2027 has a Sinking Funds tab that tracks each pot against its target and tells you if you're on track, plus pay-day-to-pay-day budgets, a bills tracker, debt payoff and a net worth chart. Spend from a pot and it comes off the fund, not this month's budget. Excel and Google Sheets, £8, instant download.</p>
+<a class="btn" href="https://payhip.com/b/j1lyx">See the Budget Spreadsheet</a>
+<p style="margin:10px 0 0;font-size:14px;color:#d6dcdd">Prefer paper? The <a href="https://payhip.com/b/pDxPj" style="color:#fff">Money Reset Kit</a> (£5) has a printable 6-pot sinking funds page.</p>
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h2>Common questions</h2>
+<details><summary>How is the monthly amount worked out?</summary><p>For each fund, the calculator takes what you still need (the cost minus what you've already saved) and splits it over the months between your start month and the month it's due. So a £360 car insurance bill due in April, starting in January, is £120 a month for 3 months. After the bill is paid, the steady amount for next time is the cost ÷ 12.</p></details>
+<details><summary>Which sinking funds do most UK households need?</summary><p>Common ones are Christmas, birthdays, car insurance, the MOT and car service, road tax if you pay it yearly, the TV Licence, home and contents insurance, holidays, school uniform and trips, pet costs, and annual subscriptions like Amazon Prime. Add a "just in case" fund for things that break, too.</p></details>
+<details><summary>Where should I keep the money?</summary><p>Somewhere separate from your spending account, so it doesn't get spent by accident. Many UK banking apps let you open free savings pots and name each one. An easy-access savings account or cash ISA also works, and earns interest while it waits.</p></details>
+<details><summary>Sinking fund or emergency fund?</summary><p>A sinking fund is for costs you know are coming. An emergency fund is for the ones you can't predict, like losing work or a big repair. You need both: start with a small emergency fund, then build your sinking funds. Use the <a href="savings-goal-calculator.html">savings goal calculator</a> to plan your emergency fund.</p></details>
+</div>
+
+<footer>A planning guide. Check your own bill dates and amounts. Nothing you type leaves your device.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DEF=[['Christmas',11,600],['Car insurance',3,550],['MOT and service',5,250],['TV Licence',3,180],['Birthdays and gifts',2,300],['Holiday',6,1200],['Home and contents insurance',8,250],['School uniform',7,150]];
+const now=new Date();let sy=now.getFullYear(),sm=now.getMonth();if(sy<2027){sy=2027;sm=0}
+const opts=[];for(let i=0;i<12;i++){const m=(sm+i)%12,y=sy+Math.floor((sm+i)/12);opts.push([y*12+m,MN[m]+' '+y])}
+$('start').innerHTML=opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+const K='cpsSink';let S=null;try{S=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+let rows=S&&S.rows?S.rows:DEF.map(d=>({n:d[0],due:d[1],c:'',s:''}));
+if(S&&S.start&&opts.some(o=>o[0]==S.start))$('start').value=S.start;
+if(S&&S.freq)$('freq').value=S.freq;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function draw(){
+ $('list').innerHTML=rows.map((r,i)=>`<div class="fr"><input class="n" data-i="${i}" data-k="n" value="${esc(r.n)}" aria-label="What it's for"><div class="money"><input data-i="${i}" data-k="c" type="number" min="0" step="1" inputmode="decimal" placeholder="Cost" value="${esc(r.c)}" aria-label="Cost"></div><select data-i="${i}" data-k="due" aria-label="Next due">${MN.map((m,j)=>`<option value="${j}"${j==r.due?' selected':''}>${m.slice(0,3)}</option>`).join('')}</select><div class="money"><input data-i="${i}" data-k="s" type="number" min="0" step="1" inputmode="decimal" placeholder="0" value="${esc(r.s)}" aria-label="Saved so far"></div><button class="x" data-del="${i}" type="button" aria-label="Remove">×</button></div>`).join('');
+}
+$('list').addEventListener('input',e=>{const t=e.target;if(t.dataset.i===undefined)return;rows[t.dataset.i][t.dataset.k]=t.dataset.k==='due'?+t.value:t.value;calc()});
+$('list').addEventListener('change',e=>{const t=e.target;if(t.dataset.k==='due'){rows[t.dataset.i].due=+t.value;calc()}});
+$('list').addEventListener('click',e=>{const d=e.target.dataset.del;if(d!==undefined){rows.splice(+d,1);draw();calc()}});
+$('add').onclick=()=>{rows.push({n:'',due:sm,c:'',s:''});draw();calc();const l=$('list').querySelectorAll('.n');l[l.length-1].focus()};
+$('eg').onclick=()=>{rows.forEach(r=>{const d=DEF.find(x=>x[0]===r.n);if(d&&!r.c)r.c=String(d[2])});draw();calc()};
+$('start').onchange=calc;$('freq').onchange=calc;
+const f=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){
+ const st=+$('start').value,fq=+$('freq').value,smo=st%12,sty=Math.floor(st/12);
+ try{localStorage.setItem(K,JSON.stringify({rows,start:st,freq:fq}))}catch(e){}
+ let tot=0,steady=0,html='',urgent=[];
+ rows.forEach(r=>{const c=Math.max(0,+r.c||0);if(!c)return;const s=Math.max(0,+r.s||0),need=Math.max(0,c-s);
+  let m=(r.due-smo+12)%12;const dy=sty+(r.due<smo?1:0);
+  const nm=r.n||'Unnamed fund';let pm,lbl;
+  if(m===0){pm=need;lbl=`${f(need)} now`;if(need>0)urgent.push(nm)}else{pm=need/m;lbl=f(pm)}
+  tot+=m===0?0:pm;steady+=c/12;
+  html+=`<tr><td>${esc(nm)}<br><span style="font-size:13px;color:var(--soft)">${f(c)} due ${MN[r.due]} ${dy}${m?`, ${m} month${m>1?'s':''} to save`:''}</span></td><td>${lbl}</td><td>${f(c/12)}</td></tr>`});
+ if(!html){$('out').innerHTML='';$('msg').textContent='Add a cost and when it\'s due to see your plan.';return}
+ const per=fq===12?'':` That's about ${f(tot*12/fq)} from each ${fq===13?'4-weekly':fq===26?'fortnightly':'weekly'} pay day.`;
+ html+=`<tr class="total"><td>Total</td><td>${f(tot)}</td><td>${f(steady)}</td></tr>`;
+ $('out').innerHTML=html;
+ let t=`Save ${f(tot)} a month to cover everything on time.${per} Once each bill has been paid, the steady amount is ${f(steady)} a month (${f(steady*12)} a year).`;
+ if(tot>steady*1.15)t+=' The first months cost more because some bills are close. It gets easier once you\'ve caught up.';
+ if(urgent.length)t+=` Due this month and not covered: ${urgent.map(esc).join(', ')}. Pay these from this month's budget, then start saving for next year.`;
+ $('msg').innerHTML=t;
+}
+draw();calc();
+</script>
+</body>
+</html>
