@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dry January Savings Calculator UK: How Much Will You Save?</title>
+<meta name="description" content="Free Dry January calculator for the UK. Enter what you usually drink at the pub and at home to see the money and units you'll save in January 2027, and over a year if you keep cutting back.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/dry-january-savings-calculator.html">
+<meta property="og:title" content="Dry January Savings Calculator (UK)">
+<meta property="og:description" content="See how much money and how many units you'll save in Dry January 2027. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calmplanstudio.github.io/calm-tools/dry-january-savings-calculator.html">
+<link rel="stylesheet" href="style.css">
+<style>
+table.dr{width:100%;border-collapse:collapse;font-size:15px}
+table.dr th{text-align:left;font-size:13px;color:var(--soft);font-weight:600;padding:4px 6px 6px 0}
+table.dr td{padding:6px 6px 6px 0;border-top:1px solid var(--line);vertical-align:middle}
+table.dr td:first-child{width:46%}
+table.dr input{padding:8px 10px}
+table.dr .money input{padding-left:22px}
+table.dr .u{display:block;font-size:12px;color:var(--soft)}
+.money{position:relative}
+.money:before{content:"£";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.money input{padding-left:22px}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:14px}
+.ideas li{margin:4px 0}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
+@media (max-width:560px){table.dr td:first-child{width:40%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="money-leak-finder.html">Money</a><a href="no-spend-january.html">No-spend</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>Dry January savings calculator</h1>
+<p class="lede">Enter what you drink in a normal week and what you pay. See what a month off alcohol saves you in January 2027, and what cutting back for the rest of the year could be worth.</p>
+
+<div class="card">
+<h2>A normal week for you</h2>
+<table class="dr">
+<tr><th>Drink</th><th>How many a week</th><th>Price each</th></tr>
+<tbody id="rows"></tbody>
+</table>
+<div class="field" style="margin-top:14px"><label for="extra">Extra costs on nights out each week (taxis, late-night food, rounds for others)</label><div class="money"><input id="extra" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0.00"></div></div>
+<p style="font-size:14px;color:var(--soft);margin:8px 0 0">Prices are typical UK examples (the average pub pint was £5.34 in May 2026). Change them to what you actually pay.</p>
+</div>
+
+<div class="card">
+<h2>What you'll save</h2>
+<div class="stats">
+<div class="stat"><b id="sJan">£0</b><span>in Dry January (31 days)</span></div>
+<div class="stat"><b id="sYear">£0</b><span>over a year if you cut back by <span id="cutL">50</span>% after January</span></div>
+<div class="stat"><b id="sUnits">0</b><span>units of alcohol skipped in January</span></div>
+</div>
+<div class="field" style="margin-top:16px"><label for="cut">After January, I'd like to cut back by: <span id="cutV">50</span>%</label><input id="cut" type="range" min="0" max="100" step="10" value="50"></div>
+<div class="note" id="msg">Add a drink above to see your savings.</div>
+</div>
+
+<div class="card">
+<h2>Make the money stick</h2>
+<p>Money you don't spend on drinks tends to vanish into other spending unless it has a job. Some ideas:</p>
+<ul class="ideas">
+<li>Set up a standing order for your weekly drinks money into a savings pot on the day you're paid.</li>
+<li>Put it towards a card or overdraft: see how much sooner you'd be debt-free with the <a href="debt-snowball-calculator.html">debt snowball calculator</a>.</li>
+<li>Pair it with a <a href="no-spend-january.html">no-spend January</a> or the <a href="52-week-savings-challenge.html">52-week savings challenge</a>.</li>
+<li>Give January a target: <a href="savings-goal-calculator.html">work out a savings goal</a> it can go towards.</li>
+</ul>
+</div>
+
+<div class="cta noprint">
+<img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1k88pio3nlmg1gtiu1nm41evu1j.png" alt="The Money Reset Kit printable cover" width="120" loading="lazy">
+<div>
+<h3>Reset your money for 2027</h3>
+<p>The Money Reset Kit is a 31-page UK printable budget planner: monthly and pay-day budgets, a savings tracker, sinking funds, debt payoff charts and a 30-day no-spend challenge. A4 and US Letter, plus a tablet version. £5, instant download.</p>
+<a class="btn" href="https://payhip.com/b/pDxPj">See the Money Reset Kit</a>
+</div>
+</div>
+<p class="noprint" style="font-size:14px;margin:10px 0 18px">Building a new habit too? The <a href="https://payhip.com/b/rRG3x">Habit &amp; Goal Tracker 2027</a> (£5) has dated monthly trackers, so you can tick off every dry day. Or get both with a budget spreadsheet in the <a href="https://payhip.com/b/j2Xg1">New Year Money bundle</a> (£12).</p>
+
+<div class="card">
+<h2>Common questions</h2>
+<details><summary>How are units worked out?</summary><p>A UK unit is 10ml of pure alcohol. Units = volume in ml × ABV % ÷ 1,000. A pint of 4% lager is about 2.3 units, a 175ml glass of 12% wine is 2.1, a 750ml bottle of 12% wine is 9, and a single 25ml measure of 40% spirit is 1. The UK low-risk guideline is no more than 14 units a week, spread over 3 or more days.</p></details>
+<details><summary>How many people do Dry January?</summary><p>Alcohol Change UK's polling found around 17.5 million UK adults planned a month off alcohol in January 2026, and saving money was the top reason drinkers gave for taking a break.</p></details>
+<details><summary>Is it safe to stop drinking suddenly?</summary><p>For most people, yes. But if you drink heavily every day and get shaky, sweaty or anxious when you stop, talk to your GP before you stop, because stopping suddenly can be dangerous. Free, confidential help is available from <a href="https://www.drinkaware.co.uk" rel="noopener">Drinkaware</a> and the Drinkline on 0300 123 1110.</p></details>
+</div>
+
+<footer>Your savings are an estimate from the numbers you enter. Prices are examples, not quotes. Calm Tools is not affiliated with Alcohol Change UK, which runs the Dry January® campaign. Nothing you type leaves your device.</footer>
+</div>
+<script>
+const D=[
+ {id:'pint',n:'Pint of beer, lager or cider at the pub',p:5.40,u:2.3},
+ {id:'wineg',n:'Large glass of wine (250ml) at the pub',p:8.00,u:3.0},
+ {id:'spirit',n:'Spirit and mixer at the pub',p:6.50,u:1.0},
+ {id:'cocktail',n:'Cocktail',p:10.00,u:2.0},
+ {id:'can',n:'Can of beer or cider at home (440ml)',p:1.80,u:1.8},
+ {id:'bottle',n:'Bottle of wine at home (750ml)',p:8.00,u:9.0},
+ {id:'spirith',n:'Spirits at home (per 70cl bottle)',p:18.00,u:28.0}
+];
+const $=id=>document.getElementById(id);
+const K='cpsDry';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+$('rows').innerHTML=D.map(d=>`<tr><td>${d.n}<span class="u">about ${d.u} unit${d.u===1?'':'s'} each</span></td><td><input id="q_${d.id}" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></td><td><div class="money"><input id="p_${d.id}" type="number" min="0" step="0.1" inputmode="decimal" value="${d.p.toFixed(2)}"></div></td></tr>`).join('');
+const ids=D.flatMap(d=>['q_'+d.id,'p_'+d.id]).concat(['extra','cut']);
+ids.forEach(id=>{const e=$(id);if(S[id]!==undefined)e.value=S[id];e.addEventListener('input',calc)});
+const v=id=>Math.max(0,+$(id).value||0);
+const f=n=>'£'+Math.round(n).toLocaleString('en-GB');
+function calc(){
+ const s={};ids.forEach(id=>s[id]=$(id).value);try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}
+ let wk=v('extra'),un=0;D.forEach(d=>{const q=v('q_'+d.id);wk+=q*v('p_'+d.id);un+=q*d.u});
+ const wks=31/7,cut=v('cut')/100;
+ const jan=wk*wks,yr=jan+wk*(365-31)/7*cut;
+ $('cutV').textContent=$('cutL').textContent=Math.round(cut*100);
+ $('sJan').textContent=f(jan);$('sYear').textContent=f(yr);$('sUnits').textContent=Math.round(un*wks).toLocaleString('en-GB');
+ const m=$('msg');
+ if(!wk){m.textContent='Add a drink above to see your savings.';return}
+ let t=`You spend about ${f(wk)} a week on drinking, or ${f(wk*52)} a year. A dry January keeps about ${f(jan)} in your pocket.`;
+ if(un>14)t+=` You're drinking about ${Math.round(un)} units a week, over the 14-unit low-risk guideline, so cutting back after January would help your health as well as your bank balance.`;
+ else if(un>0)t+=` You're drinking about ${Math.round(un)} units a week.`;
+ if(cut>0)t+=` Keep drinking ${Math.round(cut*100)}% less for the rest of the year and you'd save about ${f(yr)} in total.`;
+ m.textContent=t;
+}
+calc();
+</script>
+</body>
+</html>
