@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Man and Van Volume Calculator UK: What Size Van &amp; Move Inventory</title>
+<meta name="description" content="Free UK man and van volume calculator. Count your furniture and boxes room by room to see the cubic feet and cubic metres, which van size you need, and print a move inventory and condition list. For people moving and for man and van firms quoting a job.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/man-and-van-volume-calculator.html">
+<meta property="og:title" content="Man and Van Volume Calculator (UK)">
+<meta property="og:description" content="Count your furniture and boxes to see the cubic feet, the van size you need and a printable move inventory. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calmplanstudio.github.io/calm-tools/man-and-van-volume-calculator.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="printable.css">
+<link rel="stylesheet" href="form-maker.css">
+<style>.vroom{border-top:1px solid var(--line);padding:8px 0}
+.vroom summary{font-weight:700;cursor:pointer;padding:4px 0}
+.vroom summary span{font-weight:400;color:var(--soft);font-size:14px;margin-left:6px}
+.vitem{display:grid;grid-template-columns:1fr 34px 54px 34px;gap:6px;align-items:center;margin:6px 0;font-size:15px}
+.vitem button{padding:4px 0;border-radius:8px;background:var(--tint);color:var(--accent);font-size:18px;line-height:1.2}
+.vitem input{padding:6px;text-align:center}
+.vitem small{color:var(--soft)}
+.vmsg{font-size:17px;margin:14px 0 8px}
+.vbar{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.vbar .bar{height:12px;margin:0}
+.vbar.fit b{color:var(--accent)}
+.vbar.best{font-weight:700}
+@media (max-width:560px){.vbar{grid-template-columns:110px 1fr 56px;font-size:13px}}
+#invt table{font-size:12px}
+.vsticky{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:10px 16px;font-size:15px;text-align:center;z-index:9;display:none}.vsticky.on{display:block}.vsticky b{color:var(--warm)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="free-invoice-template-uk.html">Invoice</a><a href="free-quote-template-uk.html">Quote</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>Man and van volume calculator</h1>
+<p class="lede">Count what's moving, room by room, to see roughly how much space it takes and which van fits it. Then print the move inventory and condition list for moving day. Handy for anyone moving, and for man and van firms quoting a job.</p>
+<p class="fm-cta-mini noprint">Free, no sign-up and nothing to download. Need every form for the business? The <a href="https://payhip.com/b/RHAqW">UK Man and Van Business Kit</a> has 18 printable pages plus a quote and invoice spreadsheet for £7.</p>
+<div class="card noprint" id="vcalc">
+<h2>1. Count what's moving</h2>
+<p class="hint" style="margin:-4px 0 12px">Use + and − or type a number. Sizes are typical, in cubic feet.</p>
+<div id="vrooms"></div>
+<p style="margin:12px 0 0"><button type="button" class="ghost" id="vclear">Reset all counts</button></p>
+</div>
+<div class="card noprint" id="vres" aria-live="polite">
+<h2>2. Your result</h2>
+<div class="stats"><div class="stat"><b id="vcf">0</b><span>cubic feet (incl. 15% for gaps)</span></div><div class="stat"><b id="vm3">0</b><span>cubic metres</span></div><div class="stat"><b id="vitems">0</b><span>items and boxes</span></div></div>
+<p id="vmsg" class="vmsg"></p>
+<div id="vbars"></div>
+</div>
+<div class="vsticky noprint" id="vsticky" aria-hidden="true"></div>
+
+<div class="card noprint" id="settings"></div>
+<div class="toolbar fm-bar noprint"><button type="button" data-act="print">Print or save as PDF</button><button type="button" class="ghost" data-act="blank">Print blank copy</button><button type="button" class="ghost" data-act="clear">Clear answers</button></div>
+<p class="fm-sub noprint">The inventory below fills in from your counts. Add the condition of each item on moving day, then both sign. Print or save it as a PDF.</p>
+<div class="noprint" id="pick" style="margin:0 0 14px"></div>
+
+<div id="sheets"></div>
+<div class="cta noprint">
+<img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1ka31e2e1q0f1062lto1b7711bo1f.png" alt="UK Man and Van Business Kit cover" width="120" height="120" loading="lazy">
+<div><h3>Get the full Man and Van paperwork set</h3>
+<p>Move survey and quote, move agreement, daily job sheet, moving day checklist, delivery sign-off, house clearance job sheet, waste log and daily van check, plus a quote spreadsheet with a move volume calculator. Typeable PDFs in A4 and US Letter plus an ink-saver edition, and an invoice and quote workbook for Excel or Google Sheets. £7, instant download.</p>
+<a class="btn" href="https://payhip.com/b/RHAqW">See the UK Man and Van Business Kit</a></div>
+</div>
+<div class="card guide noprint" style="margin-top:18px">
+<h2>How the volume calculator works</h2>
+<p>Each item has a typical size in cubic feet, the measure most UK removal firms use (1 cubic metre is about 35.3 cubic feet). The calculator adds them up and allows 15% extra, because furniture never packs perfectly, then compares the total with typical load spaces for common vans.</p>
+<h3>Typical van sizes</h3>
+<ul>
+<li><b>Small van</b> (Transit Connect, Berlingo, short wheelbase): about 100 to 200 cu ft. A single room or a student move.</li>
+<li><b>Medium wheelbase van</b> (Transit, Sprinter): about 280 to 380 cu ft. A studio or small 1-bed flat.</li>
+<li><b>Long wheelbase van</b>: about 380 to 530 cu ft. A 1 to 2 bed flat.</li>
+<li><b>3.5 tonne Luton</b>: about 550 to 650 cu ft. A 2-bed flat or small house.</li>
+<li><b>7.5 tonne lorry</b>: about 650 to 880 cu ft. A 3-bed house. Larger homes usually need two vans or two trips.</li>
+</ul>
+<p>Load spaces differ between models, so treat the result as a guide and check with your mover. Heavy items matter too: a 3.5 tonne Luton usually carries about 1 to 1.2 tonnes.</p>
+<h3>For man and van firms</h3>
+<p>Send customers this page before a phone quote. They count their own furniture, and you get a clear inventory to quote from. On the day, use the printed list to note condition before loading, which saves arguments about scratches later.</p>
+</div>
+<div class="card guide noprint">
+<h2>Common questions</h2>
+<details class="q"><summary>How many cubic feet is a 2 bed flat?</summary><p>Usually about 400 to 600 cubic feet, depending on how much furniture and how many boxes there are. Count yours above for a better estimate.</p></details><details class="q"><summary>How many boxes fit in a Luton van?</summary><p>A medium removal box is about 3 cubic feet, so a 550 cubic foot Luton holds roughly 150 to 180 boxes if it carried nothing else. In real moves, furniture takes most of the space.</p></details><details class="q"><summary>Is the volume an exact figure?</summary><p>No. It's an estimate from typical item sizes. Large sofas, American fridge freezers and garden furniture can take more room than expected, so leave some spare space.</p></details><details class="q"><summary>What&#x27;s in the full man and van kit?</summary><p>A move survey and quote form, inventory and condition list, a move agreement with 14-day right to cancel wording, a daily job sheet, a moving day checklist, a delivery sign-off, a house clearance job sheet, a waste log and a daily van check, plus a quote and invoice spreadsheet with a move volume calculator. £7.</p></details>
+</div>
+<p class="noprint" style="font-size:15px">More free tools for your business: <a href="free-quote-template-uk.html">Free quote template</a> · <a href="free-invoice-template-uk.html">Free invoice template</a> · <a href="mileage-calculator-self-employed.html">Mileage calculator</a></p>
+<footer>A guide, not a quote. Your counts are saved in this browser so you can come back to them, and your business details are saved too. Nothing leaves your device, and the condition notes on the inventory are never saved.</footer>
+</div>
+<script>window.FORM={"id":"van","stepStart":3,"egName":"Swift Move Man and Van","foot":"Condition key: G good · S scratched · D dented · M marked · B broken","sheets":[{"title":"Move Inventory & Condition","sub":"Checked by both of us before loading","blocks":[{"t":"fields","cols":3,"items":["Customer","Phone","Move date"]},{"t":"fields","items":["Collect from","Deliver to"]},{"t":"html","html":"<div id=\"invt\"><\/div>"},{"t":"fields","items":["Items not moving / left behind|full"]},{"t":"p","text":"We agree this inventory and the condition noted is correct before loading by {biz}."},{"t":"sign","parties":["Customer","Mover"]}]}]};</script>
+<script>(function(){
+var R=[["Living room",[["3-seat sofa",50],["2-seat sofa",35],["Armchair",20],["Corner sofa",80],["Coffee table",10],["TV",8],["TV unit",12],["Bookcase",20],["Sideboard",30],["Lamp or side table",4],["Rug (rolled)",4]]],
+["Kitchen & dining",[["Fridge freezer",30],["American fridge freezer",50],["Washing machine",20],["Tumble dryer",18],["Dishwasher",15],["Microwave",3],["Dining table",25],["Dining chair",5],["Bin",3]]],
+["Bedrooms",[["King or double bed",60],["Single bed",30],["Cot",15],["Double wardrobe",40],["Single wardrobe",20],["Chest of drawers",20],["Bedside table",5],["Dressing table",15],["Desk",20],["Office chair",8]]],
+["Boxes & bags",[["Small box (books)",1.5],["Medium box",3],["Large box",4.5],["Wardrobe box",10],["Suitcase",5],["Bag of bedding",4]]],
+["Garden & garage",[["Bike",10],["Lawn mower",8],["Garden table",20],["Garden chair",5],["BBQ",12],["Toolbox",3],["Trampoline (taken down)",25]]]];
+var VANS=[["Small van",200],["Medium wheelbase van",380],["Long wheelbase van",530],["3.5t Luton van",650],["7.5 tonne lorry",880]];
+var K='cpsVanCounts',C={};try{C=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){C={}}
+var $=function(id){return document.getElementById(id)};
+var E=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+function build(){var h='';R.forEach(function(r,ri){h+='<details class="vroom"'+(ri<4?' open':'')+'><summary>'+E(r[0])+'<span id="vs'+ri+'"></span></summary>';r[1].forEach(function(it){var id=it[0];h+='<div class="vitem"><span>'+E(it[0])+' <small>'+it[1]+' cu ft</small></span><button type="button" data-d="-1" data-id="'+E(id)+'" aria-label="One less '+E(it[0])+'">&minus;</button><input type="number" min="0" step="1" inputmode="numeric" value="'+(C[id]||0)+'" data-id="'+E(id)+'" aria-label="'+E(it[0])+'"><button type="button" data-d="1" data-id="'+E(id)+'" aria-label="One more '+E(it[0])+'">+</button></div>'});h+='</details>'});$('vrooms').innerHTML=h}
+build();
+$('vrooms').addEventListener('click',function(e){var b=e.target.closest('button[data-d]');if(!b)return;var id=b.dataset.id;C[id]=Math.max(0,(+C[id]||0)+(+b.dataset.d));var inp=b.parentNode.querySelector('input');inp.value=C[id];calc()});
+$('vrooms').addEventListener('input',function(e){var t=e.target;if(!t.dataset.id)return;C[t.dataset.id]=Math.max(0,Math.floor(+t.value||0));calc()});
+$('vclear').onclick=function(){C={};build();calc()};
+function calc(){try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}
+ var tot=0,n=0,rows=[];
+ R.forEach(function(r,ri){var s=0;r[1].forEach(function(it){var q=+C[it[0]]||0;if(q>0){s+=q*it[1];n+=q;rows.push([r[0],it[0],q])}});$('vs'+ri).textContent=s?Math.round(s)+' cu ft':'';tot+=s});
+ var cf=Math.round(tot*1.15),m3=cf/35.315;
+ $('vcf').textContent=cf.toLocaleString('en-GB');$('vm3').textContent=m3.toFixed(1);$('vitems').textContent=n;
+ var best=null;VANS.forEach(function(v){if(!best&&cf<=v[1])best=v});
+ var msg;if(!cf)msg='Add some furniture and boxes to see which van you need.';
+ else if(best)msg='A <b>'+E(best[0])+'</b> should fit everything in one trip (up to about '+best[1]+' cu ft of load space). If you\'re unsure, go one size up or allow a second trip.';
+ else{var trips=Math.ceil(cf/650);msg='That\'s more than one large van. Plan on a 7.5 tonne lorry plus a second van, or about <b>'+trips+' Luton loads</b>.'}
+ $('vmsg').innerHTML=msg;
+ var vs=$('vsticky');if(vs){vs.innerHTML=cf?'<b>'+cf.toLocaleString('en-GB')+' cu ft</b> · '+(best?E(best[0]):'more than one large van'):'';}
+ $('vbars').innerHTML=cf?VANS.map(function(v){var p=Math.min(100,Math.round(cf/v[1]*100));return '<div class="vbar'+(cf<=v[1]?' fit':'')+(best&&best[0]===v[0]?' best':'')+'"><span>'+E(v[0])+'</span><div class="bar"><i style="width:'+p+'%;background:'+(cf<=v[1]?'var(--accent)':'var(--warm)')+'"></i></div><b>'+(cf<=v[1]?p+'% full':'too small')+'</b></div>'}).join(''):'';
+ var it=$('invt');if(!it)return;
+ var hd='<table class="fm-t"><tr><th style="width:24%">Room</th><th style="width:34%">Item</th><th style="width:8%">Qty</th><th style="width:22%">Condition before</th><th style="width:12%">Delivered</th></tr>';
+ var body='',shown=rows.slice(0,18);shown.forEach(function(r){body+='<tr><td class="pre">'+E(r[0])+'</td><td class="pre">'+E(r[1])+'</td><td class="pre">'+r[2]+'</td><td><span class="fill" contenteditable="true"></span></td><td class="c"><span class="tick" role="checkbox" aria-checked="false" tabindex="0"></span></td></tr>'});
+ var blank=Math.max(2,15-shown.length);for(var i=0;i<blank;i++)body+='<tr><td><span class="fill" contenteditable="true"></span></td><td><span class="fill" contenteditable="true"></span></td><td><span class="fill" contenteditable="true"></span></td><td><span class="fill" contenteditable="true"></span></td><td class="c"><span class="tick" role="checkbox" aria-checked="false" tabindex="0"></span></td></tr>';
+ it.innerHTML=hd+body+'</table>'+(rows.length>18?'<p class="fm-note">Plus '+(rows.length-18)+' more lines: list them on a second copy.</p>':'')+(cf?'<p class="fm-note">Estimated volume: '+cf+' cu ft ('+m3.toFixed(1)+' m³), '+n+' items and boxes.</p>':'');
+}
+FORM.after=function(){if(window._vc)return;window._vc=1;calc()};
+window._vcalc=calc;
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){var vs=$('vsticky');if(vs)vs.classList.toggle('on',x.isIntersecting&&!!vs.textContent)})});io.observe($('vrooms'))}
+})();
+</script>
+<script src="form-maker.js"></script>
+</body>
+</html>
