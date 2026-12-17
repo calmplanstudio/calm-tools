@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savings Goal Calculator UK: How Much to Save Each Month</title>
+<meta name="description" content="Free UK savings goal calculator. Enter your goal, your deadline and your savings rate to see how much to save each month or each pay day, or how long your goal will take. Includes an emergency fund helper.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/savings-goal-calculator.html">
+<meta property="og:title" content="Savings Goal Calculator (UK)">
+<meta property="og:description" content="How much to save each month to hit your goal, with interest. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calmplanstudio.github.io/calm-tools/savings-goal-calculator.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.money,.pct{position:relative}
+.money:before{content:"£";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.money input{padding-left:26px}
+.pct:after{content:"%";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.field{margin-bottom:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{background:var(--tint);color:var(--accent)}
+.tabs button.on{background:var(--accent);color:#fff}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:14px}
+.ef{border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
+@media (max-width:560px){.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="budget-calculator-50-30-20.html">Budget</a><a href="52-week-savings-challenge.html">Savings</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>Savings goal calculator</h1>
+<p class="lede">Saving for a holiday, a house deposit or a rainy-day fund? Enter your goal to see how much to put away each month and each pay day, or how long it will take at the amount you can afford.</p>
+
+<div class="card">
+<div class="tabs" role="tablist"><button type="button" id="mA" class="on">I have a deadline</button><button type="button" id="mB">I know what I can save</button></div>
+<div class="field"><label for="goal">My savings goal</label><div class="money"><input id="goal" type="number" min="0" step="50" inputmode="decimal" placeholder="e.g. 3000"></div></div>
+<details class="ef" style="border-top:0;padding:0 0 10px"><summary style="font-size:14px">Saving for an emergency fund? Work out a goal</summary>
+<div class="row2" style="margin-top:10px"><div><label for="ess">My essential costs a month (rent or mortgage, bills, food, travel, debt payments)</label><div class="money"><input id="ess" type="number" min="0" step="10" inputmode="decimal" placeholder="0"></div></div>
+<div><label for="mon">Months to cover</label><select id="mon"><option value="1">1 month (a starter fund)</option><option value="3" selected>3 months</option><option value="6">6 months</option></select></div></div>
+<button type="button" class="ghost" id="useEf" style="margin-top:10px">Use this as my goal</button>
+</details>
+<div class="row2">
+<div class="field"><label for="have">Already saved</label><div class="money"><input id="have" type="number" min="0" step="10" inputmode="decimal" placeholder="0"></div></div>
+<div class="field"><label for="rate">Interest rate (AER) <span class="hint">optional</span></label><div class="pct"><input id="rate" type="number" min="0" max="15" step="0.05" inputmode="decimal" placeholder="0"></div></div>
+</div>
+<div class="field" id="bxA"><label for="by">I want to reach it by</label><select id="by"></select></div>
+<div class="field hide" id="bxB"><label for="pm">I can save each month</label><div class="money"><input id="pm" type="number" min="0" step="5" inputmode="decimal" placeholder="e.g. 150"></div></div>
+</div>
+
+<div class="card">
+<h2>Your plan</h2>
+<div class="stats">
+<div class="stat"><b id="r1">-</b><span id="r1l">a month</span></div>
+<div class="stat"><b id="r2">-</b><span id="r2l">a week</span></div>
+<div class="stat"><b id="r3">-</b><span>interest earned on the way</span></div>
+</div>
+<div class="note" id="msg">Enter your goal to see your plan.</div>
+</div>
+
+<div class="cta noprint">
+<img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1k88pio3nlmg1gtiu1nm41evu1j.png" alt="The Money Reset Kit printable cover" width="120" loading="lazy">
+<div>
+<h3>Find the money to save</h3>
+<p>The Money Reset Kit is a 31-page UK printable budget planner. Its budgets, subscription audit and spending tracker show where your money goes, and the savings and emergency fund trackers let you colour in your progress. A4, US Letter and tablet. £5, instant download.</p>
+<a class="btn" href="https://payhip.com/b/pDxPj">See the Money Reset Kit</a>
+</div>
+</div>
+<p class="noprint" style="font-size:14px;margin:10px 0 18px">Want it all worked out for you? The <a href="https://payhip.com/b/j1lyx">UK Budget Spreadsheet 2027</a> (£8) tracks every savings pot against its target, or get the spreadsheet, the kit and a habit tracker in the <a href="https://payhip.com/b/j2Xg1">New Year Money bundle</a> (£12).</p>
+
+<div class="card">
+<h2>Common questions</h2>
+<details><summary>How does the calculator handle interest?</summary><p>It assumes you save at the start of each month and that interest is added monthly at the AER you enter. Real accounts may pay interest monthly or yearly, and rates can change, so treat the result as a close estimate.</p></details>
+<details><summary>How big should an emergency fund be?</summary><p>A common guide is 3 to 6 months of essential costs. If that feels huge, start with one month, or even £500 to £1,000 for small shocks like a boiler repair, then keep building.</p></details>
+<details><summary>Will I pay tax on the interest?</summary><p>Most people don't. The Personal Savings Allowance lets basic-rate taxpayers earn £1,000 of interest a year tax-free, and higher-rate taxpayers £500. Interest in a cash ISA is always tax-free. You can pay in up to £20,000 a year across your ISAs in 2026-27.</p></details>
+<details><summary>How can I save faster?</summary><p>Automate it: set a standing order for the day after pay day so the money moves before you can spend it. Try the <a href="52-week-savings-challenge.html">52-week savings challenge</a>, cut leaks with the <a href="money-leak-finder.html">money leak finder</a>, and plan yearly bills with the <a href="sinking-funds-calculator.html">sinking funds calculator</a> so they don't eat your savings.</p></details>
+</div>
+
+<footer>An estimate for planning, not financial advice. Nothing you type leaves your device.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const now=new Date(),cur=now.getFullYear()*12+now.getMonth();
+let o='';for(let i=1;i<=120;i++){const t=cur+i,y=Math.floor(t/12),m=t%12;o+=`<option value="${i}"${i===12?' selected':''}>${MN[m]} ${y} (${i} month${i>1?'s':''})</option>`}
+$('by').innerHTML=o;
+let mode='A';
+const K='cpsGoal';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const ids=['goal','have','rate','pm','ess','mon','by'];
+ids.forEach(id=>{const e=$(id);if(S[id]!==undefined&&S[id]!==''){e.value=S[id]}e.addEventListener('input',calc);e.addEventListener('change',calc)});
+function setMode(m){mode=m;$('mA').classList.toggle('on',m==='A');$('mB').classList.toggle('on',m==='B');$('bxA').classList.toggle('hide',m!=='A');$('bxB').classList.toggle('hide',m!=='B');calc()}
+$('mA').onclick=()=>setMode('A');$('mB').onclick=()=>setMode('B');
+$('useEf').onclick=()=>{const g=v('ess')*v('mon');if(g){$('goal').value=Math.round(g);calc();$('goal').focus()}};
+const v=id=>Math.max(0,+$(id).value||0);
+const f=(n,d)=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:d?2:0,maximumFractionDigits:d?2:0});
+function fv(p0,pm,r,n){let b=p0;for(let i=0;i<n;i++){b=(b+pm)*(1+r)}return b}
+function calc(){
+ const s={mode};ids.forEach(id=>s[id]=$(id).value);try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}
+ const g=v('goal'),h=v('have'),r=Math.pow(1+Math.min(v('rate'),15)/100,1/12)-1,msg=$('msg');
+ const set=(a,b,c,al,bl)=>{$('r1').textContent=a;$('r2').textContent=b;$('r3').textContent=c;$('r1l').textContent=al;$('r2l').textContent=bl};
+ if(!g){set('-','-','-',mode==='A'?'a month':'months to go',mode==='A'?'a week':'reached in');msg.textContent='Enter your goal to see your plan.';return}
+ if(h>=g){set('£0','£0','-','a month','a week');msg.textContent='You\'ve already reached this goal. Time to set the next one.';return}
+ if(mode==='A'){
+  const n=+$('by').value;const gr=fv(h,0,r,n);let pm;
+  if(r>0){const a=fv(0,1,r,n);pm=Math.max(0,(g-gr)/a)}else pm=(g-h)/n;
+  const paid=h+pm*n,int=Math.max(0,g-paid);
+  set(f(pm,1),f(pm*12/52,1),f(int,1),'a month','a week');
+  const t=cur+n,dl=MN[t%12]+' '+Math.floor(t/12);
+  msg.textContent=`Save ${f(pm,1)} a month (about ${f(pm*12/26,1)} a fortnight) and you'll have ${f(g)} by ${dl}.`+(int>0?` Interest does ${f(int)} of the work.`:' Add your savings rate to see what interest adds.')+(pm>0&&pm*12/52<5?' That\'s less than £5 a week: you could get there sooner.':'');
+ }else{
+  const pm=v('pm');
+  if(!pm&&!(r>0&&h>0)){set('-','-','-','months to go','reached in');msg.textContent='Enter how much you can save each month.';return}
+  let b=h,n=0;while(b<g&&n<1200){b=(b+pm)*(1+r);n++}
+  if(b<g){set('-','-','-','months to go','reached in');msg.textContent='At that rate you won\'t reach this goal in the next 100 years. Try saving a little more each month.';return}
+  const t=cur+n,dl=MN[t%12]+' '+Math.floor(t/12),int=Math.max(0,b-h-pm*n);
+  const y=Math.floor(n/12),m=n%12;
+  set(String(n),dl,f(int,1),'months to go','reached in');
+  msg.textContent=`Saving ${f(pm,1)} a month, you'll reach ${f(g)} in ${y?y+' year'+(y>1?'s':'')+(m?' and ':''):''}${m?m+' month'+(m>1?'s':''):''}, around ${dl}.`+(n>3?` Saving ${f(pm*1.25,1)} a month instead would get you there about ${n-Math.ceil(nper(h,pm*1.25,r,g))} months sooner.`:'');
+ }
+}
+function nper(h,pm,r,g){let b=h,n=0;while(b<g&&n<1200){b=(b+pm)*(1+r);n++}return n}
+if(S.mode==='B')setMode('B');else calc();
+</script>
+</body>
+</html>
