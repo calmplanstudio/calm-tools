@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landlord Tax Calculator UK 2025-26: Rental Income Tax &amp; Section 24</title>
+<meta name="description" content="Free UK landlord tax calculator for 2025-26. Work out the tax on your rental income, the 20% mortgage interest tax credit (Section 24) and whether the £1,000 property allowance beats your costs. Return due 31 January 2027.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/landlord-tax-calculator-uk.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.money,.pct{position:relative}
+.money:before{content:"£";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.money input{padding-left:26px}
+.pct:after{content:"%";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.field{margin-bottom:14px}
+.hint{font-size:13px;color:var(--soft);margin:4px 0 0}
+.check{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:15px}
+.check input{margin-top:4px;width:auto}
+table.sum{width:100%;border-collapse:collapse;font-size:15px}
+table.sum td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.sum td:last-child{text-align:right;font-weight:600;white-space:nowrap;padding-left:10px}
+table.sum tr.total td{border-bottom:0;font-size:17px}
+table.sum tr.head td{font-weight:700;padding-top:16px;text-align:left;white-space:normal;padding-left:0}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
+.days{font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="self-assessment-calculator.html">Tax</a><a href="payments-on-account-calculator.html">Payments</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>Landlord tax calculator 2025-26</h1>
+<p style="margin:-6px 0 10px;color:var(--soft);font-size:14px">For rent received from 6 April 2025 to 5 April 2026. Your return and payment are due by 31 January 2027 (<span class="days" id="days"></span>).</p>
+<p class="lede">Rent out a flat or a house? Enter a year of rent and costs to see the tax your rental income adds to your bill, the 20% mortgage interest tax credit, and whether the £1,000 property allowance would leave you better off.</p>
+
+<div class="card">
+<div class="field"><label for="rent">Rent received in the tax year (all your UK properties, before any costs)</label><div class="money"><input id="rent" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+<div class="field"><label for="cost">Allowable running costs (letting agent, repairs, insurance, ground rent, service charges, safety certificates, replacement furniture and appliances)</label><div class="money"><input id="cost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div><p class="hint">Don't include mortgage capital repayments, improvements or the cost of buying the property. Leave out mortgage interest here.</p></div>
+<div class="field"><label for="fin">Mortgage interest and other finance costs on residential lets</label><div class="money"><input id="fin" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div><p class="hint">Interest only, plus loan arrangement fees. For a commercial property, add its interest to running costs instead.</p></div>
+<div class="field"><label for="share">Your share of the property</label><div class="pct"><input id="share" type="number" min="1" max="100" step="1" inputmode="numeric" value="100"></div><p class="hint">Own it jointly? Enter the figures for the whole property and your share, for example 50.</p></div>
+<div class="field"><label for="other">Your other taxable income for 2025-26 (salary, pension, self-employed profit)</label><div class="money"><input id="other" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div><p class="hint">Before tax. Leave out savings interest and dividends.</p></div>
+<label class="check"><input type="checkbox" id="scot"> I pay Scottish income tax</label>
+<label class="check"><input type="checkbox" id="excl"> I rent to a company I (or someone connected to me) control, a partnership I'm in, or my employer (or my spouse's or civil partner's employer)</label>
+</div>
+
+<div class="card">
+<h2>Your result</h2>
+<table class="sum">
+<tr><td>Your share of the rent</td><td id="r_rent">£0.00</td></tr>
+<tr class="head"><td colspan="2">Claiming your actual costs</td></tr>
+<tr><td>Rental profit (rent minus running costs)</td><td id="r_prof">£0.00</td></tr>
+<tr><td>Mortgage interest tax credit (20%)</td><td id="r_cred">£0.00</td></tr>
+<tr><td>Extra tax because of your rent</td><td id="r_taxA">£0.00</td></tr>
+<tr class="head"><td colspan="2">Using the £1,000 property allowance instead</td></tr>
+<tr><td>Rental profit (rent minus £1,000)</td><td id="r_pia">£0.00</td></tr>
+<tr><td>Extra tax because of your rent (no interest credit)</td><td id="r_taxB">£0.00</td></tr>
+<tr class="total"><td>Better option</td><td id="r_best">-</td></tr>
+</table>
+<div class="note" id="why"><p>Enter your rent to see your result.</p></div>
+<p style="font-size:13px;color:var(--soft);margin:10px 0 0">A rough guide for planning, not tax advice. HMRC's own calculation is the final word.</p>
+</div>
+
+<div class="card">
+<h2>How landlord tax works</h2>
+<details open><summary>The mortgage interest rule (Section 24)</summary><p>You can't take mortgage interest off your rent for residential lets. Instead you get a tax credit of 20% of the lowest of: your finance costs, your rental profit, or your income above the personal allowance. Higher and additional rate taxpayers still pay 40% or 45% on the rental profit and only get 20% back on the interest, which is why many landlords pay more tax than they expect. Any interest that didn't get the credit is carried forward to next year.</p></details>
+<details><summary>The £1,000 property allowance</summary><p>If your rent (your share, before costs) is £1,000 or less in the tax year, you usually don't need to tell HMRC or pay tax on it. If it's more, you can take £1,000 off instead of claiming your actual costs. You can't do both, and in a year you use the allowance you can't claim the mortgage interest credit. It's one allowance per person, however many properties you have.</p></details>
+<details><summary>Do I need to file a tax return?</summary><p>Most landlords with rent over £1,000 a year need to tell HMRC. If your rental income is more than £10,000 before costs, or more than £2,500 after costs, you must report it through Self Assessment. Below that you may be able to contact HMRC instead, unless you already file a return. <a href="do-i-need-to-file-self-assessment.html">Check if you need to file</a>.</p></details>
+<details><summary>Joint owners and married couples</summary><p>Each owner pays tax on their own share. Married couples and civil partners who own a home together are usually taxed 50/50, even if the property is held in unequal shares, unless they send HMRC a Form 17 declaration of beneficial interests.</p></details>
+<details><summary>Deadlines for 2025-26</summary><p>File online and pay what you owe by 31 January 2027. If you owe more than £1,000 and less than 80% of your tax is already taken through PAYE, HMRC will also ask for payments on account towards 2026-27: half on 31 January 2027 and half on 31 July 2027. Filing late costs £100 straight away, even if you owe nothing. <a href="self-assessment-late-penalty-calculator.html">See the late penalties</a>.</p></details>
+<details><summary>Making Tax Digital for landlords</summary><p>From 6 April 2026, landlords and sole traders whose combined rent and self-employed income (before costs) was over £50,000 in 2024-25 must keep digital records and send HMRC quarterly updates. The limit falls to £30,000 from April 2027, based on your 2025-26 income, and to £20,000 from April 2028. Your 2025-26 tax return is still filed the usual way.</p></details>
+</div>
+
+<div class="card noprint">
+<h3>Get every figure ready for your tax return</h3>
+<p>The UK Landlord Tax Tracker 2025-26 is an Excel and Google Sheets spreadsheet for up to 10 properties. Log rent and receipts, and it fills in your SA105 property pages box by box, works out the mortgage interest credit with HMRC's limits, checks the £1,000 allowance, estimates your tax including Scottish rates, and shows what's due on 31 January 2027. It also flags unpaid rent and gas safety, EICR and EPC dates. £8, instant download.</p>
+<a class="btn" href="https://payhip.com/b/0uiGt">See the Landlord Tax Tracker</a>
+<p style="margin:14px 0 0;font-size:14px">Also self-employed? The <a href="https://payhip.com/b/tSE5I">UK Self-Employed Tax Tracker</a> fills in your SA103S boxes too (New Year sale until 4 January: £5.60 instead of £7, no code needed).</p>
+<p style="margin-top:14px">Next: <a href="payments-on-account-calculator.html">work out your payments on account</a>, or <a href="self-assessment-calculator.html">estimate tax on self-employed income</a>.</p>
+</div>
+
+<footer>A rough guide for planning, not tax advice. It assumes the cash basis, UK property only and no losses brought forward. Check <a href="https://www.gov.uk/renting-out-a-property/paying-tax" rel="noopener">GOV.UK: paying tax on rental income</a> and <a href="https://www.gov.uk/guidance/changes-to-tax-relief-for-residential-landlords-how-its-worked-out-including-case-studies" rel="noopener">how the finance cost restriction is worked out</a>. Nothing you type leaves your device.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const g=id=>Math.max(0,+$(id).value||0);
+const f=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const IDS=['rent','cost','fin','share','other'],CB=['scot','excl'],K='cpsLandlord';
+let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+IDS.forEach(id=>{if(S[id]!==undefined)$(id).value=S[id];$(id).addEventListener('input',calc)});
+CB.forEach(id=>{if(S[id])$(id).checked=true;$(id).addEventListener('change',calc)});
+(function(){const d=Math.ceil((new Date(2027,0,31,23,59)-new Date())/864e5);$('days').textContent=d>1?d+' days to go':d===1?'1 day to go':'the deadline has passed'})();
+function pa(inc){return Math.max(0,12570-Math.max(0,Math.floor((inc-100000)/2)))}
+function tax(inc,scot){
+ const t=Math.max(0,inc-pa(inc));
+ const B=scot?[[2827,.19],[14921,.20],[31092,.21],[62430,.42],[125140,.45],[Infinity,.48]]:[[37700,.20],[125140,.40],[Infinity,.45]];
+ let lo=0,s=0;for(const [hi,r] of B){if(t>lo)s+=(Math.min(t,hi)-lo)*r;lo=hi}return s}
+function calc(){
+ const o={};IDS.forEach(id=>o[id]=$(id).value);CB.forEach(id=>o[id]=$(id).checked);try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}
+ let sh=Math.min(100,Math.max(0,+$('share').value||0))/100;if(!sh)sh=1;
+ const rent=g('rent')*sh,cost=g('cost')*sh,fin=g('fin')*sh,oth=g('other'),sc=$('scot').checked,ex=$('excl').checked;
+ const base=tax(oth,sc);
+ const profA=Math.max(0,rent-cost),loss=Math.max(0,cost-rent);
+ const tot=oth+profA,cap=Math.max(0,tot-pa(tot));
+ const basis=Math.min(fin,profA,cap),grossA=tax(tot,sc);
+ const cred=Math.min(0.2*basis,grossA),cf=Math.max(0,fin-basis);
+ const taxA=Math.max(0,grossA-cred)-base;
+ const profB=Math.max(0,rent-1000),taxB=tax(oth+profB,sc)-base;
+ $('r_rent').textContent=f(rent);$('r_prof').textContent=loss?'Loss '+f(loss):f(profA);$('r_cred').textContent=f(cred);
+ $('r_taxA').textContent=taxA<0?'-'+f(-taxA):f(taxA);
+ $('r_pia').textContent=ex?'Not allowed':f(profB);$('r_taxB').textContent=ex?'Not allowed':f(taxB);
+ const w=$('why'),B=$('r_best'),P=[];
+ if(!rent){B.textContent='-';w.innerHTML='<p>Enter your rent to see your result.</p>';return}
+ let useB=false;
+ if(ex){B.textContent='Actual costs';P.push('Because you rent to a company you control, a partnership you\'re in, or your (or your spouse\'s or civil partner\'s) employer, you can\'t use the £1,000 property allowance. Claim your actual costs.')}
+ else if(rent<=1000&&!loss){B.textContent='£1,000 allowance';P.push('Your share of the rent is £1,000 or less, so the property allowance covers all of it. You usually don\'t need to tell HMRC or pay tax on it.');w.innerHTML=P.map(x=>'<p>'+x+'</p>').join('');return}
+ else if(taxB<taxA-0.005){useB=true;B.textContent='£1,000 allowance';P.push(`Taking £1,000 off instead of your costs saves you about ${f(taxA-taxB)} in tax. In a year you use the allowance you can't claim the mortgage interest credit, and that's already allowed for here.`)}
+ else if(taxA<taxB-0.005){B.textContent='Actual costs';P.push(`Claiming your actual costs saves you about ${f(taxB-taxA)} compared with the £1,000 allowance.`)}
+ else{B.textContent='Either';P.push('Both options give about the same tax.')}
+ if(loss&&!useB)P.push(`Your costs are more than your rent, so you have a rental loss of ${f(loss)}. It isn't set against your salary: it's carried forward and taken off your next rental profits. Report it on your return so it isn't lost.`);
+ if(!useB&&cf>0.005)P.push(`${f(cf)} of your finance costs didn't get the 20% credit this year because your profit or income was too low. It's carried forward to next year.`);
+ const due=useB?taxB:Math.max(0,taxA);
+ if(due>0){
+  let msg=`So your rent adds about ${f(due)} to your 2025-26 tax bill.`;
+  const prof=useB?profB:profA;
+  if(!useB&&fin>0&&prof>0&&(grossA-tax(oth,sc))>0.2*prof+0.5)msg+=' Some of your rental profit is taxed above 20%, so the 20% credit doesn\'t cover all the tax on the interest.';
+  P.push(msg);
+  if(due>1000)P.push('Because it\'s over £1,000, HMRC may also ask for payments on account towards next year (unless 80% or more of your tax is already taken through PAYE). That can make the 31 January bill up to 1.5 times this figure. <a href="payments-on-account-calculator.html">Work out your payments on account</a>.');
+  if(due<3000&&oth>0&&new Date()<new Date(2026,11,31))P.push('Have a job or a pension? If you owe less than £3,000 and file online by 30 December 2026, HMRC will usually collect it through your 2027-28 tax code instead, unless you ask them not to on your return.');
+ }else P.push('Your rent doesn\'t add any income tax this year on these figures, but if it\'s over £1,000 you may still need to tell HMRC.');
+ P.push('Rental income usually doesn\'t pay National Insurance.');
+ w.innerHTML=P.map(x=>'<p>'+x+'</p>').join('');
+}
+calc();
+</script>
+</body>
+</html>
