@@ -1,0 +1,37 @@
+{
+ "fts_count": 14580,
+ "index": {
+  "animal-dog-services-tenders": {
+   "indexed": true,
+   "streak": 0
+  },
+  "cleaning-contracts-tenders": {
+   "indexed": true,
+   "streak": 0
+  },
+  "grounds-maintenance-tenders": {
+   "indexed": true,
+   "streak": 0
+  },
+  "painting-decorating-tenders": {
+   "indexed": true,
+   "streak": 0
+  },
+  "property-maintenance-repairs-tenders": {
+   "indexed": true,
+   "streak": 0
+  },
+  "removals-house-clearance-tenders": {
+   "indexed": false,
+   "streak": 0
+  },
+  "tutoring-tuition-tenders": {
+   "indexed": false,
+   "streak": 0
+  },
+  "window-cleaning-contracts": {
+   "indexed": false,
+   "streak": 0
+  }
+ }
+}
