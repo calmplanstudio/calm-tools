@@ -23,15 +23,15 @@
   },
   "removals-house-clearance-tenders": {
    "indexed": false,
-   "streak": 0
+   "streak": 1
   },
   "tutoring-tuition-tenders": {
    "indexed": false,
-   "streak": 0
+   "streak": 1
   },
   "window-cleaning-contracts": {
    "indexed": false,
-   "streak": 0
+   "streak": 1
   }
  }
 }
