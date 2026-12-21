@@ -1,0 +1,64 @@
+name: Contract pages
+
+# Rebuilds the free "contracts open now" pages from Find a Tender and Contracts Finder
+# (open data, OGL v3) every weekday morning, then pings IndexNow once a week.
+on:
+  schedule:
+    - cron: "17 5 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: contract-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build pages
+        run: python3 tenders/build.py
+      - name: Commit if changed
+        run: |
+          git config user.name "calm-tools-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- *-tenders.html *-contracts.html council-contracts-this-week.html sitemap.xml tenders/state.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Contract pages: $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push
+          echo "pushed=1" >> "$GITHUB_OUTPUT"
+        id: commit
+      - name: Start a Pages build
+        # a push made with GITHUB_TOKEN may not start a Pages build on its own
+        if: steps.commit.outputs.pushed == '1'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+      - name: Ping IndexNow (Mondays)
+        run: |
+          if [ "$(date -u +%u)" != "1" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then exit 0; fi
+          python3 - <<'PY'
+          import json, sys, urllib.request
+          sys.path.insert(0, "tenders")
+          from categories import CATEGORIES, HUB_SLUG
+          base = "https://calmplanstudio.github.io/calm-tools/"
+          urls = [base + c["slug"] + ".html" for c in CATEGORIES] + [base + HUB_SLUG + ".html"]
+          body = json.dumps({"host": "calmplanstudio.github.io", "key": "f6fb5b3c0ba8e0dc366188e97f704211",
+                             "keyLocation": base + "f6fb5b3c0ba8e0dc366188e97f704211.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://www.bing.com/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              print("IndexNow", urllib.request.urlopen(req, timeout=30).status)
+          except Exception as e:
+              print("IndexNow failed (not fatal):", e)
+          PY
