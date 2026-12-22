@@ -35,6 +35,7 @@ ul.list{padding-left:20px}
 .cta h3{margin:0 0 6px;font-size:19px}
 .cta p{margin:0 0 12px;color:#d6dcdd}
 .cta .btn{background:var(--warm);color:var(--ink)}
+.cta a:not(.btn){color:#8fd6c5}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{font-weight:500;border:1px solid var(--line);border-radius:20px;padding:6px 12px;cursor:pointer;background:#fff;margin:0}
 .chips input{width:auto;margin-right:6px}
