@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shift Pattern Calendar 2027 UK: 4 on 4 off, 2-2-3 (Free)</title>
+<meta name="description" content="Free 2027 shift calendar for the UK. Pick 4 on 4 off, 2-2-3 or your own pattern, see every shift on one A4 page with bank holidays, then print it.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/shift-pattern-calendar-2027-uk.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="printable.css">
+<style>
+.sheet .yr{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;margin-top:2px}
+.sheet .mo b{display:block;font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.sheet .mg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:11px}
+.sheet .mg i{font-style:normal;font-size:9px;color:var(--soft);font-weight:600}
+.sheet .mg span,.key i{border-radius:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet .mg span{padding:3px 0;line-height:1.35;border:1.5px solid transparent}
+.D{background:#bfe3d8;color:#14352d;font-weight:700}
+.N{background:#26414d;color:#fff;font-weight:700}
+.E{background:#ffe2ab;color:#4a3200;font-weight:700}
+.L{background:#d9cdf0;color:#2f2150;font-weight:700}
+.sheet .mg span.bh{border-color:#c0392b}
+.sheet .mg span.N.bh{box-shadow:inset 0 0 0 1.5px #fff}
+.sheet .mg span.E:not(.bh){border:1.5px dashed #a8741a}
+.sheet .mg span.L:not(.bh){border:1.5px solid #6d56a3}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;margin:0 0 10px;align-items:center}
+.key i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:5px;border:1.5px solid transparent}
+.key i.E{border:1.5px dashed #a8741a}
+.key i.L{border:1.5px solid #6d56a3}
+.key i.bh{border-color:#c0392b}
+.key i.O{border-color:var(--line)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.build{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.build button{padding:9px 14px}
+.build .O{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.seq{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 0;min-height:30px}
+.seq span{min-width:28px;text-align:center;padding:4px 6px;border-radius:6px;font-size:13px;border:1px solid var(--line)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.err{color:#a5281b;font-weight:600;font-size:14px}
+@media (max-width:640px){.sheet .yr{grid-template-columns:repeat(2,1fr);gap:10px 12px}.sheet .mg{font-size:10px;gap:1px}.sheet .mg i{font-size:8px}.key{font-size:11px}}
+@media print{.sheet .mg{font-size:12.5px;gap:3px}.sheet .mg span{padding:4.5px 0}.sheet .yr{grid-template-columns:repeat(3,1fr);gap:16px 22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="money-leak-finder.html">Money</a><a href="self-assessment-calculator.html">Tax</a><a href="daily-plan-maker.html">Daily plan</a></nav></header>
+<h1>Shift pattern calendar 2027 (UK)</h1>
+<p class="lede">See every shift you'll work in 2027 on one A4 page. Choose 4 on 4 off, 2-2-3 or build your own pattern, then print it or download it for your calendar app. Free, no sign-up, and nothing you enter leaves your device.</p>
+
+<div class="card noprint">
+  <h2>Your pattern</h2>
+  <div class="form">
+    <div><label for="pat">Shift pattern</label>
+    <select id="pat">
+      <option value="DDDDOOOO">4 on, 4 off (days)</option>
+      <option value="NNNNOOOO">4 on, 4 off (nights)</option>
+      <option value="DDDDOOOONNNNOOOO">4 on, 4 off (days, then nights)</option>
+      <option value="DDNNOOOO">4 on, 4 off (2 days, 2 nights)</option>
+      <option value="DDOODDDOODDOOO">2-2-3, Panama or Pitman (days)</option>
+      <option value="NNOONNNOONNOOO">2-2-3, Panama or Pitman (nights)</option>
+      <option value="DDOODDDOODDOOONNOONNNOONNOOO">2-2-3 (2 weeks days, 2 weeks nights)</option>
+      <option value="DDDOOO">3 on, 3 off</option>
+      <option value="DDDDOOO">4 on, 3 off</option>
+      <option value="DDDDDOO">5 on, 2 off</option>
+      <option value="DDDDDDOOO">6 on, 3 off</option>
+      <option value="EELLNNOOOO">2 earlies, 2 lates, 2 nights, 4 off</option>
+      <option value="own">My own pattern</option>
+    </select></div>
+    <div><label for="start">First day of the pattern</label>
+    <input type="date" id="start" value="2027-01-01"></div>
+    <div><label for="nation">Bank holidays for</label>
+    <select id="nation"><option value="ew">England and Wales</option><option value="sc">Scotland</option><option value="ni">Northern Ireland</option></select></div>
+  </div>
+  <p class="hint" style="margin:10px 0 0">For the first day, use any date you know you start a run of shifts. It can be in 2026.</p>
+  <div id="own" class="hide" style="margin-top:14px">
+    <label>Tap one full cycle of your rota, in order</label>
+    <div class="build">
+      <button type="button" class="D" data-c="D">Day</button><button type="button" class="E" data-c="E">Early</button><button type="button" class="L" data-c="L">Late</button><button type="button" class="N" data-c="N">Night</button><button type="button" class="O" data-c="O">Off</button><button type="button" class="ghost" id="undo">Undo</button><button type="button" class="ghost" id="clear">Clear</button>
+    </div>
+    <div class="seq" id="seq" aria-live="polite"></div>
+  </div>
+  <p class="err hide" id="err" role="alert"></p>
+</div>
+
+<div class="stats noprint" style="margin-bottom:18px" aria-live="polite">
+  <div class="stat"><b id="s1"></b><span>shifts in 2027</span></div>
+  <div class="stat"><b id="s2"></b><span>full weekends off</span></div>
+  <div class="stat"><b id="s3"></b><span>bank holidays you're working</span></div>
+</div>
+<p class="noprint hide" id="bhl" style="margin:-4px 0 18px;font-size:14px"></p>
+
+<div class="toolbar noprint">
+  <button type="button" id="print">Print or save as PDF</button>
+  <button type="button" class="ghost" id="ics">Download for my calendar app</button>
+</div>
+<p class="hint noprint" style="margin:-8px 0 18px">The calendar file (.ics) has every 2027 shift as an all-day event. On an iPhone, download it in Safari, then open it from your downloads. Google Calendar only imports files on a computer: go to Settings, then Import &amp; export, and your shifts will show on your phone too. Put them in a new, separate calendar if you can, so they are easy to remove if your rota changes.</p>
+
+<div class="sheet">
+  <h2>My 2027 shifts</h2><p class="sub" id="sub"></p>
+  <div class="key" id="key"></div>
+  <div class="yr" id="yr"></div>
+  <div class="foot"><span>calmplanstudio.github.io/calm-tools</span><span>Check your rota with your employer: patterns can change.</span></div>
+</div>
+<noscript><div class="card">This calendar needs JavaScript to fill in your shifts. The table of patterns below works without it.</div></noscript>
+
+<div class="card noprint">
+  <h2>Am I working on this date?</h2>
+  <label for="chk">Pick any date, such as a wedding or a birthday</label>
+  <input type="date" id="chk" value="2027-12-25" style="max-width:240px">
+  <p id="chkout" aria-live="polite" style="margin:10px 0 0;font-weight:600"></p>
+</div>
+
+<div class="cta noprint" style="margin-top:8px">
+  <img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1k88pc7fehn5nsu1p2r1u3r2j61j.png" alt="The Shift Worker Planner printable cover" width="120" height="120" style="height:auto">
+  <div>
+    <h3>Plan life around the rota: The Shift Worker Planner</h3>
+    <p>Sleep windows for every shift, a night shift plan, swaps and extra shifts, an hours and pay tracker to check your payslip, annual leave and a days off planner. 25 pages, undated, to print or use on a tablet. £6, instant download.</p>
+    <a class="btn" href="https://payhip.com/b/Q1mu7">See the Shift Worker Planner</a>
+    <p style="margin:10px 0 0;font-size:14px">Training to be a nurse? <a href="https://payhip.com/b/4ZPB0">The Student Nurse Planner</a> (£5) has a placement hours log and proficiency tracker.</p>
+  </div>
+</div>
+
+<div class="card noprint" style="margin-top:18px">
+  <h2>How many shifts is each pattern in 2027?</h2>
+  <div class="scroll"><table class="tbl">
+  <thead><tr><th>Pattern</th><th>Repeats every</th><th>Shifts in 2027</th><th>Average week</th></tr></thead>
+  <tbody>
+<tr><td>4 on, 4 off</td><td>8 days</td><td>181 to 184</td><td>42 hours at 12 hours a shift</td></tr>
+<tr><td>4 on, 4 off (days, then nights)</td><td>16 days</td><td>181 to 184</td><td>42 hours at 12 hours a shift</td></tr>
+<tr><td>2-2-3 (Panama or Pitman)</td><td>14 days</td><td>182 to 183</td><td>42 hours at 12 hours a shift</td></tr>
+<tr><td>3 on, 3 off</td><td>6 days</td><td>182 to 183</td><td>42 hours at 12 hours a shift</td></tr>
+<tr><td>4 on, 3 off</td><td>7 days</td><td>208 to 209</td><td>40 hours at 10 hours a shift</td></tr>
+<tr><td>5 on, 2 off</td><td>7 days</td><td>260 to 261</td><td>40 hours at 8 hours a shift</td></tr>
+<tr><td>6 on, 3 off</td><td>9 days</td><td>242 to 245</td><td>37.3 hours at 8 hours a shift</td></tr>
+<tr><td>2 earlies, 2 lates, 2 nights, 4 off</td><td>10 days</td><td>217 to 221</td><td>33.6 hours at 8 hours a shift</td></tr>
+  </tbody></table></div>
+  <p style="font-size:14px;color:var(--soft)">The number of shifts depends on where your pattern falls on 1 January. Average hours are an example using a common shift length and count the whole shift, so take off any unpaid breaks.</p>
+</div>
+
+<div class="card noprint">
+  <h2>Common questions</h2>
+  <h3>How does a 4 on 4 off shift pattern work?</h3>
+  <p>You work four shifts in a row, then have four days off. The cycle is 8 days long, not 7, so your working days move forward by one weekday each time. Every weekday comes round equally, weekends included. Shifts are often 12 hours, and the four can be all days, all nights, or two of each.</p>
+  <h3>How many weekends do you get off on 4 on 4 off?</h3>
+  <p>Three full weekends in every eight. You work both days of three others and one day of the last two, then it repeats. The calendar above counts your own weekends for 2027. If you work a Friday night, it still counts that weekend as off, although you finish on Saturday morning.</p>
+  <h3>What is a 2-2-3 shift pattern?</h3>
+  <p>Two on, two off, three on, then two off, two on, three off. It repeats every 14 days, so you get every other weekend off as a three-day break when the pattern starts on a Monday. It's also called the Panama or Pitman pattern, usually with 12-hour shifts.</p>
+  <h3>Is 4 on 4 off over the 48-hour limit?</h3>
+  <p>Not usually. Four 12-hour shifts in every eight days averages 42 hours a week, before taking off unpaid breaks. The legal limit is 48 hours a week on average, normally worked out over 17 weeks, and most adults can choose to opt out. Paid overtime counts towards it, and so does unpaid overtime you're asked to do. See <a href="https://www.gov.uk/maximum-weekly-working-hours">maximum weekly working hours on GOV.UK</a>.</p>
+  <p>Night workers have a second limit: an average of no more than 8 hours in each 24-hour period, usually worked out over 17 weeks. You can't opt out of that one. See <a href="https://www.gov.uk/night-working-hours">night working hours on GOV.UK</a>.</p>
+  <h3>Which day does a night shift show on?</h3>
+  <p>The day it starts. A night that begins at 7pm on Friday and ends on Saturday morning shows on Friday, so your first "off" day after nights is the day you finish.</p>
+</div>
+
+<div class="card noprint">
+  <h2>More free tools</h2>
+  <ul class="list">
+    <li><a href="year-planner-2027-uk.html">2027 year planner</a> with bank holidays and week numbers</li>
+    <li><a href="weekly-meal-planner.html">Weekly meal planner</a> for batch cooking before a run of shifts</li>
+    <li><a href="budget-calculator-50-30-20.html">50/30/20 budget calculator</a>, with 4-weekly pay</li>
+  </ul>
+  <p style="font-size:14px;color:var(--soft);margin-bottom:0">Bank holiday dates are from <a href="https://www.gov.uk/bank-holidays">GOV.UK</a>. Christmas Day and Boxing Day fall on a weekend in 2027, so the bank holidays are on Monday 27 and Tuesday 28 December.</p>
+</div>
+<footer>Free for personal use. Please share a link to this page rather than the file itself.</footer>
+</div>
+<script>
+(function(){
+var BH={"ew":[["2027-01-01","New Year's Day"],["2027-03-26","Good Friday"],["2027-03-29","Easter Monday"],["2027-05-03","Early May bank holiday"],["2027-05-31","Spring bank holiday"],["2027-08-30","Summer bank holiday"],["2027-12-27","Christmas Day (substitute day)"],["2027-12-28","Boxing Day (substitute day)"]],"sc":[["2027-01-01","New Year's Day"],["2027-01-04","2nd January (substitute day)"],["2027-03-26","Good Friday"],["2027-05-03","Early May bank holiday"],["2027-05-31","Spring bank holiday"],["2027-08-02","Summer bank holiday"],["2027-11-30","St Andrew's Day"],["2027-12-27","Christmas Day (substitute day)"],["2027-12-28","Boxing Day (substitute day)"]],"ni":[["2027-01-01","New Year's Day"],["2027-03-17","St Patrick's Day"],["2027-03-26","Good Friday"],["2027-03-29","Easter Monday"],["2027-05-03","Early May bank holiday"],["2027-05-31","Spring bank holiday"],["2027-07-12","Battle of the Boyne (Orangemen's Day)"],["2027-08-30","Summer bank holiday"],["2027-12-27","Christmas Day (substitute day)"],["2027-12-28","Boxing Day (substitute day)"]]};
+var NAME={D:'Day shift',N:'Night shift',E:'Early',L:'Late',O:'Day off'};
+var MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+var $=function(i){return document.getElementById(i)},DAY=864e5,own='';
+var Y0=Date.UTC(2027,0,1),Y1=Date.UTC(2027,11,31);
+function parse(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?Date.UTC(+m[1],m[2]-1,+m[3]):NaN}
+function iso(t){return new Date(t).toISOString().slice(0,10)}
+function say(t){return new Date(t).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}
+function short(t){return new Date(t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long',timeZone:'UTC'})}
+function pat(){return $('pat').value==='own'?own:$('pat').value}
+function at(t,p,s){var k=Math.round((t-s)/DAY)%p.length;return p[(k+p.length)%p.length]}
+function label(){var e=$('pat');return e.value==='own'?'My own pattern':e.options[e.selectedIndex].text}
+function draw(){
+  var p=pat(),s=parse($('start').value),isOwn=$('pat').value==='own',err='';
+  $('own').classList.toggle('hide',!isOwn);
+  $('seq').innerHTML=own.split('').map(function(c){return '<span class="'+c+'">'+(c==='O'?'Off':NAME[c].split(' ')[0])+'</span>'}).join('')||'<span>Nothing yet</span>';
+  if(isNaN(s))err='Choose the first day of your pattern.';
+  else if(!p)err='Tap your shifts and days off above to build your pattern.';
+  else if(isOwn&&!/[^O]/.test(p))err='Add at least one shift to your pattern.';
+  $('err').textContent=err;$('err').classList.toggle('hide',!err);
+  var ok=!err;$('print').disabled=$('ics').disabled=!ok;
+  $('print').style.opacity=$('ics').style.opacity=ok?1:.5;
+  var n=$('nation').value,bh={};BH[n].forEach(function(b){bh[b[0]]=b[1]});
+  var h='',shifts=0,we=0,work=[],used={};
+  for(var m=0;m<12;m++){
+    var t=Date.UTC(2027,m,1),lead=(new Date(t).getUTCDay()+6)%7;
+    h+='<div class="mo"><b>'+MON[m]+'</b><div class="mg"><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i><i>S</i>';
+    for(var i=0;i<lead;i++)h+='<span></span>';
+    for(;new Date(t).getUTCMonth()===m;t+=DAY){
+      var c=ok?at(t,p,s):'O',k=iso(t),b=bh[k];used[c]=1;
+      if(c!=='O'){shifts++;if(b)work.push(short(t))}
+      if(ok&&new Date(t).getUTCDay()===6&&t+DAY<=Y1&&c==='O'&&at(t+DAY,p,s)==='O')we++;
+      var tip=NAME[c]+(b?', '+b:'');
+      h+='<span class="'+(c==='O'?'':c)+(b?' bh':'')+'" title="'+tip.replace(/"/g,'')+'">'+new Date(t).getUTCDate()+'</span>';
+    }
+    h+='</div></div>';
+  }
+  $('yr').innerHTML=h;
+  $('sub').textContent=ok?label()+', from '+say(s):'';
+  $('key').innerHTML=['D','E','L','N'].filter(function(c){return used[c]}).map(function(c){return '<span><i class="'+c+'"></i>'+NAME[c]+'</span>'}).join('')+'<span><i class="O"></i>Day off</span><span><i class="bh"></i>Bank holiday ('+$('nation').options[$('nation').selectedIndex].text+')</span>';
+  $('s1').textContent=ok?shifts:'-';$('s2').textContent=ok?we:'-';$('s3').textContent=ok?work.length+' of '+BH[n].length:'-';
+  $('bhl').classList.toggle('hide',!ok||!work.length);$('bhl').textContent='Bank holidays on shift: '+work.join(', ')+'.';
+  check();
+  if(ok)try{localStorage.setItem('cpsShift',JSON.stringify({p:$('pat').value,o:own,s:$('start').value,n:n}))}catch(e){}
+}
+function check(){
+  var p=pat(),s=parse($('start').value),t=parse($('chk').value),o=$('chkout');
+  if(!p||isNaN(s)||isNaN(t)){o.textContent='';return}
+  var c=at(t,p,s);
+  o.textContent=say(t)+': '+(c==='O'?"you're off.":"you're working ("+NAME[c].toLowerCase()+').');
+  if(c==='O'&&at(t-DAY,p,s)==='N')o.textContent+=" You'll be finishing a night shift that morning.";
+}
+function ics(){
+  var p=pat(),s=parse($('start').value),stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Calm Plan Studio//Shift calendar//EN','CALSCALE:GREGORIAN'];
+  for(var t=Y0;t<=Y1;t+=DAY){var c=at(t,p,s);if(c==='O')continue;
+    var d=iso(t).replace(/-/g,'');
+    L.push('BEGIN:VEVENT','UID:'+d+'-'+c+'-shift@calmplanstudio','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+iso(t+DAY).replace(/-/g,''),'SUMMARY:'+NAME[c]+(c==='E'||c==='L'?' shift':''),'TRANSP:TRANSPARENT','END:VEVENT')}
+  L.push('END:VCALENDAR');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')+'\r\n'],{type:'text/calendar'}));
+  a.download='my-2027-shifts.ics';document.body.appendChild(a);a.click();a.remove();
+}
+try{var v=JSON.parse(localStorage.getItem('cpsShift')||'null');if(v){if(/^[DNELO]{0,60}$/.test(v.o||''))own=v.o||'';$('pat').value=v.p;if($('pat').selectedIndex<0)$('pat').selectedIndex=0;if(!isNaN(parse(v.s)))$('start').value=v.s;if(BH[v.n])$('nation').value=v.n}else{var nn=localStorage.getItem('cpsNation');if(BH[nn])$('nation').value=nn}}catch(e){}
+['pat','start','nation'].forEach(function(i){$(i).addEventListener('change',draw)});
+$('chk').addEventListener('change',check);
+document.querySelectorAll('.build [data-c]').forEach(function(b){b.addEventListener('click',function(){if(own.length<60)own+=b.dataset.c;draw()})});
+$('undo').addEventListener('click',function(){own=own.slice(0,-1);draw()});
+$('clear').addEventListener('click',function(){own='';draw()});
+$('print').addEventListener('click',function(){window.print()});
+$('ics').addEventListener('click',ics);
+draw();
+})();
+</script>
+</body>
+</html>
