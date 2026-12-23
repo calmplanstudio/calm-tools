@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Making Tax Digital Checker UK: Do I Have to Join, and When?</title>
+<meta name="description" content="Free checker for sole traders and landlords. See if you must join Making Tax Digital, from which April, and your deadlines. Handles joint property.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/making-tax-digital-checker-uk.html">
+<meta property="og:title" content="Do I have to join Making Tax Digital? Free UK checker">
+<meta property="og:description" content="See if you have to join, from which April, and your first deadlines. Handles joint property and part-year income. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calmplanstudio.github.io/calm-tools/making-tax-digital-checker-uk.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.f{margin:0 0 14px}
+.money{position:relative}
+.money:before{content:"£";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.money input{padding-left:26px}
+.two{display:grid;grid-template-columns:1fr 110px;gap:10px;align-items:start}
+.two label{min-height:44px;display:flex;flex-direction:column;justify-content:flex-end}
+.err{color:#b5442c;font-size:13px;font-weight:600;margin:4px 0 0}
+input[aria-invalid=true]{border-color:#b5442c}
+.ask{background:#fdf0dc}
+.check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-size:15px;font-weight:400}
+.check input{margin-top:4px;width:auto;flex:none}
+.check small{display:block;color:var(--soft);font-size:13px}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px;margin:14px 0 0}
+.verdict{font-size:24px;font-weight:800;margin:0 0 6px;line-height:1.25}
+.v-yes{color:#b5442c}.v-maybe{color:#8a5a0f}.v-no{color:var(--accent)}
+.card h3{font-size:16px;margin:18px 0 6px}
+ol.steps{padding-left:22px;margin:6px 0}ol.steps li{margin:6px 0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:0 0 12px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+table.t thead th{border-top:0;background:var(--tint)}
+table.t .n{text-align:right;white-space:nowrap}
+table.t thead .n{white-space:normal}
+table.t tbody td:first-child{white-space:nowrap}
+tr.gone td{color:var(--soft)}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
+details.yr{border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+details.yr>div{margin-top:14px}
+.dl{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.cta+.cta{margin-top:14px}
+
+@media (max-width:560px){.two label{min-height:66px}table.t{font-size:12.5px}table.t th,table.t td{padding:7px 5px}.dl button{width:100%}}
+@media (max-width:400px){table.t{font-size:12px}table.t th,table.t td{padding:7px 4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site noprint"><a class="brand" href="index.html">Calm Tools</a><nav><a href="self-assessment-calculator.html">Tax</a><a href="self-employed-expenses-checklist.html">Expenses</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>Do I have to join Making Tax Digital?</h1>
+<p class="lede">For UK sole traders and landlords. Enter your income before expenses to see if you have to join Making Tax Digital for Income Tax, from which April, and your first deadlines. It handles joint property and part-year income. No sign-up.</p>
+
+<div id="f" class="noprint">
+<div class="card">
+<h2>Your income</h2>
+<details class="yr" open><summary>2025-26: decides April 2027</summary><div>
+<p class="hint" style="margin:0 0 12px">6 April 2025 to 5 April 2026. This is the tax return due by 31 January 2027.</p>
+<div class="f"><label for="y25se">Self-employed income in 2025-26 <span class="hint">before expenses, all your sole trader work added up</span></label><div class="money"><input id="y25se" inputmode="decimal" autocomplete="off" aria-describedby="y25seErr"></div><p class="err hide" id="y25seErr"></p>
+<label class="check"><input type="checkbox" id="y25seS"><span>I started being self-employed during 2025-26</span></label>
+<div id="y25seW" class="hide"><label for="y25seM">How many months did you trade that year?</label><select id="y25seM"><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6" selected>6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option></select></div></div>
+<div class="f"><label for="y25rent">Rent from property only you own <span class="hint">before expenses and agent's fees</span></label><div class="money"><input id="y25rent" inputmode="decimal" autocomplete="off" aria-describedby="y25rentErr"></div><p class="err hide" id="y25rentErr"></p></div>
+<div class="f two"><div><label for="y25joint">Rent from jointly owned property <span class="hint">the full amount</span></label><div class="money"><input id="y25joint" inputmode="decimal" autocomplete="off" aria-describedby="y25jointErr"></div><p class="err hide" id="y25jointErr"></p></div>
+<div><label for="y25share">Your share %</label><input id="y25share" inputmode="decimal" value="50" autocomplete="off" aria-describedby="y25shareErr"><p class="err hide" id="y25shareErr"></p></div></div>
+<label class="check"><input type="checkbox" id="y25reS"><span>I started letting property during 2025-26</span></label>
+<div id="y25reW" class="hide"><label for="y25reM">How many months did you let property that year?</label><select id="y25reM"><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6" selected>6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option></select></div>
+</div></details>
+<details class="yr"><summary>2024-25: decided April 2026</summary><div>
+<p class="hint" style="margin:0 0 12px">6 April 2024 to 5 April 2025. Use the figures on the return you've already filed.</p>
+<div class="f"><label for="y24se">Self-employed income in 2024-25 <span class="hint">before expenses, all your sole trader work added up</span></label><div class="money"><input id="y24se" inputmode="decimal" autocomplete="off" aria-describedby="y24seErr"></div><p class="err hide" id="y24seErr"></p>
+<label class="check"><input type="checkbox" id="y24seS"><span>I started being self-employed during 2024-25</span></label>
+<div id="y24seW" class="hide"><label for="y24seM">How many months did you trade that year?</label><select id="y24seM"><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6" selected>6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option></select></div></div>
+<div class="f"><label for="y24rent">Rent from property only you own <span class="hint">before expenses and agent's fees</span></label><div class="money"><input id="y24rent" inputmode="decimal" autocomplete="off" aria-describedby="y24rentErr"></div><p class="err hide" id="y24rentErr"></p></div>
+<div class="f two"><div><label for="y24joint">Rent from jointly owned property <span class="hint">the full amount</span></label><div class="money"><input id="y24joint" inputmode="decimal" autocomplete="off" aria-describedby="y24jointErr"></div><p class="err hide" id="y24jointErr"></p></div>
+<div><label for="y24share">Your share %</label><input id="y24share" inputmode="decimal" value="50" autocomplete="off" aria-describedby="y24shareErr"><p class="err hide" id="y24shareErr"></p></div></div>
+<label class="check"><input type="checkbox" id="y24reS"><span>I started letting property during 2024-25</span></label>
+<div id="y24reW" class="hide"><label for="y24reM">How many months did you let property that year?</label><select id="y24reM"><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6" selected>6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option></select></div>
+</div></details>
+<details class="yr"><summary>2026-27: decides April 2028</summary><div>
+<p class="hint" style="margin:0 0 12px">6 April 2026 to 5 April 2027. Your best estimate is fine.</p>
+<div class="f"><label for="y26se">Self-employed income in 2026-27 <span class="hint">before expenses, all your sole trader work added up</span></label><div class="money"><input id="y26se" inputmode="decimal" autocomplete="off" aria-describedby="y26seErr"></div><p class="err hide" id="y26seErr"></p>
+<label class="check"><input type="checkbox" id="y26seS"><span>I started being self-employed during 2026-27</span></label>
+<div id="y26seW" class="hide"><label for="y26seM">How many months did you trade that year?</label><select id="y26seM"><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6" selected>6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option></select></div></div>
+<div class="f"><label for="y26rent">Rent from property only you own <span class="hint">before expenses and agent's fees</span></label><div class="money"><input id="y26rent" inputmode="decimal" autocomplete="off" aria-describedby="y26rentErr"></div><p class="err hide" id="y26rentErr"></p></div>
+<div class="f two"><div><label for="y26joint">Rent from jointly owned property <span class="hint">the full amount</span></label><div class="money"><input id="y26joint" inputmode="decimal" autocomplete="off" aria-describedby="y26jointErr"></div><p class="err hide" id="y26jointErr"></p></div>
+<div><label for="y26share">Your share %</label><input id="y26share" inputmode="decimal" value="50" autocomplete="off" aria-describedby="y26shareErr"><p class="err hide" id="y26shareErr"></p></div></div>
+<label class="check"><input type="checkbox" id="y26reS"><span>I started letting property during 2026-27</span></label>
+<div id="y26reW" class="hide"><label for="y26reM">How many months did you let property that year?</label><select id="y26reM"><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="4">4 months</option><option value="5">5 months</option><option value="6" selected>6 months</option><option value="7">7 months</option><option value="8">8 months</option><option value="9">9 months</option><option value="10">10 months</option><option value="11">11 months</option></select></div>
+</div></details>
+<p class="hint" style="margin:0">Don't include wages, pensions, dividends, savings interest or your share of a partnership's profit. They don't count. Leave out income that isn't on your tax return because the £1,000 trading or property allowance or the Rent a Room Scheme covers it, and any care payments covered by qualifying care relief.</p>
+</div>
+
+<div class="card">
+<h2>Your situation</h2>
+<label for="stop">Are you still self-employed or letting property? <span class="hint">Choose No only if all of it has stopped or will stop.</span></label>
+<select id="stop"><option value="no">Yes, still doing at least one</option><option value="before26">No, stopped before 6 April 2026</option><option value="before27">No, stopping by 5 April 2027</option></select>
+<p style="font-weight:600;margin:16px 0 0">Tick any that apply</p>
+<label class="check"><input type="checkbox" data-ex="perm" id="ex1"><span>I claim Married Couple's Allowance or Blind Person's Allowance<small>Married Couple's Allowance is for couples where one of you was born before 6 April 1935. It isn't Marriage Allowance.</small></span></label>
+<label class="check"><input type="checkbox" data-ex="perm" id="ex2"><span>I'm a foster carer, kinship carer or other carer who can claim qualifying care relief</span></label>
+<label class="check"><input type="checkbox" data-ex="perm" id="ex3"><span>I'm a minister of religion, a Lloyd's member, or I don't have a National Insurance number</span></label>
+<label class="check"><input type="checkbox" data-ex="perm" id="ex4"><span>Someone deals with HMRC for me because I'm not able to, under a power of attorney or as my deputy</span></label>
+<label class="check"><input type="checkbox" data-ex="perm" id="ex7"><span>I'm a foreign entertainer or sportsperson and I don't live in the UK for tax</span></label>
+<label class="check"><input type="checkbox" data-ex="perm" id="ex8"><span>HMRC can't give me a digital service<small>For example, you're insolvent and blocked from signing up.</small></span></label>
+<label class="check"><input type="checkbox" data-ex="perm" id="ex9"><span>I became non-UK resident in 2026-27, or expect to be in 2027-28<small>You're exempt until your residence status is confirmed.</small></span></label>
+<label class="check"><input type="checkbox" data-ex="temp" id="ex5"><span>In 2024-25 I claimed averaging relief (farmers and creative work), or sent the trusts (SA107) or residence (SA109) pages<small>These usually keep you out only until April 2027. If they'll be on your 2025-26 or 2026-27 return instead, you can apply for the exemption.</small></span></label>
+<label class="check"><input type="checkbox" data-ex="apply" id="ex6"><span>I can't use a computer, tablet, smartphone or software<small>Because of age, health, disability, religion, or no internet where you live.</small></span></label>
+</div>
+</div>
+
+<div class="card" aria-live="polite">
+<h2>Your answer</h2>
+<p class="verdict" id="vd">Enter your income above to see your answer.</p>
+<div id="vx"></div>
+<p class="noprint dl"><button type="button" class="ghost" onclick="window.print()">Print my answer</button><button type="button" class="ghost" id="clear">Clear</button></p>
+</div>
+
+<div class="cta noprint">
+<img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1k8am9gfj146ojr41hgkf6r15gf1e.png" alt="UK Self-Employed Tax Tracker 2025-26 spreadsheet cover" width="120" loading="lazy">
+<div><h3>Self-employed? Get your 2025-26 return done first</h3>
+<p>It's due by 31 January 2027, and it decides whether you join in April 2027. The UK Self-Employed Tax Tracker adds up your income and expenses, fills in your SA103S boxes and estimates your tax. It's for that tax return. It isn't Making Tax Digital software. £7, instant download.</p>
+<a class="btn" href="https://payhip.com/b/tSE5I">See the Tax Tracker</a>
+<p style="margin:10px 0 0;font-size:14px">New Year sale until 4 January: £5.60 instead of £7. No code needed.</p></div>
+</div>
+<div class="cta noprint">
+<img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1ka5mtnll1h1q1k7t17joeab13681f.png" alt="UK Landlord Tax Tracker 2025-26 spreadsheet cover" width="120" loading="lazy">
+<div><h3>Landlord? Same deadline, different boxes</h3>
+<p>The UK Landlord Tax Tracker 2025-26 fills in your SA105 property pages for up to 10 properties and works out the 20% mortgage interest credit. It's for your tax return too, not Making Tax Digital software. £8, instant download.</p>
+<a class="btn" href="https://payhip.com/b/0uiGt">See the Landlord Tax Tracker</a></div>
+</div>
+
+<div class="card noprint" style="margin-top:18px">
+<h2>The limits and start dates</h2>
+<div class="scroll"><table class="t"><thead><tr><th>Qualifying income</th><th>On this tax return</th><th>You join from</th></tr></thead><tbody>
+<tr><td>Over £50,000</td><td>2024-25</td><td>6 April 2026</td></tr><tr><td>Over £30,000</td><td>2025-26</td><td>6 April 2027</td></tr><tr><td>Over £20,000</td><td>2026-27</td><td>6 April 2028</td></tr></tbody></table></div>
+<p style="margin:0">Qualifying income is your self-employed and property income added together, before expenses. £18,000 of sales plus £13,000 of rent is £31,000, so you'd be over the £30,000 limit even if your profit was much lower.</p>
+</div>
+
+<div class="card noprint">
+<h2>Common questions</h2>
+<details><summary>Is the limit based on profit or turnover?</summary><p>Turnover. HMRC looks at your self-employed and property income before any expenses or allowances. You can be over the limit in a year when you made very little profit.</p></details>
+<details><summary>I own a rental property with my partner. Does all the rent count?</summary><p>Only your share. If a property brings in £50,000 and you own half, £25,000 counts for you and £25,000 for your partner. You're each tested on your own. If you're only ever told your share after costs, HMRC uses that figure.</p></details>
+<details><summary>I started part way through the year. What counts?</summary><p>Your income is scaled up to a full year. If you earned £16,000 in your first 6 months of self-employment, it counts as £32,000. HMRC does this for self-employment if it has the information. Landlords need to work it out themselves. The checker above does both.</p></details>
+<details><summary>My income has dropped below the limit. Do I still have to join?</summary><p>Usually, yes. The test uses the earlier tax return, not what you earn now. Once you're in, you can choose to leave after your qualifying income has been below the limit for 3 tax years in a row, or when all your self-employment and letting stops.</p></details>
+<details><summary>What if I correct my tax return?</summary><p>If a correction made before the tax year starts takes you over the limit, you'll need to join. A correction made after it starts can't bring you in for that year, but one that takes you under the limit can take you out.</p></details>
+<details><summary>What do I have to do once I&#x27;ve joined?</summary><p>Keep digital records, send HMRC a summary of income and expenses every quarter using compatible software, and send your tax return through software by 31 January. You need software because HMRC doesn't provide it. A spreadsheet is fine for the records if <a href="making-tax-digital-spreadsheet-template.html">bridging software</a> links it to HMRC.</p></details>
+<details><summary>Do I pay tax every quarter?</summary><p>No. Quarterly updates are summaries, not bills. Tax is still due by 31 January, with payments on account in January and July if they apply to you.</p></details>
+<details><summary>What are the penalties for late updates?</summary><p>Each deadline you miss earns a point, and 4 points means a £200 penalty. If you join in April 2026 or April 2027, there are no points for late quarterly updates in your first tax year. A late tax return still counts, and so does paying late.</p></details>
+<details><summary>Does it apply to limited companies and partnerships?</summary><p>Not at the moment. Company income doesn't count, and partnerships will join later, with no date set yet. If you also have your own sole trader or rental income, test that on its own.</p></details>
+</div>
+
+<p class="noprint" style="font-size:15px">More free tools: <a href="making-tax-digital-spreadsheet-template.html">Making Tax Digital spreadsheet</a> · <a href="self-assessment-calculator.html">Self Assessment calculator</a> · <a href="landlord-tax-calculator-uk.html">Landlord tax calculator</a> · <a href="do-i-need-to-file-self-assessment.html">Do I need to file?</a></p>
+<footer>A guide, not tax advice. Rules checked against GOV.UK on 23 December 2026. HMRC makes the decision, so confirm yours with <a href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax" rel="noopener">HMRC's own checker</a>. Sources: <a href="https://www.gov.uk/guidance/work-out-your-qualifying-income-for-making-tax-digital-for-income-tax" rel="noopener">qualifying income</a>, <a href="https://www.gov.uk/guidance/find-out-if-you-can-get-an-exemption-from-making-tax-digital-for-income-tax" rel="noopener">exemptions</a>, <a href="https://www.gov.uk/guidance/penalties-for-making-tax-digital-for-income-tax" rel="noopener">penalties</a>. What you type stays on your device.</footer>
+</div>
+<script>// Making Tax Digital for Income Tax rules (GOV.UK, checked 23 Dec 2026). Pure function: no page access, so it can be tested on its own.
+const MTD_YEARS=[
+ {id:'y24',ty:'2024-25',limit:50000,start:2026},
+ {id:'y25',ty:'2025-26',limit:30000,start:2027},
+ {id:'y26',ty:'2026-27',limit:20000,start:2028}];
+// year figures: se (self-employed income), seM (months, if started that year), rent, joint, share (%), reM. null = left blank
+function mtdYear(y){
+ const v=x=>x==null||isNaN(x)?0:Math.max(0,x);
+ const given=['se','rent','joint'].some(k=>y[k]!=null&&!isNaN(y[k]));
+ const up=(n,m)=>m>=1&&m<12?n/m*12:n;
+ const se=v(y.se),re=v(y.rent)+v(y.joint)*(y.share==null||isNaN(y.share)?100:Math.min(100,Math.max(0,y.share)))/100;
+ const seA=up(se,y.seM),reA=up(re,y.reM);
+ return {given,actual:se+re,total:seA+reA,se,re,seA,reA,scaled:seA+reA>se+re+0.004};
+}
+// stop: 'no' | 'before26' | 'before27'. ex: {perm,temp,apply}
+function mtdCheck(inp){
+ const yrs=MTD_YEARS.map(Y=>{const r=mtdYear(inp[Y.id]||{});return {...Y,...r,over:r.given&&Math.round(r.total*100)>Y.limit*100}});
+ const ex=inp.ex||{},out={yrs,start:null,code:'none'};
+ if(!yrs.some(y=>y.given))return {...out,code:'empty'};
+ // someone exempt only until April 2027 is tested again from the 2025-26 return
+ const first=yrs.find(y=>y.over&&!(ex.temp&&y.start===2026));
+ out.start=first?first.start:null;out.by=first||null;
+ out.delayed=!!(ex.temp&&yrs[0].over);
+ if(inp.stop==='before26')return {...out,start:null,code:'stopped'};
+ if(inp.stop==='before27'&&out.start!==2026)return {...out,start:null,code:'stopped'};
+ if(ex.perm)return {...out,code:'exempt'};
+ if(!first)return {...out,code:'no'};
+ return {...out,code:first.start===2026?'in':'yes'};
+}
+const $=id=>document.getElementById(id),K='cpsMtd';
+const gbp=n=>'£'+n.toLocaleString('en-GB',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2});
+const els=[...document.querySelectorAll('#f input,#f select')];
+let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+els.forEach(e=>{const k=e.id;if(k in S){if(e.type==='checkbox')e.checked=S[k];else e.value=S[k]}});
+// null = blank, NaN = something that isn't a number
+const num=id=>{const v=$(id).value.replace(/[£,%\s]/g,'');return v===''?null:/^\d+(\.\d*)?$|^\.\d+$/.test(v)?+v:NaN};
+function say(id,msg){const e=$(id+'Err');e.textContent=msg;e.classList.toggle('hide',!msg);$(id).setAttribute('aria-invalid',msg?'true':'false');return !!msg}
+// shows a message by each box that can't be used; returns true if there is one
+function problems(){
+ let bad=false;
+ ['y24','y25','y26'].forEach(y=>{
+  ['se','rent','joint'].forEach(k=>{if(say(y+k,Number.isNaN(num(y+k))?'Enter a number, like 35000.':''))bad=true});
+  const s=num(y+'share'),needs=num(y+'joint')>0;
+  if(say(y+'share',needs&&(s===null||Number.isNaN(s)||s>100)?'Enter your share, from 0 to 100.':''))bad=true;
+ });
+ return bad;
+}
+const D=(y,m,d)=>new Date(y,m-1,d);
+const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ds=d=>d.getDate()+' '+MO[d.getMonth()]+' '+d.getFullYear();
+function yr(id){return {se:num(id+'se'),rent:num(id+'rent'),joint:num(id+'joint'),share:num(id+'share'),seM:$(id+'seS').checked?+$(id+'seM').value:null,reM:$(id+'reS').checked?+$(id+'reM').value:null}}
+function dates(s){
+ const today=new Date();today.setHours(0,0,0,0);
+ const L=[[D(s,8,7),'1st quarterly update'],[D(s,11,7),'2nd quarterly update'],[D(s+1,2,7),'3rd quarterly update'],[D(s+1,5,7),'4th quarterly update'],[D(s+2,1,31),s+'-'+String(s+1).slice(2)+' tax return, sent through your software, and tax to pay']];
+ return '<div class="scroll"><table class="t"><thead><tr><th>Deadline</th><th>What’s due</th></tr></thead><tbody>'+L.map(([d,t])=>'<tr'+(d<today?' class="gone"':'')+'><td>'+ds(d)+(d<today?' (passed)':'')+'</td><td>'+t+'</td></tr>').join('')+'</tbody></table></div>';
+}
+const EXURL='https://www.gov.uk/guidance/find-out-if-you-can-get-an-exemption-from-making-tax-digital-for-income-tax';
+const a=(u,t)=>'<a href="'+u+'"'+(u.startsWith('http')?' rel="noopener"':'')+'>'+t+'</a>';
+const SIGN=a('https://www.gov.uk/guidance/sign-up-for-making-tax-digital-for-income-tax','Sign up on GOV.UK');
+const SOFT=a('https://www.gov.uk/guidance/find-software-thats-compatible-with-making-tax-digital-for-income-tax','HMRC’s list of compatible software');
+const TPL=a('making-tax-digital-spreadsheet-template.html','free quarterly spreadsheet');
+function run(){
+ const st={};els.forEach(e=>{st[e.id]=e.type==='checkbox'?e.checked:e.value});try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
+ ['y24','y25','y26'].forEach(y=>['se','re'].forEach(k=>$(y+k+'W').classList.toggle('hide',!$(y+k+'S').checked)));
+ if(problems()){$('vd').className='verdict';$('vd').textContent='Check the box marked in red above.';$('vx').innerHTML='';return}
+ const ck=c=>[...document.querySelectorAll('[data-ex="'+c+'"]')].some(e=>e.checked);
+ const r=mtdCheck({y24:yr('y24'),y25:yr('y25'),y26:yr('y26'),stop:$('stop').value,ex:{perm:ck('perm'),temp:ck('temp'),apply:ck('apply')}});
+ const v=$('vd'),x=$('vx');v.className='verdict';let h='';
+ if(r.code==='empty'){v.textContent='Enter your income above to see your answer.';x.innerHTML='';return}
+ const no24=!r.yrs[0].given,no25=!r.yrs[1].given;
+ const ASK24='<div class="note ask"><b>Was your 2024-25 income over £50,000?</b> If so, you should already have joined on 6 April 2026. Add it above to check.</div>';
+ const by=r.by,why=by?'Your '+by.ty+' qualifying income is '+gbp(by.total)+', which is over the '+gbp(by.limit)+' limit.':'';
+ if(r.code==='stopped'){
+  v.textContent='No, you shouldn’t need to join.';v.classList.add('v-no');
+  h+='<p>You only join if you still have self-employed or property income when your start date comes round. Tell HMRC that it has all stopped, because they can sign you up from your last return if you don’t. You still file normal Self Assessment returns for the years you had the income.</p><p>If you start a new business or let a property later, check again.</p>';
+ }else if(r.code==='exempt'&&!by){
+  v.textContent='No, not on the figures you’ve entered.';v.classList.add('v-no');
+  h+='<p>Something you ticked usually makes you exempt as well. '+a(EXURL,'Check the exact rule on GOV.UK')+'. You still send a Self Assessment return as normal if you need one.</p>';
+ }else if(r.code==='exempt'){
+  v.textContent='You look exempt for now.';v.classList.add('v-maybe');
+  h+='<p>'+why+' But something you ticked usually makes you exempt. '+a(EXURL,'Check the exact rule on GOV.UK')+', because some exemptions are automatic and others you apply for. You still send a Self Assessment return as normal.</p>';
+ }else if(r.code==='no'){
+  v.textContent='No, not on the figures you’ve entered.';v.classList.add('v-no');
+  const y25=r.yrs[1],y26=r.yrs[2];
+  if(!y25.given)h+='<p><b>Add your 2025-26 income too.</b> That’s the year that decides whether you join in April 2027.</p>';
+  if(no24)h+=ASK24;
+  if(!y26.given&&y25.given&&y25.total>20000)h+='<p><b>April 2028 could be your start date.</b> The limit drops to £20,000, based on your 2026-27 income. If this year looks like '+gbp(Math.round(y25.total))+' again, you’d need to join from 6 April 2028.</p>';
+  else h+='<p>Keep filing Self Assessment the usual way. Check again each year, because the test uses each new tax return.</p>';
+ }else if(r.code==='in'){
+  v.textContent='Yes, since 6 April 2026.';v.classList.add('v-yes');
+  h+='<p>'+why+' You should already be keeping digital records and sending updates for 2026-27.</p>';
+  if($('stop').value==='before27')h+='<p>Because you stop during 2026-27, tell HMRC, send updates up to the date you stop, and send your 2026-27 return through software.</p>';
+  h+='<h3>If you haven’t started</h3><ol class="steps"><li>'+SIGN+' now. HMRC has also been signing people up itself, so check your online tax account.</li><li>Pick software from '+SOFT+'.</li><li>Enter your records from 6 April 2026 and send the overdue update. Each one covers the year so far, so the latest one catches you up.</li></ol><p>There are no penalty points for late quarterly updates in your first tax year. A late tax return or late payment can still be penalised.</p><h3>Your dates</h3>'+dates(2026);
+ }else{
+  v.textContent='Yes, from 6 April '+r.start+'.';v.classList.add('v-yes');
+  h+='<p>'+why+(r.start===2028&&by.id==='y26'?' That’s based on your estimate, so check again when the tax year ends on 5 April 2027.':'')+'</p>';
+  if(r.start===2028&&no25)h+='<div class="note ask"><b>Add your 2025-26 income too.</b> If it was over £30,000, you’d join a year earlier, from 6 April 2027.</div>';
+  if(no24)h+=ASK24;
+  if(r.delayed)h+='<p>Your 2024-25 income was over £50,000, but what you ticked usually keeps you out until April 2027. '+a(EXURL,'Check the exact rule on GOV.UK')+'.</p>';
+  h+='<h3>What to do</h3><ol class="steps">'+(r.start===2027?'<li>File your 2025-26 tax return by 31 January 2027 in the usual way.</li>':'<li>File your 2025-26, 2026-27 and 2027-28 returns in the usual way.</li>')+'<li>Pick software from '+SOFT+'. If you like spreadsheets, use our '+TPL+' with bridging software.</li><li>'+SIGN+' before 6 April '+r.start+'.</li><li>Keep digital records from 6 April '+r.start+'.</li>'+(r.start===2027?'<li>Your 2026-27 return, due 31 January 2028, is still done the usual way.</li>':'')+'</ol><h3>Your dates in the first year</h3>'+dates(r.start);
+ }
+ if(ck('apply')&&r.code!=='stopped')h+='<div class="note">You ticked that you can’t use digital tools. That exemption isn’t automatic. '+a(EXURL,'See how to apply on GOV.UK')+'.</div>';
+ const sc=r.yrs.filter(y=>y.given&&y.scaled);
+ h+='<h3>How we worked it out</h3><div class="scroll"><table class="t"><thead><tr><th>Tax year</th><th class="n">Qualifying income</th><th class="n">Limit</th><th>Result</th></tr></thead><tbody>'+r.yrs.map(y=>'<tr><td>'+y.ty+'</td><td class="n">'+(y.given?gbp(y.total):'–')+'</td><td class="n">'+gbp(y.limit)+'</td><td>'+(!y.given?'Blank':y.over?'Over: April '+y.start:'Not over')+'</td></tr>').join('')+'</tbody></table></div>';
+ if(sc.length)h+='<div class="note">Part-year income is scaled up to 12 months. '+sc.map(y=>{const p=[];if(y.seA>y.se+.004)p.push('self-employment '+gbp(y.se)+' counts as '+gbp(y.seA));if(y.reA>y.re+.004)p.push('rent '+gbp(y.re)+' counts as '+gbp(y.reA));return 'In '+y.ty+', '+p.join(' and ')+'.'}).join(' ')+' HMRC does this sum for self-employment if it has your start date. You do it yourself for rent. If your work is seasonal and this looks unfair, ask HMRC.</div>';
+ x.innerHTML=h;
+}
+els.forEach(e=>e.addEventListener('input',run));
+$('clear').addEventListener('click',()=>{els.forEach(e=>{if(e.type==='checkbox')e.checked=false;else if(e.tagName==='SELECT')e.selectedIndex=e.id==='stop'?0:5;else e.value=e.id.endsWith('share')?'50':''});run()});
+run();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the limit based on profit or turnover?", "acceptedAnswer": {"@type": "Answer", "text": "Turnover. HMRC looks at your self-employed and property income before any expenses or allowances. You can be over the limit in a year when you made very little profit."}}, {"@type": "Question", "name": "I own a rental property with my partner. Does all the rent count?", "acceptedAnswer": {"@type": "Answer", "text": "Only your share. If a property brings in £50,000 and you own half, £25,000 counts for you and £25,000 for your partner. You're each tested on your own. If you're only ever told your share after costs, HMRC uses that figure."}}, {"@type": "Question", "name": "I started part way through the year. What counts?", "acceptedAnswer": {"@type": "Answer", "text": "Your income is scaled up to a full year. If you earned £16,000 in your first 6 months of self-employment, it counts as £32,000. HMRC does this for self-employment if it has the information. Landlords need to work it out themselves. The checker above does both."}}, {"@type": "Question", "name": "My income has dropped below the limit. Do I still have to join?", "acceptedAnswer": {"@type": "Answer", "text": "Usually, yes. The test uses the earlier tax return, not what you earn now. Once you're in, you can choose to leave after your qualifying income has been below the limit for 3 tax years in a row, or when all your self-employment and letting stops."}}, {"@type": "Question", "name": "What if I correct my tax return?", "acceptedAnswer": {"@type": "Answer", "text": "If a correction made before the tax year starts takes you over the limit, you'll need to join. A correction made after it starts can't bring you in for that year, but one that takes you under the limit can take you out."}}, {"@type": "Question", "name": "What do I have to do once I've joined?", "acceptedAnswer": {"@type": "Answer", "text": "Keep digital records, send HMRC a summary of income and expenses every quarter using compatible software, and send your tax return through software by 31 January. You need software because HMRC doesn't provide it. A spreadsheet is fine for the records if bridging software links it to HMRC."}}, {"@type": "Question", "name": "Do I pay tax every quarter?", "acceptedAnswer": {"@type": "Answer", "text": "No. Quarterly updates are summaries, not bills. Tax is still due by 31 January, with payments on account in January and July if they apply to you."}}, {"@type": "Question", "name": "What are the penalties for late updates?", "acceptedAnswer": {"@type": "Answer", "text": "Each deadline you miss earns a point, and 4 points means a £200 penalty. If you join in April 2026 or April 2027, there are no points for late quarterly updates in your first tax year. A late tax return still counts, and so does paying late."}}, {"@type": "Question", "name": "Does it apply to limited companies and partnerships?", "acceptedAnswer": {"@type": "Answer", "text": "Not at the moment. Company income doesn't count, and partnerships will join later, with no date set yet. If you also have your own sole trader or rental income, test that on its own."}}]}</script>
+</body>
+</html>
