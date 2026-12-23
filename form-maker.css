@@ -42,6 +42,8 @@ td .fill{border:0;display:block;min-height:100%}
 .fm-ck.c1{grid-template-columns:1fr}.fm-ck.c2{grid-template-columns:1fr 1fr}.fm-ck.c3{grid-template-columns:1fr 1fr 1fr}
 .fm-ck div,.fm-room div{display:flex;gap:6px;align-items:flex-start;font-size:11.5px}
 .fm-ck .tick,.fm-room .tick{margin-top:1px}
+.fm-b[data-k="fields"]+.fm-b[data-k="yn"]{margin-top:8px}
+.fm-b[data-k="fields"]+.fm-b[data-k="clauses"],.fm-b[data-k="checks"]+.fm-b[data-k="fields"],.fm-b[data-k="checks"]+.fm-b[data-k="lines"]{margin-top:6px}
 .fm-rooms{display:grid;gap:8px 14px}
 .fm-rooms.c2{grid-template-columns:1fr 1fr}.fm-rooms.c3{grid-template-columns:1fr 1fr 1fr}
 .fm-room{border:1.2px solid var(--line);border-radius:8px;padding:6px 8px;break-inside:avoid}
@@ -76,21 +78,30 @@ details.q p{margin:8px 0 0}
  .fm-rooms.c3{grid-template-columns:1fr 1fr}
  .fm-ttl h2{font-size:16px}
  .fill{font-size:11px}
+ .fm-l{white-space:normal;line-height:1.3;min-width:0}
+ .fm-fs{align-items:end}
+ .fm-f{flex-direction:column;align-items:stretch;gap:0}
+ .fm-f .fm-l{padding-bottom:0}
+ .fm-f .fill{flex:none}
+ .sheet .fm-b{overflow-x:auto}
 }
 @media print{
  .sheet.fm{font-size:13px;padding:12mm 13mm 10mm}
- .sheet.fm h3{margin:14px 0 6px}
+ .sheet.fm h3{margin:11px 0 5px}
  .fm-fs{gap:9px 16px}
  .fill{min-height:26px;font-size:14px}
  .fm-l{font-size:10px}
  .fm-ck div,.fm-room div,.fm-p,.sheet table.fm-yn td:first-child{font-size:12.5px}
- .fm-ck{gap:7px 16px}
+ .fm-ck{gap:5px 16px}
+ .fm-sg .fill{min-height:22px}
  .sheet.fm td{height:28px}
- .sheet table.fm-yn td,.sheet table.fm-t td{height:28px}
+ .sheet table.fm-yn td{height:26px}
+ .sheet table.fm-t td{height:28px}
  .fm-cls{font-size:11.8px;line-height:1.42}
  .fm-lines{height:calc(var(--n)*28px);background:repeating-linear-gradient(transparent 0 27px,#bbb 27px 28px)}
  .fm-lines .fill.ml{line-height:28px}
- .pad{height:72px}
+ .pad{height:54px}
+ .fm-logoimg{max-height:36px;margin-bottom:2px}
  .padhint,.padclr,.fm-bar,.guide,.fm-cta-mini,#settings{display:none!important}
  .fill{border-bottom-color:#999}
  .fill:focus{background:none}
