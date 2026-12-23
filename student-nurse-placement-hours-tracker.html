@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Nurse Placement Hours Tracker &amp; Calculator (UK, Free)</title>
+<meta name="description" content="Free placement hours tracker for UK student nurses. Log shifts, see how many of your 2,300 practice hours are left and how many weeks they'll take, then print your log.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/student-nurse-placement-hours-tracker.html">
+<meta property="og:title" content="Student Nurse Placement Hours Tracker (UK)">
+<meta property="og:description" content="Log your shifts and see how many practice hours and placement weeks you have left. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calmplanstudio.github.io/calm-tools/student-nurse-placement-hours-tracker.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="printable.css">
+<style>
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.form>div{min-width:0}
+.form{align-items:end}
+@media (max-width:560px){.form.two{grid-template-columns:1fr 1fr;gap:12px}.form.two .w{grid-column:1/-1}}
+input[type=date],input[type=time]{min-height:46px;-webkit-appearance:none;appearance:none}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px;margin:14px 0 0}
+.safe{border-left:4px solid var(--warm);background:#fff6e6;border-radius:8px;padding:10px 14px;font-size:15px;margin:0 0 18px}
+.err{color:#a5281b;font-weight:600;font-size:14px;margin:10px 0 0}
+.prog{height:16px;border-radius:8px;margin:12px 0 4px}
+.prog i{background:var(--accent)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.presets button{padding:8px 13px;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl .r{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.shift{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0;font-size:15px}
+.shift>div{min-width:0;overflow-wrap:anywhere}
+.shift small{display:block;color:var(--soft);font-size:13px}
+.shift .ed{display:flex;gap:4px}
+.shift button{background:none;color:var(--accent);padding:8px;font-size:14px;font-weight:600}
+.shift .miss{color:#a5281b}
+#list{max-height:460px;overflow-y:auto}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+.bare{border:0;padding:14px 0 0}
+.bare .form{margin-top:12px}
+.sheet td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet table.log{table-layout:fixed}
+#print{display:none}
+@media print{#print{display:block}#print .sheet:last-child{page-break-after:auto}#print .sheet td{height:26px}#print .sheet td.lg{white-space:normal;font-size:9px;line-height:10px;padding-top:0;padding-bottom:0;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site noprint"><a class="brand" href="index.html">Calm Tools</a><nav><a href="year-planner-2027-uk.html">2027 planner</a><a href="budget-calculator-50-30-20.html">Budget</a><a href="index.html#work">Shop</a></nav></header>
+<h1>Student nurse placement hours tracker</h1>
+<p class="lede">Log your shifts, see how many of your 2,300 practice hours are left, and find out how many placement weeks they'll take. For nursing, midwifery and nursing associate students in the UK. Free, no sign-up.</p>
+<p class="safe noprint"><strong>Never enter patient details here.</strong> Your log is saved only in this browser on this device. We can't see it.</p>
+
+<div class="card noprint">
+<h2>1. My course</h2>
+<div class="form">
+<div><label for="course">I'm training to be a</label><select id="course"><option value="n">Nurse</option><option value="m">Midwife</option><option value="a">Nursing associate</option></select></div>
+<div><label for="target">Practice hours I need</label><input id="target" type="number" min="1" max="6000" step="1" inputmode="numeric" value="2300"></div>
+<div><label for="brk">Does my university count breaks?</label><select id="brk"><option value="0">No, take breaks off</option><option value="1">Yes, breaks count</option></select></div>
+</div>
+<p class="hint" id="coursenote" style="margin:10px 0 0"></p>
+<h2 style="margin-top:20px">Hours I've already done</h2>
+<div class="form two">
+<div><label for="doneP">Placement hours</label><input id="doneP" type="number" min="0" max="6000" step="0.25" inputmode="decimal" placeholder="e.g. 760"></div>
+<div><label for="doneS">Simulated hours</label><input id="doneS" type="number" min="0" max="6000" step="0.25" inputmode="decimal" placeholder="0"></div>
+<div class="w"><label for="doneM">Missed hours to make up</label><input id="doneM" type="number" min="0" max="6000" step="0.25" inputmode="decimal" placeholder="0"></div>
+</div>
+<p class="hint" style="margin:10px 0 0">Copy these from your last signed timesheet or your university's system. If your university has credited practice hours from before this course, add them too. Then log new shifts below.</p>
+</div>
+
+<div class="card noprint">
+<h2>2. My hours left</h2>
+<div class="big" id="left">2,300 hours</div>
+<div id="leftl">still to go</div>
+<div class="bar prog" id="bar" role="progressbar" aria-label="Practice hours done" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="fill" style="width:0"></i></div>
+<p class="hint" id="count" style="margin:0 0 14px"></p>
+<div class="form" style="margin-bottom:14px">
+<div><label for="rota">My usual placement week</label><select id="rota"><option value="full">37.5 hours (full week)</option><option value="long">3 long days</option><option value="own">Another number of hours</option></select></div>
+<div id="ownbox" class="hide"><label for="own">Hours I do each week</label><input id="own" type="number" min="1" max="60" step="0.25" inputmode="decimal" placeholder="e.g. 30"></div>
+<div><label for="weeks">Placement weeks left on my course <span class="hint">optional</span></label><input id="weeks" type="number" min="0" max="200" step="1" inputmode="numeric" placeholder="e.g. 24"></div>
+</div>
+<div class="stats" aria-live="polite">
+<div class="stat"><b id="s1">-</b><span>placement weeks to go</span></div>
+<div class="stat"><b id="s2">-</b><span id="s2l">long days to go</span></div>
+<div class="stat"><b id="s3">-</b><span>missed hours to make up</span></div>
+</div>
+<p class="note" id="msg" aria-live="polite"></p>
+</div>
+
+<div class="card noprint" id="logcard">
+<h2 id="logh">3. Log a shift</h2>
+<div class="presets" role="group" aria-label="Fill in common shift times"><button type="button" class="ghost" data-p="07:30,20:00,60">Long day</button><button type="button" class="ghost" data-p="07:00,15:00,30">Early</button><button type="button" class="ghost" data-p="13:00,21:00,30">Late</button><button type="button" class="ghost" data-p="19:30,08:00,60">Night</button></div>
+<form id="f" novalidate>
+<div class="form two">
+<div class="w"><label for="d">Date the shift started</label><input id="d" type="date"></div>
+<div class="w"><label for="pl">Placement</label><input id="pl" type="text" maxlength="40" autocomplete="off" list="pls" placeholder="e.g. Year 2, community team"><datalist id="pls"></datalist></div>
+<div class="w"><label for="ty">Type</label><select id="ty"><option value="p">Placement shift</option><option value="s">Simulated practice</option><option value="x">Missed shift</option><option value="u">Making up a missed shift</option></select></div>
+<div><label for="st">Start</label><input id="st" type="time" value="07:30"></div>
+<div><label for="fi">Finish</label><input id="fi" type="time" value="20:00"></div>
+<div class="w"><label for="br">Break, in minutes</label><input id="br" type="number" min="0" max="300" step="5" inputmode="numeric" value="60"></div>
+</div>
+<p class="note" id="prev" aria-live="polite"></p>
+<p class="err hide" id="err" role="alert"></p>
+<div class="acts"><button type="submit" id="add">Add shift</button><button type="button" class="ghost hide" id="cancel">Cancel</button></div>
+</form>
+<p class="hint" style="margin:10px 0 0">The buttons fill in typical times. Change them to match your ward. For a missed shift, enter the times you were due to work.</p>
+</div>
+
+<div class="card noprint">
+<h2>My shifts</h2>
+<p id="empty" style="margin:0">No shifts yet. Add your first one above.</p>
+<div id="week"></div>
+<div id="list"></div>
+<p class="hide" id="undo" role="status" style="margin:12px 0 0"><span id="undot"></span> <button type="button" class="ghost" id="undob" style="padding:6px 12px">Undo</button></p>
+<div id="bypl" class="hide" style="margin-top:20px"><h2>Hours by placement</h2><div class="scroll"><table class="tbl"><thead><tr><th>Placement</th><th class="r">Shifts</th><th class="r">Hours done</th><th class="r">Missed</th></tr></thead><tbody id="plb"></tbody></table></div></div>
+<div id="tools" style="margin-top:18px">
+<div class="hide" id="pwbox" style="max-width:320px;margin-bottom:12px"><label for="pw">Print</label><select id="pw"></select></div>
+<div class="acts" style="margin-top:0"><button type="button" id="pr" class="hide">Print my hours log</button><button type="button" class="ghost" id="blank">Print a blank log</button><button type="button" class="ghost hide" id="csv">Download for Excel</button></div>
+<details class="bare"><summary>Back up or move to another device</summary>
+<p style="margin:10px 0">Browsers can clear saved data, and some do it after a week or so without a visit. Save a backup file every week or two, and always before you clear your history or change phone.</p>
+<div class="acts"><button type="button" class="ghost" id="save">Save a backup</button><button type="button" class="ghost" id="load">Restore a backup</button><button type="button" class="ghost" id="wipe">Clear everything</button></div>
+<input type="file" id="file" accept=".json,application/json" class="hide" aria-label="Choose a backup file">
+<p id="bmsg" role="status" style="margin:10px 0 0;font-weight:600"></p></details>
+</div>
+</div>
+<noscript><div class="card">The tracker needs JavaScript. The tables and answers below work without it.</div></noscript>
+
+<div class="cta noprint">
+<img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1k8n73esgjuh5ne1u48gng70n1e.png" alt="The Student Nurse Planner printable cover" width="120" height="120" style="height:auto" loading="lazy">
+<div>
+<h3>The rest of placement, in one planner</h3>
+<p>The Student Nurse Planner has the pages this tracker doesn't: a proficiency and skills log, SBAR brain sheets, supervisor meeting pages, Gibbs reflections, drug calculation practice and OSCE prep. 22 undated pages to print or use on a tablet. £5, instant download.</p>
+<a class="btn" href="https://payhip.com/b/4ZPB0">See the Student Nurse Planner</a>
+</div>
+</div>
+
+<div class="card noprint" style="margin-top:18px">
+<h2>What 2,300 placement hours looks like</h2>
+<p>How many shifts it takes to reach 2,300 hours if every hour is worked on shift. The first three rows take an unpaid break off.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Shifts needed to reach 2,300 hours"><table class="tbl"><thead><tr><th>Shift</th><th class="r">Hours that count</th><th class="r">Shifts for 2,300</th></tr></thead><tbody>
+<tr><td>8 hours, 30-minute break</td><td class="r">7.5</td><td class="r">307</td></tr>
+<tr><td>12 hours, 1-hour break</td><td class="r">11</td><td class="r">210</td></tr>
+<tr><td>12.5 hours, 1-hour break</td><td class="r">11.5</td><td class="r">200</td></tr>
+<tr><td>12.5 hours, breaks counted</td><td class="r">12.5</td><td class="r">184</td></tr>
+</tbody></table></div>
+<p style="margin-bottom:0"><strong>Watch out for three long days.</strong> Three 12.5-hour shifts with an hour's break off each come to 34.5 hours, not 37.5. Over a 10-week placement that leaves you 30 hours short, so ask how your university wants you to make up the difference.</p>
+</div>
+
+<div class="card noprint">
+<h2>Practice hours by course</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Minimum practice hours by course"><table class="tbl"><thead><tr><th>Course</th><th class="r">Whole course</th><th class="r">Practice hours</th></tr></thead><tbody>
+<tr><td>Nursing (one field)</td><td class="r">4,600</td><td class="r">2,300</td></tr>
+<tr><td>Midwifery (3 years)</td><td class="r">4,600</td><td class="r">2,300</td></tr>
+<tr><td>Midwifery (shortened, for adult nurses)</td><td class="r">3,000 or 3,600</td><td class="r">1,500 or 1,800</td></tr>
+<tr><td>Nursing associate (England)</td><td class="r">2,300</td><td class="r">1,150</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--soft);margin-bottom:0">These are minimums. The NMC sets practice hours directly for nursing. For the other courses, the practice figure is half the course hours, because its standards ask for an equal split of theory and practice. Your university can ask for more, and dual-field courses are usually longer. Sources: NMC programme standards for <a href="https://www.nmc.org.uk/globalassets/sitedocuments/standards/2024/standards-for-pre-registration-nursing-programmes.pdf">nursing</a>, <a href="https://www.nmc.org.uk/globalassets/sitedocuments/standards/2023-pre-reg-standards/part-3-updated-standards-for-pre-registration-midwifery-programmes-2023.pdf">midwifery</a> and <a href="https://www.nmc.org.uk/globalassets/sitedocuments/standards/2024/standards-for-pre-registration-nursing-associate-programmes.pdf">nursing associates</a>. Checked 23 December 2026.</p>
+</div>
+
+<div class="card noprint">
+<h2>Common questions</h2>
+<details><summary>How many placement hours do student nurses need in the UK?</summary><p>At least 2,300 practice learning hours. That's half of the 4,600 hours the Nursing and Midwifery Council (NMC) sets as the minimum for a nursing degree. It's the same in England, Scotland, Wales and Northern Ireland.</p></details>
+<details><summary>Is the NMC cutting the 2,300 hours?</summary><p>No. In 2026 the NMC consulted on lowering the minimum to 1,800 practice hours. In November 2026 it <a href="https://www.nmc.org.uk/news/news-and-updates/nmc-sets-out-plans-to-strengthen-practice-learning-for-nursing-and-midwifery-students/">said it won't go ahead</a>, so the existing hours stay. What will change, <a href="https://www.nmc.org.uk/news/news-and-updates/nmc-taking-forward-key-proposals-to-strengthen-practice-learning/">agreed later that month</a>, is that nursing students will need at least one community placement in a health or social care setting. Universities can bring that in from September 2027, and all are expected to by September 2029.</p></details>
+<details><summary>Do simulated practice hours count?</summary><p>In nursing, yes. Up to 600 of your 2,300 hours can be simulated practice learning, if your university's course includes it. That leaves at least 1,700 hours on placement. The tracker stops counting simulated hours for nursing at 600.</p><p>In midwifery, not at the moment. The NMC's <a href="https://www.nmc.org.uk/globalassets/sitedocuments/consultations/2026/practice-learning-review/practice-learning-review-consultation-2026">2026 consultation</a> says simulation doesn't currently count towards midwifery practice hours, so the tracker leaves it out. The NMC has agreed to let it count for some rare skills, from September 2027 at the earliest. On a nursing associate course, ask your university.</p></details>
+<details><summary>Do breaks count towards placement hours?</summary><p>It depends on your university. <a href="https://www.uwe.ac.uk/-/media/uwe/documents/about/practice-support-net/hours-and-retrieval-process.pdf">UWE Bristol</a> takes breaks off, for example, while guidance from the <a href="https://bpb-eu-w2.wpmucdn.com/blogs.brighton.ac.uk/dist/e/8027/files/2024/09/BSc-Nursing-Practice-attendance-guidance-2.pdf">University of Brighton</a> counts an 8am to 4pm shift as 8 hours. Check your placement handbook, then choose yes or no in step 1. Every shift you've logged updates to match.</p></details>
+<details><summary>What happens if I'm off sick on placement?</summary><p>Tell your placement and your university straight away, the way your handbook says. Missed hours don't count, so you may need to make them up, often in a later placement. Log the shift as "Missed shift" to keep a running total, then use "Making up a missed shift" when you work it back.</p></details>
+<details><summary>Do healthcare assistant or bank shifts count?</summary><p>No. Paid shifts outside your course aren't practice learning, so leave them out of this log. Nursing and midwifery students must be supernumerary on placement, which means you aren't counted as part of the staffing. If you're an apprentice or a nursing associate student, some of your practice learning may be where you already work. Log only the time your course counts as learning, not your normal job. The NMC explains <a href="https://nmc.org.uk/supporting-information-on-standards-for-student-supervision-and-assessment/student-empowerment/what-to-expect/supernumerary-protected-learning-time">supernumerary and protected learning time</a>.</p></details>
+<details><summary>How many hours a week can I do on placement?</summary><p>Many universities plan placements at 37.5 hours a week and set their own weekly limit. The legal limit for work is 48 hours a week on average, <a href="https://www.gov.uk/maximum-weekly-working-hours">normally averaged over 17 weeks</a>. Ask your placement team before you add extra shifts to catch up, and count any paid work too.</p></details>
+<details><summary>Can I use this instead of my timesheet?</summary><p>No. Your university's signed timesheet or ePAD is the official record. Use this to check it's right and to spot missing hours early, while someone can still sign for them.</p></details>
+</div>
+
+<div class="card noprint">
+<h2>More free tools</h2>
+<ul class="list" style="margin-bottom:0">
+<li><a href="shift-pattern-calendar-2027-uk.html">2027 shift pattern calendar</a> to see your whole rota on one page</li>
+<li><a href="year-planner-2027-uk.html">2027 year planner</a> to see placement blocks and bank holidays on one page</li>
+<li><a href="budget-calculator-50-30-20.html">50/30/20 budget calculator</a> for making a student loan last</li>
+<li><a href="weekly-meal-planner.html">Weekly meal planner</a> for batch cooking before a run of long days</li>
+</ul>
+</div>
+<footer>Calm Plan Studio is independent and isn't connected to the NMC, the NHS or any university. This is a personal log, so always follow your own university's rules.</footer>
+<div id="print"></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K='cpsNurse',DAY=864e5;
+var TY={p:'Placement',s:'Simulated',x:'Missed',u:'Made up'},TG={n:2300,m:2300,a:1150},CAP=600;
+var F=['course','target','brk','doneP','doneS','doneM','rota','own','weeks'];
+var S={v:1,set:{},log:[]},edit=null,gone=null,okSave=true;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function hrs(m){return (Math.round(m/60*100)/100).toLocaleString('en-GB',{maximumFractionDigits:2})}
+function H(m){var h=hrs(m);return h+(h==='1'?' hour':' hours')}
+function plural(n,w){return n.toLocaleString('en-GB')+' '+w+(n===1?'':'s')}
+function num(i,max){var n=parseFloat($(i).value);return n>0?Math.min(n,max):0}
+function day(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return NaN;var t=Date.UTC(+m[1],m[2]-1,+m[3]);return new Date(t).toISOString().slice(0,10)===s?t:NaN}
+function today(){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())}
+function iso(t){return new Date(t).toISOString().slice(0,10)}
+function say(t,o){o=o||{weekday:'short',day:'numeric',month:'short',year:'numeric'};o.timeZone='UTC';return new Date(t).toLocaleDateString('en-GB',o)}
+function mins(s){var m=/^(\d\d):(\d\d)/.exec(s||'');return m&&+m[1]<24&&+m[2]<60?+m[1]*60+ +m[2]:NaN}
+function span(x){var a=mins(x.a),b=mins(x.b);return b>a?b-a:b-a+1440}
+function val(x){return span(x)-($('brk').value==='1'?0:x.k)}
+function sorted(){return S.log.slice().sort(function(x,y){return day(x.d)-day(y.d)||mins(x.a)-mins(y.a)})}
+function good(x){return x&&!isNaN(day(x.d))&&!isNaN(mins(x.a))&&!isNaN(mins(x.b))&&x.a!==x.b&&span(x)<=960&&typeof x.k==='number'&&x.k>=0&&x.k<span(x)&&TY.hasOwnProperty(x.t)&&typeof x.p==='string'}
+function clean(x){return {d:x.d,a:x.a.slice(0,5),b:x.b.slice(0,5),k:x.k,t:x.t,p:x.p.slice(0,40)}}
+function store(){F.forEach(function(i){S.set[i]=$(i).value});try{localStorage.setItem(K,JSON.stringify(S));okSave=true}catch(e){okSave=false}}
+function read(o){
+  if(!o||typeof o!=='object'||!Array.isArray(o.log))return false;
+  var l=o.log.filter(good).map(clean);if(o.log.length&&!l.length)return false;
+  S={v:1,set:{},log:l};var s=o.set||{};
+  F.forEach(function(i){var e=$(i),v=s[i];if(v===undefined||v===null)v=i==='target'?'2300':'';e.value=String(v);if(e.tagName==='SELECT'&&e.selectedIndex<0)e.selectedIndex=0});
+  return o.log.length-l.length+1;
+}
+function sums(){
+  var r={p:num('doneP',6000)*60,s:num('doneS',6000)*60,x:num('doneM',6000)*60,u:0};
+  S.log.forEach(function(x){r[x.t]+=val(x)});
+  var c=$('course').value;r.sc=c==='n'?Math.min(r.s,CAP*60):c==='m'?0:r.s;
+  r.done=r.p+r.u+r.sc;r.make=Math.max(0,r.x-r.u);return r;
+}
+function week(){
+  var r=$('rota').value;$('ownbox').classList.toggle('hide',r!=='own');
+  return r==='full'?37.5:r==='long'?($('brk').value==='1'?37.5:34.5):num('own',60);
+}
+function draw(){
+  var r=sums(),T=num('target',6000)*60,left=Math.max(0,T-r.done),w=week()*60,c=$('course').value,by=$('brk').value==='1';
+  $('rota').options[1].text='3 long days ('+(by?'37.5':'34.5')+' hours)';
+  $('coursenote').textContent=c==='n'?'The NMC minimum is 2,300, with up to 600 of them simulated. Change it if your course asks for more.':c==='m'?'The 3-year course minimum is 4,600 hours, half of it practice. Simulated hours don\'t count at the moment. On a shortened course, change this to the number your university gives you.':'The minimum course is 2,300 hours, half of it practice. Ask your university whether simulated hours count. Change the number if your course asks for more.';
+  var met=T>0&&!left,pc=T?Math.min(100,r.done/T*100):0;
+  $('left').textContent=!T?'-':met?'You did it':H(left);
+  $('leftl').textContent=!T?'Enter the practice hours you need in step 1.':met?'You\'ve reached '+H(T)+'. Check that your signed record says the same.':'still to go';
+  $('fill').style.width=pc+'%';$('bar').setAttribute('aria-valuenow',Math.floor(pc));
+  $('count').textContent=T?hrs(r.done)+' of '+hrs(T)+' hours done ('+Math.floor(pc)+'%). '+(r.sc?hrs(r.sc)+' simulated.':''):'';
+  var ld=by?750:690,n=T&&w?Math.ceil(left/w-1e-9):null;
+  $('s1').textContent=n===null?'-':n;$('s2').textContent=T?Math.ceil(left/ld-1e-9):'-';
+  $('s2l').textContent='or long days ('+(by?'12.5':'11.5')+' hours each)';$('s3').textContent=hrs(r.make);
+  var m=[],pw=$('weeks').value.trim();
+  if(!T)m.push('Enter the practice hours you need in step 1.');
+  else if(!w)m.push('Enter the hours you do each week to see how long is left.');
+  else if(met)m.push('You\'ve logged enough practice hours for your target.');
+  else{
+    if(pw===''||!(+pw>=0))m.push('At '+hrs(w)+' hours a week, you need '+plural(n,'more placement week')+'. Add the weeks left on your course plan to see if you\'re on track.');
+    else{
+      var W=Math.min(200,Math.floor(+pw)),gap=left-W*w;
+      if(gap<=0)m.push('You\'re on track. '+plural(W,'week')+' at '+hrs(w)+' hours covers what you need'+(gap<0?', with '+H(-gap)+' to spare.':' exactly.'));
+      else if(!W)m.push('With no placement weeks left you\'d be '+H(gap)+' short. Talk to your placement team about making them up.');
+      else{var need=left/W;m.push('You\'d finish '+H(gap)+' short. '+(need<=48*60?'To catch up you\'d need about '+hrs(Math.ceil(need/15)*15)+' hours a week for '+plural(W,'week')+', or extra placement time.':'That\'s too much to add to the weeks you have, so you\'ll need extra placement time.')+' Talk to your placement team early.')}
+    }
+  }
+  if(c==='n'&&r.s>CAP*60)m.push('Only 600 simulated hours count, so '+hrs(r.s-CAP*60)+' of your simulated hours '+(r.s-CAP*60===60?'is':'are')+' left out.');
+  if(c==='m'&&r.s)m.push('Simulated hours don\'t currently count towards midwifery practice hours, so '+hrs(r.s)+' '+(r.s===60?'is':'are')+' left out.');
+  if(!okSave)m.push('This browser isn\'t saving your log. Save a backup file before you close the page.');
+  $('msg').textContent=m.join(' ');
+  list();preview();
+}
+function list(){
+  var l=sorted().reverse(),any=l.length>0,wk={},P={},names=[];
+  $('empty').classList.toggle('hide',any);
+  ['pr','csv','pwbox'].forEach(function(i){$(i).classList.toggle('hide',!any)});
+  $('bypl').classList.toggle('hide',!any);
+  $('list').innerHTML=l.map(function(x){
+    var i=S.log.indexOf(x),d=say(day(x.d));
+    return '<div class="shift"><div>'+d+(x.p?', '+esc(x.p):'')+'<small>'+x.a+' to '+x.b+', '+(x.k?x.k+'-minute break':'no break')+(x.t==='p'?'':' · <span class="'+(x.t==='x'?'miss':'')+'">'+TY[x.t]+'</span>')+'</small></div><strong class="'+(x.t==='x'?'miss':'')+'">'+hrs(val(x))+'</strong><div class="ed"><button type="button" data-e="'+i+'" aria-label="Edit shift on '+d+'">Edit</button><button type="button" data-x="'+i+'" aria-label="Delete shift on '+d+'">Delete</button></div></div>'}).join('');
+  l.forEach(function(x){
+    var k=x.p.trim()||'No placement name';if(!P.hasOwnProperty('_'+k)){P['_'+k]={n:0,h:0,x:0};names.push(k)}
+    var q=P['_'+k];if(x.t==='x')q.x+=val(x);else{q.n++;q.h+=val(x);var t=day(x.d),mo=t-((new Date(t).getUTCDay()+6)%7)*DAY;wk[mo]=(wk[mo]||0)+val(x)}
+  });
+  $('plb').innerHTML=names.map(function(k){var q=P['_'+k];return '<tr><td>'+esc(k)+'</td><td class="r">'+q.n+'</td><td class="r">'+hrs(q.h)+'</td><td class="r">'+hrs(q.x)+'</td></tr>'}).join('');
+  $('pls').innerHTML=names.filter(function(k){return k!=='No placement name'}).map(function(k){return '<option value="'+esc(k)+'">'}).join('');
+  var pv=$('pw').value;$('pw').innerHTML='<option value="">All placements</option>'+names.map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>'}).join('');$('pw').value=pv;if($('pw').selectedIndex<0)$('pw').selectedIndex=0;
+  var over=Object.keys(wk).filter(function(k){return wk[k]>48*60}).sort(function(a,b){return b-a});
+  $('week').innerHTML=over.length?'<p class="safe">Over 48 hours logged in the week of '+over.slice(0,3).map(function(k){return say(+k,{day:'numeric',month:'long',year:'numeric'})}).join(', ')+(over.length>3?' and '+plural(over.length-3,'other week'):'')+'. Check the times, and your university\'s weekly limit.</p>':'';
+}
+function form(){return {d:$('d').value,a:$('st').value,b:$('fi').value,k:$('br').value===''?0:+$('br').value,t:$('ty').value,p:$('pl').value.trim()}}
+function bad(x){
+  var t=day(x.d);
+  if(isNaN(t)||t<Date.UTC(2015,0,1))return 'Choose the date the shift started.';
+  if(t>today()&&x.t!=='x')return 'That date is in the future. Log the shift once you\'ve worked it.';
+  if(isNaN(mins(x.a))||isNaN(mins(x.b)))return 'Enter a start and finish time.';
+  if(mins(x.a)===mins(x.b))return 'The start and finish times are the same.';
+  if(span(x)>960)return 'That shift is over 16 hours. Check the start and finish times.';
+  if(!(x.k>=0))return 'Enter the break in minutes, or 0.';
+  if(x.k>=span(x))return 'The break is as long as the shift. Check the minutes.';
+  var a=t/6e4+mins(x.a),b=a+span(x);
+  if(S.log.some(function(y,i){if(i===edit)return false;var c=day(y.d)/6e4+mins(y.a);return a<c+span(y)&&c<b}))return 'You\'ve already logged a shift that overlaps this one.';
+  return '';
+}
+function preview(){
+  var x=form(),p=$('prev');
+  if(isNaN(mins(x.a))||isNaN(mins(x.b))||mins(x.a)===mins(x.b)||!(x.k>=0)||x.k>=span(x)){p.textContent='Enter the times to see the hours.';return}
+  var v=val(x),night=mins(x.b)<mins(x.a);
+  p.textContent=(x.t==='x'?H(v)+' missed':H(v)+' to log')+(night?', finishing the next morning':'')+($('brk').value==='1'&&x.k?'. Breaks are being counted.':x.k?', after a '+x.k+'-minute break.':'.');
+}
+function err(s){$('err').textContent=s;$('err').classList.toggle('hide',!s)}
+function stop(){edit=null;$('logh').textContent='3. Log a shift';$('add').textContent='Add shift';$('cancel').classList.add('hide');err('')}
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();var x=form(),m=bad(x);err(m);if(m)return;
+  $('undo').classList.add('hide');gone=null;
+  if(edit!==null){S.log[edit]=x;stop()}else S.log.push(x);
+  $('d').value=iso(Math.min(today(),day(x.d)+DAY));$('ty').value='p';store();draw();
+});
+$('cancel').addEventListener('click',function(){stop();draw()});
+$('list').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.e!==undefined){
+    edit=+b.dataset.e;var x=S.log[edit];$('d').value=x.d;$('pl').value=x.p;$('ty').value=x.t;$('st').value=x.a;$('fi').value=x.b;$('br').value=x.k;
+    $('logh').textContent='3. Edit this shift';$('add').textContent='Save changes';$('cancel').classList.remove('hide');err('');preview();$('logcard').scrollIntoView();$('d').focus({preventScroll:true});
+  }else{
+    var i=+b.dataset.x;gone={log:S.log.slice()};var y=S.log[i];S.log.splice(i,1);stop();store();draw();
+    $('undot').textContent='Deleted '+say(day(y.d))+'.';$('undo').classList.remove('hide');
+  }
+});
+$('undob').addEventListener('click',function(){if(gone){S.log=gone.log;if(gone.set)read({log:gone.log,set:gone.set})}gone=null;$('undo').classList.add('hide');stop();store();draw()});
+document.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.p.split(',');$('st').value=v[0];$('fi').value=v[1];$('br').value=v[2];err('');preview()})});
+['st','fi','br','ty','d'].forEach(function(i){$(i).addEventListener('input',function(){err('');preview()})});
+$('course').addEventListener('change',function(){$('target').value=TG[this.value]});
+F.forEach(function(i){$(i).addEventListener('input',function(){store();draw()});$(i).addEventListener('change',function(){store();draw()})});
+function file(name,type,text){var a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type:type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000)}
+$('csv').addEventListener('click',function(){
+  var q=function(s){s=String(s);if(/^[=+\-@\t]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'},R=[['Date','Placement','Type','Start','Finish','Break (minutes)','Hours'].map(q).join(',')];
+  sorted().forEach(function(x){R.push([q(say(day(x.d),{day:'2-digit',month:'2-digit',year:'numeric'})),q(x.p),q(TY[x.t]),x.a,x.b,x.k,Math.round(val(x)/60*100)/100].join(','))});
+  file('placement-hours.csv','text/csv;charset=utf-8','\ufeff'+R.join('\r\n')+'\r\n');
+});
+$('save').addEventListener('click',function(){store();file('placement-hours-backup-'+iso(today())+'.json','application/json',JSON.stringify(S));$('bmsg').textContent='Backup saved to your downloads.'});
+$('load').addEventListener('click',function(){$('file').click()});
+$('file').addEventListener('change',function(){
+  var f=this.files[0],me=this;if(!f)return;var r=new FileReader();
+  r.onload=function(){
+    store();var old={log:S.log.slice(),set:JSON.parse(JSON.stringify(S.set))},n=0;try{n=read(JSON.parse(r.result))}catch(e){}
+    if(!n)$('bmsg').textContent='That isn\'t a backup from this tracker. Nothing has changed.';
+    else{stop();store();draw();gone=old;$('undot').textContent='Backup restored.';$('undo').classList.remove('hide');$('bmsg').textContent='Restored '+plural(S.log.length,'shift')+'.'+(n>1?' '+plural(n-1,'line')+' couldn\'t be read.':'')}
+    me.value='';
+  };r.readAsText(f);
+});
+$('wipe').addEventListener('click',function(){store();gone={log:S.log.slice(),set:JSON.parse(JSON.stringify(S.set))};read({log:[],set:{}});stop();store();draw();$('undot').textContent='Everything cleared.';$('undo').classList.remove('hide');$('bmsg').textContent='Everything cleared. Press Undo to get it back.'});
+function sheet(rows,n,N,t,sub,tot){
+  var h='<div class="sheet"><h2>Placement hours log</h2><p class="sub">'+t+'</p>'+(n===1?'<div class="boxes" style="margin-bottom:14px">'+sub+'</div>':'');
+  h+='<table class="log"><colgroup><col style="width:17%"><col style="width:25%"><col style="width:12%"><col style="width:9%"><col style="width:9%"><col style="width:8%"><col style="width:8%"><col style="width:12%"></colgroup><thead><tr><th>Date</th><th>Placement</th><th>Type</th><th>Start</th><th>Finish</th><th>Break</th><th>Hours</th><th>Signed</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>'+(tot||'');
+  return h+'<div class="foot"><span>calmplanstudio.github.io/calm-tools</span><span>Personal log, not an official record. Never write patient details here.'+(N>1?' Page '+n+' of '+N:'')+'</span></div></div>';
+}
+function box(l,v){return '<div><span>'+l+'</span>'+(v||'')+'</div>'}
+function go(h){$('print').innerHTML=h;window.print()}
+$('blank').addEventListener('click',function(){var r=[];for(var i=0;i<29;i++)r.push('<tr>'+Array(9).join('<td></td>')+'</tr>');go(sheet(r,1,1,'One row per shift. Fill it in the same day.',box('Name')+box('Placement')+box('Hours needed')+box('Total hours')))});
+$('pr').addEventListener('click',function(){
+  var w=$('pw').value,l=sorted().filter(function(x){return !w||(x.p.trim()||'No placement name')===w}),pages=[],h=0,x=0;
+  l.forEach(function(y){if(y.t==='x')x+=val(y);else h+=val(y)});
+  var rows=l.map(function(y){return '<tr><td>'+say(day(y.d),{weekday:'short',day:'numeric',month:'short',year:'2-digit'})+'</td><td'+(y.p.length>18?' class="lg"':'')+'>'+esc(y.p)+'</td><td>'+TY[y.t]+'</td><td>'+y.a+'</td><td>'+y.b+'</td><td>'+y.k+'</td><td>'+hrs(val(y))+'</td><td></td></tr>'});
+  pages.push(rows.splice(0,29));while(rows.length)pages.push(rows.splice(0,32));
+  var r=sums(),sub=box('Shifts worked',l.filter(function(y){return y.t!=='x'}).length)+box('Hours on this log',hrs(h))+box('Missed on this log',hrs(x))+box('Whole course so far',hrs(r.done)+(num('target',6000)?' of '+hrs(num('target',6000)*60):''));
+  go(pages.map(function(p,i){return sheet(p,i+1,pages.length,(w?esc(w):'All placements')+', '+say(day(l[0].d),{day:'numeric',month:'long',year:'numeric'})+' to '+say(day(l[l.length-1].d),{day:'numeric',month:'long',year:'numeric'})+'. '+($('brk').value==='1'?'Breaks counted.':'Breaks taken off.'),sub)}).join(''));
+});
+window.addEventListener('storage',function(e){if(e.key===K&&e.newValue){try{read(JSON.parse(e.newValue));stop();draw()}catch(x){}}});
+$('d').value=iso(today());$('d').max=iso(today()+366*DAY);
+try{var o=localStorage.getItem(K);if(o)read(JSON.parse(o))}catch(e){}
+draw();
+})();
+</script>
+</body>
+</html>
