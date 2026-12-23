@@ -10,7 +10,8 @@
 <style>
 .exp{display:grid;grid-template-columns:28px 1fr 120px;gap:8px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}
 .exp input[type=checkbox]{width:20px;height:20px;margin-top:3px}
-.exp small{display:block;color:var(--soft);font-size:13px;margin-top:2px}
+.exp small{display:block;color:var(--soft);font-size:13px;margin-top:2px;font-weight:400}
+.exp small.no{color:#8a4b14}
 .exp .amt{position:relative}
 .exp .amt:before{content:"£";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--soft)}
 .exp .amt input{padding-left:22px}
@@ -18,7 +19,7 @@
 .note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:560px){.calc{grid-template-columns:1fr}.exp{grid-template-columns:24px 1fr 96px}}
-@media print{.noprint{display:none}.exp{break-inside:avoid}}
+@media print{.noprint{display:none}.exp{break-inside:avoid}#list{break-inside:auto}}
 </style>
 </head>
 <body>
@@ -36,11 +37,32 @@
   <select id="homeBand"><option value="0">Not using the flat rate</option><option value="10">25 to 50 hours a month (£10)</option><option value="18">51 to 100 hours a month (£18)</option><option value="26">101 hours or more a month (£26)</option></select>
   <label for="months" style="margin-top:8px">Number of months</label><input id="months" type="number" min="0" max="12" placeholder="0"><small id="homeOut" style="color:var(--soft)"></small></div>
 </div>
-<div class="note">If you claim mileage, don't also claim fuel, insurance, repairs or road tax for that vehicle below. You can't use mileage for a vehicle you've already claimed capital allowances on, and once you use it you stick with it for that vehicle. Parking still goes under Travel. The working from home flat rate doesn't cover phone or internet: claim those under Office.</div>
+<div class="note">If you claim mileage, don't also claim fuel, insurance, repairs or road tax for that vehicle below. You can't use mileage for a vehicle you've already claimed capital allowances on, and once you use it you stick with it for that vehicle. Parking still goes under Travel. The working from home flat rate doesn't cover phone or internet: claim those under Office. Motorcycles are 24p a mile: work that out yourself and add it under Vehicle costs. For the 2026-27 tax year (from 6 April 2026) the first 10,000 car or van miles are 55p, not 45p.</div>
 <div class="note" id="warn" style="display:none;background:#fdf0dc"></div>
 </div>
 
-<div class="card" id="list"></div>
+<div class="card" id="list">
+<h2>List of self-employed tax deductions (UK allowable expenses)</h2>
+<p>These are the main types of allowable expense HMRC accepts for sole traders. Each one comes off your profit before income tax and Class 4 National Insurance are worked out. Tick what you paid for and add the amount. Under each one is what you can't claim, so you don't overclaim by mistake.</p>
+<div class="exp"><input type="checkbox" id="c0" aria-label="Office, phone and stationery"><label for="c0" style="margin:0;font-weight:600">Office, phone and stationery<small>Phone and broadband bills (business share), printer ink, postage, software and app subscriptions</small><small class="no">Can't claim: the private share of your phone, broadband or home office use</small></label><div class="amt"><input id="a0" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Office, phone and stationery" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c1" aria-label="Stock and materials"><label for="c1" style="margin:0;font-weight:600">Stock and materials<small>Goods you resell and raw materials you use to make things or do the job</small><small class="no">Can't claim: goods or materials bought for private use, or stock you take out for yourself</small></label><div class="amt"><input id="a1" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Stock and materials" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c2" aria-label="Tools and equipment"><label for="c2" style="margin:0;font-weight:600">Tools and equipment<small>Tools, laptop or computer used for the business (most small businesses can claim the full cost in the year you buy)</small><small class="no">Can't claim: depreciation. Cars go through capital allowances, not here</small></label><div class="amt"><input id="a2" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Tools and equipment" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c3" aria-label="Repairs and maintenance"><label for="c3" style="margin:0;font-weight:600">Repairs and maintenance<small>Repairs to business equipment, tools and premises</small><small class="no">Can't claim: improvements that make something better than it was (these are capital costs)</small></label><div class="amt"><input id="a3" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Repairs and maintenance" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c4" aria-label="Equipment hire or leasing"><label for="c4" style="margin:0;font-weight:600">Equipment hire or leasing<small>Hiring or leasing tools, machines or equipment for the business</small><small class="no">Can't claim: the private share of anything you also use for yourself</small></label><div class="amt"><input id="a4" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Equipment hire or leasing" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c5" aria-label="Vehicle costs"><label for="c5" style="margin:0;font-weight:600">Vehicle costs<small>Fuel, insurance, repairs, servicing, road tax, breakdown cover, business share only. Skip if you claim mileage above</small><small class="no">Can't claim: private driving, fines or penalty charges, and driving between home and a permanent workplace</small></label><div class="amt"><input id="a5" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Vehicle costs" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c6" aria-label="Travel"><label for="c6" style="margin:0;font-weight:600">Travel<small>Train, bus, tram, air and taxi fares, parking, hotel stays and meals on overnight business trips</small><small class="no">Can't claim: travel between home and a permanent workplace, and lunch on a normal working day</small></label><div class="amt"><input id="a6" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Travel" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c7" aria-label="Business premises"><label for="c7" style="margin:0;font-weight:600">Business premises<small>Rent, business rates, heating, lighting and insurance for a unit, shop or office</small><small class="no">Can't claim: the cost of buying the building, or any part you use privately</small></label><div class="amt"><input id="a7" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Business premises" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c8" aria-label="Use of home (actual costs)"><label for="c8" style="margin:0;font-weight:600">Use of home (actual costs)<small>Business share of heating, electricity and so on. Skip if you use the flat rate above</small><small class="no">Can't claim: the private share, or mortgage capital repayments (a business share of the interest can count)</small></label><div class="amt"><input id="a8" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Use of home (actual costs)" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c9" aria-label="Clothing"><label for="c9" style="margin:0;font-weight:600">Clothing<small>Uniforms, protective clothing (safety boots, hard hats, overalls) and costumes needed for the job</small><small class="no">Can't claim: everyday clothing such as suits, shirts, dresses or ordinary shoes, even if you only wear them for work</small></label><div class="amt"><input id="a9" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Clothing" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c10" aria-label="Staff and subcontractors"><label for="c10" style="margin:0;font-weight:600">Staff and subcontractors<small>Wages, bonuses, employer&#x27;s NI, pension contributions, agency fees and payments to subcontractors</small><small class="no">Can't claim: carers or domestic help such as nannies, or money you pay yourself</small></label><div class="amt"><input id="a10" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Staff and subcontractors" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c11" aria-label="Advertising and marketing"><label for="c11" style="margin:0;font-weight:600">Advertising and marketing<small>Website, adverts, business cards, flyers, listing fees and free samples of things you sell</small><small class="no">Can't claim: entertaining clients, suppliers or customers (including meals), and most gifts. Gifts that carry your advert are fine up to £50 per person a year, but not food, drink, tobacco or vouchers</small></label><div class="amt"><input id="a11" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Advertising and marketing" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c12" aria-label="Bank and payment fees"><label for="c12" style="margin:0;font-weight:600">Bank and payment fees<small>Business account and credit card charges, card reader and PayPal fees, interest on business loans and hire purchase</small><small class="no">Can't claim: repaying the loan or overdraft itself (only the interest and charges count)</small></label><div class="amt"><input id="a12" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Bank and payment fees" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c13" aria-label="Insurance"><label for="c13" style="margin:0;font-weight:600">Insurance<small>Public liability, professional indemnity and other business insurance</small><small class="no">Can't claim: personal cover such as life insurance</small></label><div class="amt"><input id="a13" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Insurance" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c14" aria-label="Accountancy and legal fees"><label for="c14" style="margin:0;font-weight:600">Accountancy and legal fees<small>Accountant (for your bookkeeping and business accounts), solicitor, bookkeeping software and legal advice for the business</small><small class="no">Can't claim: the cost of preparing and submitting your Self Assessment tax return, fines for breaking the law, or legal costs of buying property or machinery</small></label><div class="amt"><input id="a14" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Accountancy and legal fees" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c15" aria-label="Training"><label for="c15" style="margin:0;font-weight:600">Training<small>Courses that improve skills you use in the business, keep you up to date with your industry, or help you run it (such as bookkeeping)</small><small class="no">Can't claim: courses to start a new business or move into an area not related to your current one</small></label><div class="amt"><input id="a15" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Training" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c16" aria-label="Professional memberships"><label for="c16" style="margin:0;font-weight:600">Professional memberships<small>Trade or professional journals, and trade body or professional organisation membership</small><small class="no">Can't claim: gym membership, payments to political parties, or charity donations</small></label><div class="amt"><input id="a16" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Professional memberships" placeholder="0.00"></div></div>
+<div class="exp"><input type="checkbox" id="c17" aria-label="Licences and registrations"><label for="c17" style="margin:0;font-weight:600">Licences and registrations<small>Trade licences and registration fees you need to trade</small><small class="no">Can't claim: fines or penalties for trading without one</small></label><div class="amt"><input id="a17" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for Licences and registrations" placeholder="0.00"></div></div>
+</div>
 
 <div class="card">
 <div class="total"><span>Your allowable expenses (ticked rows)</span><span id="grand">£0.00</span></div>
@@ -56,30 +78,6 @@
 </div>
 
 <div class="card noprint">
-<h2>List of self-employed tax deductions (UK allowable expenses)</h2>
-<p>These are the main types of allowable expense HMRC accepts for sole traders. Each one comes off your profit before income tax and Class 4 National Insurance are worked out. Only claim the business share of anything you also use privately.</p>
-<ul class="list">
-<li><b>Office, phone and stationery.</b> Phone and broadband bills (business share), printer ink, postage, software and app subscriptions.</li>
-<li><b>Stock and materials.</b> Goods you resell and raw materials you use to make things or do the job.</li>
-<li><b>Tools and equipment.</b> Tools, laptop or computer used for the business (most small businesses can claim the full cost in the year you buy; not cars: those go through capital allowances).</li>
-<li><b>Repairs and maintenance.</b> Repairs to business equipment, tools and premises.</li>
-<li><b>Equipment hire or leasing.</b> Hiring or leasing tools, machines or equipment for the business.</li>
-<li><b>Vehicle costs.</b> Fuel, insurance, repairs, servicing, road tax, business share only. Not if you claim mileage instead.</li>
-<li><b>Travel.</b> Train, bus and taxi fares, parking, hotel stays and meals on overnight business trips.</li>
-<li><b>Business premises.</b> Rent, business rates, heating, lighting and insurance for a unit, shop or office.</li>
-<li><b>Use of home (actual costs).</b> Business share of heating, electricity and so on. Not if you use the flat rate instead.</li>
-<li><b>Clothing.</b> Uniforms, protective clothing and costumes needed for the job.</li>
-<li><b>Staff and subcontractors.</b> Wages, employer's NI, pension contributions and payments to subcontractors.</li>
-<li><b>Advertising and marketing.</b> Website, adverts, business cards, flyers and listing fees.</li>
-<li><b>Bank and payment fees.</b> Business account charges, card reader and PayPal fees, interest on business loans.</li>
-<li><b>Insurance.</b> Public liability, professional indemnity and other business insurance.</li>
-<li><b>Accountancy and legal fees.</b> Accountant, bookkeeping software and legal advice for the business.</li>
-<li><b>Training.</b> Courses that update skills you already use in the business.</li>
-<li><b>Professional memberships.</b> Subscriptions to trade bodies and professional organisations.</li>
-<li><b>Licences and registrations.</b> Trade licences and registration fees you need to trade.</li>
-<li><b>Mileage flat rate (simplified expenses).</b> For 2025-26: 45p a mile for the first 10,000 business miles in a car or van, then 25p. Motorcycles 24p a mile. (From 6 April 2026 the first 10,000 car or van miles are 55p.)</li>
-<li><b>Working from home flat rate (simplified expenses).</b> £10, £18 or £26 a month, if you work at home for 25 hours a month or more.</li>
-</ul>
 <p>Not sure what your tax bill will be once these come off? <a href="self-assessment-calculator.html">Try the free Self Assessment tax calculator</a>.</p>
 </div>
 
@@ -95,29 +93,8 @@
 <footer>A checklist for planning, not tax advice. Rules can change, so check <a href="https://www.gov.uk/expenses-if-youre-self-employed" rel="noopener">GOV.UK: expenses if you're self-employed</a> before you file. Nothing you type leaves your device.</footer>
 </div>
 <script>
-const items=[
-["Office, phone and stationery","Phone and broadband bills (business share), printer ink, postage, software and app subscriptions"],
-["Stock and materials","Goods you resell and raw materials you use to make things or do the job"],
-["Tools and equipment","Tools, laptop or computer used for the business (most small businesses can claim the full cost in the year you buy; not cars: those go through capital allowances)"],
-["Repairs and maintenance","Repairs to business equipment, tools and premises"],
-["Equipment hire or leasing","Hiring or leasing tools, machines or equipment for the business"],
-["Vehicle costs","Fuel, insurance, repairs, servicing, road tax, business share only. Skip if you claim mileage above"],
-["Travel","Train, bus and taxi fares, parking, hotel stays and meals on overnight business trips"],
-["Business premises","Rent, business rates, heating, lighting and insurance for a unit, shop or office"],
-["Use of home (actual costs)","Business share of heating, electricity and so on. Skip if you use the flat rate above"],
-["Clothing","Uniforms, protective clothing and costumes needed for the job"],
-["Staff and subcontractors","Wages, employer's NI, pension contributions and payments to subcontractors"],
-["Advertising and marketing","Website, adverts, business cards, flyers and listing fees"],
-["Bank and payment fees","Business account charges, card reader and PayPal fees, interest on business loans"],
-["Insurance","Public liability, professional indemnity and other business insurance"],
-["Accountancy and legal fees","Accountant, bookkeeping software and legal advice for the business"],
-["Training","Courses that update skills you already use in the business"],
-["Professional memberships","Subscriptions to trade bodies and professional organisations"],
-["Licences and registrations","Trade licences and registration fees you need to trade"]
-];
+const items=[...document.querySelectorAll('#list .exp label')].map(l=>[l.firstChild.textContent.trim()]);
 const st=JSON.parse(localStorage.getItem('cpsExp')||'{}');
-const L=document.getElementById('list');
-L.innerHTML='<h2>Allowable expenses</h2>'+items.map((it,i)=>`<div class="exp"><input type="checkbox" id="c${i}" aria-label="${it[0]}"><label for="c${i}" style="margin:0;font-weight:600">${it[0]}<small>${it[1]}</small></label><div class="amt"><input id="a${i}" type="number" min="0" step="0.01" inputmode="decimal" aria-label="Amount for ${it[0]}" placeholder="0.00"></div></div>`).join('');
 const ids=['miles','homeBand','months'].concat(items.flatMap((_,i)=>['c'+i,'a'+i]));
 items.forEach((_,i)=>document.getElementById('a'+i).addEventListener('input',e=>{if(+e.target.value>0)document.getElementById('c'+i).checked=true}));
 ids.forEach(id=>{const e=document.getElementById(id);if(st[id]!==undefined){e.type==='checkbox'?e.checked=st[id]:e.value=st[id]}e.addEventListener('input',calc);e.addEventListener('change',calc)});
