@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Easter Egg Hunt Clues: Free Printable Maker for UK Homes</title>
+<meta name="description" content="Make free printable Easter treasure hunt clues for your own home and garden. Pick the hiding places, add your child's name, then print clue cards and a hiding plan.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/easter-egg-hunt-clue-maker.html">
+<meta property="og:title" content="Easter Egg Hunt Clue Maker (Free Printable)">
+<meta property="og:description" content="Pick your hiding places, add your child's name and print numbered clue cards with a hiding plan. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calmplanstudio.github.io/calm-tools/easter-egg-hunt-clue-maker.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="printable.css">
+<style>
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px 14px}
+.places label{font-weight:400;display:flex;gap:8px;align-items:center;margin:0;font-size:15px;min-height:36px}
+.places input{width:20px;height:20px;min-height:0;margin:0;flex:none}
+.places b{font-size:12px;color:#fff;background:var(--accent);border-radius:10px;padding:1px 7px;min-width:22px;text-align:center}
+.grp{font-size:13px;color:var(--soft);font-weight:600;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.8px}
+.own{display:grid;grid-template-columns:1fr 1.6fr auto;gap:8px;margin-top:10px}
+.route li{margin:0 0 12px}
+.route .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.route .top span{font-weight:600;flex:1;min-width:140px}
+.route .top button{background:none;color:var(--accent);padding:6px 8px;font-size:14px;min-height:36px}
+.route textarea{width:100%;min-height:52px;margin-top:4px;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;resize:vertical;box-sizing:border-box}
+.route small{color:var(--soft);font-size:13px}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:14px}
+.note.bad{background:#fff6e6;border-left:4px solid var(--warm)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
+#print{display:none}
+.cards{display:grid;grid-template-columns:95mm 95mm;grid-auto-rows:64mm;gap:0;margin-top:2mm}
+.cardp{border:1px dashed #9aa5a8;padding:3mm;width:95mm;height:64mm;max-width:100%;background:#fff;box-sizing:border-box}
+.cardp .in{height:100%;border-radius:5mm;padding:4mm 5mm 4mm 3mm;display:grid;grid-template-columns:24mm minmax(0,1fr);gap:3mm;align-items:center;overflow:hidden}
+.cardp svg{width:24mm;height:auto;display:block}
+.cardp .no{font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.cardp .who{font-size:15px;line-height:1.25;font-weight:700;margin:2px 0 6px;overflow-wrap:break-word}
+.cardp .clue{font-size:20px;line-height:1.3;overflow-wrap:break-word}
+.cardp.mid .clue{font-size:17px}
+.cardp.long .clue{font-size:14.5px}
+.cardp.long .who{font-size:13px}
+.cardp.xl .clue{font-size:13px;line-height:1.25}.cardp.xl .who{font-size:12px}
+.cardp .no,.cardp .who,.cardp .clue{font-family:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif}
+.cardp.p0 .in{background:#fdebf1}.cardp.p0 .no{color:#a82a58}
+.cardp.p1 .in{background:#eaf5e4}.cardp.p1 .no{color:#3a6b26}
+.cardp.p2 .in{background:#fff4d3}.cardp.p2 .no{color:#875a00}
+.cardp.p3 .in{background:#e4f2fb}.cardp.p3 .no{color:#1d6089}
+.cardp.p4 .in{background:#f0eafa}.cardp.p4 .no{color:#6a43a5}
+.prev{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.prev .cardp{border-radius:6px;max-width:none;zoom:.93}
+@media (max-width:420px){.prev .cardp{zoom:.78}}
+@media (max-width:350px){.prev .cardp{zoom:.67}}
+.rm{background:none;color:var(--accent);padding:6px 8px;font-size:14px;min-height:36px}
+.places .o{display:flex;align-items:center;gap:4px}
+button:disabled{opacity:.35;cursor:default}
+.route{list-style:none;padding:0;margin:0}
+@media (max-width:560px){.route .top span{flex-basis:100%}.route .top button:first-of-type{padding-left:0}.route textarea{min-height:86px}}
+@media (max-width:560px){.row2{grid-template-columns:1fr}.own{grid-template-columns:1fr}}
+@media print{
+ body{background:#fff}
+ .wrap{max-width:none}
+ .wrap>*:not(#print){display:none!important}
+ #print{display:block}
+ .sheet.cl{padding:10mm 10mm 8mm}
+ .sheet{page-break-after:always}
+ .sheet:last-child{page-break-after:auto}
+ .sheet.pl{height:auto;min-height:296mm;overflow:visible}
+ .sheet.pl td{padding:4px 6px}
+ .sheet.pl tr{break-inside:avoid}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="year-planner-2027-uk.html">Planner</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>Easter egg hunt clue maker</h1>
+<p class="lede">Easter Sunday 2027 is on 28 March. Make a treasure hunt that fits your own home: tick the hiding places you want to use, pick easy or tricky clues, add your child's name, then print the numbered clue cards and a hiding plan for you.</p>
+
+<div class="card">
+<h2>1. Who's hunting?</h2>
+<div class="row2" style="margin-bottom:0">
+<div><label for="nm">Name or names (optional)</label><input id="nm" type="text" maxlength="30" placeholder="Maya and Leo"></div>
+<div><label for="lvl">Clues</label><select id="lvl"><option value="e">Easy (about ages 4 to 6)</option><option value="t">Tricky riddles (about 7 to 11)</option></select></div>
+</div>
+<p style="margin:16px 0 6px;font-weight:600;font-size:14px">What your cards look like</p>
+<div class="prev" id="prev"></div>
+</div>
+
+<div class="card">
+<h2>2. Pick your hiding places</h2>
+<p style="margin:0 0 4px;font-size:15px;color:var(--soft)">Tick them in the order you want the hunt to go. The numbers show the route. Pick 3 to 12.</p>
+<div id="places"></div>
+<p id="lim" role="status" style="margin:8px 0 0;font-size:15px;font-weight:600"></p>
+<div class="own"><input id="ownP" type="text" maxlength="40" aria-label="Your own hiding place" placeholder="Your own place, e.g. Grandma's chair"><input id="ownC" type="text" maxlength="140" aria-label="Clue for your own place" placeholder="Its clue, e.g. Look where Grandma sits for her cup of tea."><button type="button" class="ghost" id="ownAdd">Add</button></div>
+</div>
+
+<div class="card">
+<h2>3. Your route and clues</h2>
+<div class="row2" style="margin-bottom:6px">
+<div><label for="tr">The treasure is hidden</label><select id="tr"></select></div>
+</div>
+<ol class="route" id="route"></ol>
+<div class="note" id="msg" role="status">Tick at least 3 hiding places to make your hunt.</div>
+<div class="acts">
+<button type="button" id="pCards">Print clue cards</button>
+<button type="button" class="ghost" id="pPlan">Print my hiding plan</button>
+<button type="button" class="ghost" id="shuf">Shuffle the route</button>
+<button type="button" class="ghost" id="clr">Start again</button>
+</div>
+<p style="font-size:14px;color:var(--soft);margin:10px 0 0">Cards print 8 to an A4 page, so 7 stops plus the treasure fills one sheet. Print at 100%, on card if you can, and cut along the dashed lines. You can edit any clue above before printing.</p>
+</div>
+<noscript><div class="card">The clue maker needs JavaScript. The tips below work without it.</div></noscript>
+
+<div class="cta">
+<img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1k8n72be6avq1vjr1hi115btn2t1d.png" alt="Easter Egg Hunt Printable Pack cover" width="120" height="120" style="height:auto" loading="lazy">
+<div>
+<h3>Want picture clues and certificates too?</h3>
+<p>The Easter Egg Hunt Printable Pack has 30 rhyming clue cards (indoor and garden), 10 picture clues for little ones who can't read yet, a note from the Easter Bunny, bunny footprints, basket tags, certificates and activity pages, with an answer key. A printable PDF, £3, instant download.</p>
+<a class="btn" href="https://payhip.com/b/LZvTm">See the Easter Egg Hunt Pack</a>
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h2>How to set up the hunt</h2>
+<ol style="margin:0;padding-left:20px">
+<li><b>Print and cut</b> the clue cards and keep the hiding plan to yourself.</li>
+<li><b>Hide the indoor cards the night before.</b> Put garden cards and treats out in the morning, in a sandwich bag if the grass is wet. Clue 1 stays with you. Each other card goes at the place named on the plan, so every clue leads to the next.</li>
+<li><b>Hide the treasure</b> where the last clue points. A sticker or small treat at each stop keeps younger hunters going.</li>
+<li><b>Hand over clue 1</b> on Easter morning and follow along to help with reading.</li>
+</ol>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h2>Common questions</h2>
+<details><summary>When is Easter 2027?</summary><p>Easter Sunday is 28 March 2027, with Good Friday on 26 March and Easter Monday on 29 March. Good Friday is a bank holiday across the UK, and Easter Monday is one everywhere except Scotland.</p></details>
+<details><summary>How many clues should I use?</summary><p>For under 5s, 3 to 5 stops is plenty. For ages 5 to 8, try 6 to 8. Older children can handle 10 to 12, especially with tricky clues that send them between the house and the garden.</p></details>
+<details><summary>What about children who can't read yet?</summary><p>Read the easy clues out for them, or use picture clues. The <a href="https://payhip.com/b/LZvTm">Easter Egg Hunt Pack</a> has 10 picture cards for little ones.</p></details>
+<details><summary>How do I keep it safe?</summary><p>Don't hide anything near the oven, hob, kettle, fire or anything hot, in cleaning cupboards, inside a washing machine or tumble dryer, or where a child would need to climb. Small hard eggs, such as sugar-coated mini eggs, are a choking risk for young children, so check the age on the packet and use bigger hollow eggs or stickers for little ones. Count the eggs you hide, so none are left for the dog: chocolate is poisonous to dogs.</p></details>
+<details><summary>Can two children hunt at once?</summary><p>Yes. Put both names in, and either let them solve each clue together, or print the cards twice on different coloured paper with two routes, and hide a treasure for each.</p></details>
+</div>
+
+<footer>Free to print for your family, school or group. Nothing you type leaves your device; your hunt is saved in this browser only.</footer>
+
+<div id="print"></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K='cpsEasterHunt1';
+// [id, place, where it goes on the plan, easy clue, tricky clue]
+var P=[
+['fridge','The fridge','in the fridge','Look somewhere cold, where the milk is kept.','I hum all day and all night, and my light comes on when you open my door. Look inside.'],
+['wash','The washing machine','on the front of the washing machine (tape it on, keep the door shut)','Look on the front of the washing machine.','I spin and splash, but I never go swimming. Look on my round front door.'],
+['bath','The bath','in the empty bath','Look in the bath.','I fill up with water but I\u2019m not a cup, and I love bubbles at bedtime. Look inside me.'],
+['pillow','Under a pillow','under your child\u2019s pillow','Look under your pillow.','Every night you rest your head on me. Look underneath.'],
+['sofa','Under a sofa cushion','under a sofa cushion','Look under a cushion on the sofa.','I have arms and a back, but I never stand up and walk. Check under my cushions.'],
+['books','The bookshelf','on the bookshelf','Look on the bookshelf.','I hold lots of stories, but I can\u2019t read a single word. Search my shelves.'],
+['shoe','Inside a shoe','inside a shoe by the door','Look inside a shoe by the door.','I go out for walks with you, but I wait by the door at home. Look inside me.'],
+['coat','A coat pocket','in a coat pocket','Look in a coat pocket.','I keep you warm on cold days, and my pockets are good at hiding things.'],
+['toys','The toy box','in the toy box','Look in the toy box.','I\u2019m full of fun, but I never play. Look inside me.'],
+['mat','Under the doormat','under the doormat','Look under the doormat.','Everybody wipes their feet on me, but I never complain. Look underneath.'],
+['clock','Near a clock','next to a clock','Look next to a clock.','I have a face and two hands, but I can\u2019t wave or smile. Look near me.'],
+['mirror','By a mirror','by a mirror','Look by a mirror.','Look at me and someone looks back at you. Search close by.'],
+['plant','By a house plant','beside a house plant','Look next to a plant.','I drink water and reach for the sun, but I live indoors. Look next to my pot.'],
+['laundry','The laundry basket','in the laundry basket','Look in the laundry basket.','Muddy jeans and jumpers wait inside me until wash day. Look inside.'],
+['towel','Under a towel','under a towel in the bathroom','Look under a towel in the bathroom.','The more I dry, the wetter I get. Look under me in the bathroom.'],
+['remote','By the TV remote','next to the TV remote','Look next to the TV remote.','I\u2019m small and full of buttons, and I can change the channel. Look next to me.'],
+['socks','The sock drawer','in the sock drawer','Look in your sock drawer.','Pairs live in here, but one always seems to go missing. Look inside the drawer.'],
+['fruit','The fruit bowl','in the fruit bowl','Look in the fruit bowl.','Apples, bananas and oranges all sit in me. Have a rummage.'],
+['stairs','The bottom stair','at the side of the bottom stair, where nobody will tread on it','Look on the bottom stair.','You climb me to get to bed. Check my very first step.'],
+['teddy','Next to a teddy','next to a teddy','Look next to your teddy.','I\u2019m soft and furry, and I\u2019m always ready for a cuddle. Look next to me.']];
+var G=[
+['shed','By the shed','by the shed door','Look by the garden shed.','I\u2019m a little wooden house where only tools and bikes live. Look by my door.'],
+['tramp','Under the trampoline','just under the edge of the trampoline','Look just under the edge of the trampoline.','I help you bounce up high. Look just under my edge.'],
+['can','The watering can','in the watering can (empty)','Look in the watering can.','I have a spout and a handle, and the flowers are always happy to see me. Look inside.'],
+['pot','Under a flower pot','under a small empty flower pot','Look under a small flower pot.','Flowers can grow in me, but I\u2019m not a garden bed. I\u2019m small and empty today, so tip me up.'],
+['bench','Under the garden bench','under the garden bench','Look under the garden bench.','Sit on me to watch the birds. Look under my seat.'],
+['gate','By the gate','by the gate','Look by the garden gate.','I swing open and shut, but I\u2019m not a door. Look by me in the garden.'],
+['birds','Near the bird feeder','near the bird feeder','Look near the bird feeder.','I serve breakfast to the birds. Look near me.'],
+['swing','By the swing','by the swing','Look by the swing.','I go back and forth all day, but I never get anywhere. Look by me.'],
+['barrow','The wheelbarrow','in the wheelbarrow','Look in the wheelbarrow.','I have one wheel and two handles, and I carry soil around the garden. Look inside me.']];
+var ALL={};P.concat(G).forEach(function(x){ALL[x[0]]=x});
+var S={nm:'',lvl:'e',sel:[],tr:'',own:[],edit:{}};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})};
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function place(id){if(ALL[id])return ALL[id];for(var i=0;i<S.own.length;i++)if(S.own[i][0]===id)return S.own[i];return null}
+function key(id){return ALL[id]?id+'|'+S.lvl:id}/* a clue for your own place is the same at both levels */
+function clue(id){var p=place(id);if(!p)return'';var e=S.edit[key(id)];if(e!=null&&e.trim())return e;return S.lvl==='t'?p[4]:p[3]}
+function hide(id){return ALL[id]?'Hide this card '+place(id)[2]:'Hide this card here: '+place(id)[1]}
+function boxes(){var h='',a=document.activeElement,f=a&&a.dataset?a.dataset.id:'';$('lim').textContent='';[['Indoors',P],['Garden',G],['Your own',S.own]].forEach(function(g){if(!g[1].length)return;h+='<div class="grp">'+g[0]+'</div><div class="places">';
+ g[1].forEach(function(x){var n=S.sel.indexOf(x[0]);var o=!ALL[x[0]];h+=(o?'<div class="o">':'')+'<label><input type="checkbox" data-id="'+esc(x[0])+'"'+(n>=0?' checked':'')+'>'+esc(x[1])+(n>=0?' <b>'+(n+1)+'</b>':'')+'</label>'+(o?'<button type="button" class="rm" data-rm="'+esc(x[0])+'" aria-label="Remove '+esc(x[1])+'">Remove</button></div>':'')});h+='</div>'});
+ $('places').innerHTML=h;
+ $('places').querySelectorAll('input').forEach(function(c){c.addEventListener('change',function(){var id=this.dataset.id,n=S.sel.indexOf(id);
+  if(this.checked){if(S.sel.length>=12){this.checked=false;$('lim').textContent='12 stops is the most. Untick one to add another.';return}if(n<0)S.sel.push(id)}else if(n>=0)S.sel.splice(n,1);
+  if(S.tr===id)S.tr='';boxes();draw()})});
+ $('places').querySelectorAll('[data-rm]').forEach(function(b){b.addEventListener('click',function(){var id=this.dataset.rm;S.own=S.own.filter(function(o){return o[0]!==id});S.sel=S.sel.filter(function(x){return x!==id});delete S.edit[id];if(S.tr===id)S.tr='';boxes();draw();$('ownP').focus()})});
+ if(f)$('places').querySelectorAll('input').forEach(function(c){if(c.dataset.id===f)c.focus()})}
+function trOpts(){var h='<option value="">Choose a hiding place for the treasure</option>';Object.keys(ALL).concat(S.own.map(function(o){return o[0]})).forEach(function(id){if(S.sel.indexOf(id)>=0||id==='wash')return;var p=place(id);h+='<option value="'+esc(id)+'"'+(S.tr===id?' selected':'')+'>'+esc(p[1])+'</option>'});$('tr').innerHTML=h}
+function cards(){// card 1 handed over; card i+1 hidden at stop i; last card points to the treasure
+ var c=[];S.sel.forEach(function(id,i){c.push({n:i+1,to:id,at:i?S.sel[i-1]:null})});if(S.tr)c.push({n:S.sel.length+1,to:S.tr,at:S.sel[S.sel.length-1],last:1});return c}
+function draw(){
+ S.nm=$('nm').value;S.lvl=$('lvl').value;trOpts();save();preview();
+ var r=$('route'),h='';
+ cards().forEach(function(c){var p=place(c.to);h+='<li><div class="top"><span>'+(c.last?'Last clue, to the treasure: ':'Clue '+c.n+' leads to: ')+esc(p[1])+'</span>'+(c.last?'':'<button type="button" data-up="'+(c.n-1)+'"'+(c.n===1?' disabled':'')+' aria-label="Move '+esc(p[1])+' earlier">&uarr; Earlier</button><button type="button" data-dn="'+(c.n-1)+'"'+(c.n===S.sel.length?' disabled':'')+' aria-label="Move '+esc(p[1])+' later">&darr; Later</button>')+'</div><textarea data-k="'+esc(key(c.to))+'" maxlength="160" aria-label="Clue '+c.n+' text">'+esc(clue(c.to))+'</textarea><small>'+(c.at?esc(hide(c.at)):'Keep this one: hand it over to start')+'</small></li>'});
+ r.innerHTML=h;
+ r.querySelectorAll('textarea').forEach(function(t){t.addEventListener('input',function(){S.edit[this.dataset.k]=this.value;save();preview()})});
+ r.querySelectorAll('[data-up],[data-dn]').forEach(function(b){b.addEventListener('click',function(){var i=+(this.dataset.up||this.dataset.dn),j=this.dataset.up!=null?i-1:i+1;if(j<0||j>=S.sel.length)return;var t=S.sel[i];S.sel[i]=S.sel[j];S.sel[j]=t;var w=this.dataset.up!=null?'up':'dn';boxes();draw();var q=r.querySelector('[data-'+w+'="'+j+'"]');if(q&&q.disabled)q=r.querySelector('[data-'+(w==='up'?'dn':'up')+'="'+j+'"]');if(q)q.focus()})});
+ var m=$('msg');m.className='note';
+ if(S.sel.length<3){m.textContent='Tick at least 3 hiding places to make your hunt.';return}
+ if(!S.tr){m.className='note bad';m.textContent='Now choose where the treasure is hidden, above the route.';return}
+ m.textContent=(S.sel.length+1)+' clue cards: you keep clue 1 and hide the other '+S.sel.length+'. Print the cards, then the hiding plan for yourself.';
+}
+function ok(){draw();if(S.sel.length<3||!S.tr){$('msg').className='note bad';return false}return true}
+var COL=[['#f29bb8','#a82a58'],['#9fd086','#3a6b26'],['#ffcf5c','#875a00'],['#8cc8ec','#1d6089'],['#bfa3e6','#6a43a5']];
+var uid=0;/* each egg needs its own clip id: the preview and the print sheet are on the page together */
+function egg(i,n){uid++;var c=COL[i%5],z=[
+ '<path d="M10 34l8-7 8 7 8-7 8 7 8-7 8 7 8-7 8 7v8l-8-7-8 7-8-7-8 7-8-7-8 7-8-7-8 7z" fill="#fff"/><path d="M4 74h72v7H4z" fill="#fff"/>',
+ '<g fill="#fff"><circle cx="24" cy="30" r="5"/><circle cx="40" cy="20" r="5"/><circle cx="56" cy="30" r="5"/><circle cx="17" cy="78" r="5"/><circle cx="32" cy="87" r="5"/><circle cx="48" cy="87" r="5"/><circle cx="63" cy="78" r="5"/></g>',
+ '<path d="M4 32q9-9 18 0t18 0 18 0 18 0M4 80q9-9 18 0t18 0 18 0 18 0" fill="none" stroke="#fff" stroke-width="6"/>'][i%3];
+ return '<svg viewBox="0 0 80 102" aria-hidden="true"><defs><clipPath id="eg'+uid+'"><path d="M40 3C60 3 77 36 77 62S60 99 40 99 3 88 3 62 20 3 40 3z"/></clipPath></defs><g clip-path="url(#eg'+uid+')"><path d="M0 0h80v102H0z" fill="'+c[0]+'"/>'+z+'</g><path d="M40 3C60 3 77 36 77 62S60 99 40 99 3 88 3 62 20 3 40 3z" fill="none" stroke="'+c[1]+'" stroke-width="2.5"/><circle cx="40" cy="56" r="17" fill="#fff" stroke="'+c[1]+'" stroke-width="2"/><text x="40" y="64" text-anchor="middle" font-size="23" font-weight="700" font-family="Arial,sans-serif" fill="'+c[1]+'">'+n+'</text></svg>'}
+var BASKET='<svg viewBox="0 0 90 90" aria-hidden="true"><path d="M14 48C14 4 76 4 76 48" fill="none" stroke="#a8713a" stroke-width="5"/><g stroke-width="2"><ellipse cx="28" cy="46" rx="11" ry="15" fill="#f29bb8" stroke="#a82a58"/><ellipse cx="62" cy="46" rx="11" ry="15" fill="#8cc8ec" stroke="#1d6089"/><ellipse cx="45" cy="42" rx="12" ry="16" fill="#ffcf5c" stroke="#875a00"/></g><path d="M8 50h74l-9 32a5 5 0 0 1-5 4H22a5 5 0 0 1-5-4z" fill="#d9a066" stroke="#8a5a2b" stroke-width="2"/><path d="M12 62h66M15 74h60M28 51l4 34M45 51v34M62 51l-4 34" stroke="#8a5a2b" stroke-width="1.6" fill="none"/></svg>';
+function card(x){var nm=S.nm.trim(),t=x.text||clue(x.to),L=t.length+(nm.length>18?25:0);
+ return '<div class="cardp p'+((x.n-1)%5)+(L>160?' long xl':L>100?' long':L>60?' mid':'')+'"><div class="in">'+(x.last?BASKET:egg(x.n-1,x.n))+'<div><div class="no">'+(x.last?'Last clue':'Clue '+x.n)+'</div><div class="who">'+(nm?esc(nm)+', ':'')+(function(m){return nm?m:m.charAt(0).toUpperCase()+m.slice(1)})(x.n===1?'the hunt starts here!':x.last?'nearly there!':'keep going!')+'</div><div class="clue">'+esc(t)+'</div></div></div></div>'}
+function preview(){var c=cards(),k=S.lvl==='t'?4:3;$('prev').innerHTML=S.sel.length?card(c[0])+(c.length>1?card(c[c.length-1]):''):card({n:1,text:ALL.fridge[k]})+card({n:5,last:1,text:ALL.shed[k]})}
+function foot(t){return '<div class="foot"><span>Calm Plan Studio &middot; calmplanstudio.github.io/calm-tools</span><span>'+t+'</span></div>'}
+var asked=0;function go(h){asked=Date.now();$('print').innerHTML=h;setTimeout(function(){window.print()},60)}
+// the browser's own Print: print the cards, or say what is missing
+window.addEventListener('beforeprint',function(){if(Date.now()-asked<5000)return;$('print').innerHTML=S.sel.length>=3&&S.tr?cardPages():'<div class="sheet"><h2>Your clue cards are not ready yet</h2><p>Go back to the page, tick at least 3 hiding places and choose where the treasure is hidden. Then print.</p></div>'});
+function cardPages(){var c=cards(),pg='';
+ for(var i=0;i<c.length;i+=8)pg+='<div class="sheet cl"><div class="cards">'+c.slice(i,i+8).map(card).join('')+'</div>'+foot('Easter egg hunt clue cards')+'</div>';
+ return pg}
+$('pCards').addEventListener('click',function(){if(ok())go(cardPages())});
+$('pPlan').addEventListener('click',function(){if(!ok())return;var c=cards();
+ var rows=c.map(function(x){return '<tr><td>'+(x.last?'Last':x.n)+'</td><td>'+(x.at?esc(ALL[x.at]?place(x.at)[2]:place(x.at)[1]):'keep it: hand it over to start')+'</td><td>'+esc(clue(x.to))+'</td><td>'+esc(place(x.to)[1])+'</td></tr>'}).join('')+'<tr><td><b>Treasure</b></td><td><b>'+esc(ALL[S.tr]?place(S.tr)[2]:place(S.tr)[1])+'</b></td><td></td><td></td></tr>';
+ go('<div class="sheet pl"><h2>Easter egg hunt: hiding plan</h2><p class="sub">'+(S.nm.trim()?'For '+esc(S.nm.trim())+'. ':'')+'Keep this sheet out of sight.</p><div class="boxes"><div><span>Clue cards</span>'+c.length+'</div><div><span>Stops</span>'+S.sel.length+'</div><div><span>Treasure</span>'+esc(place(S.tr)[1])+'</div><div><span>Eggs hidden</span></div></div><h3>Where each card goes</h3><table><thead><tr><th>Card</th><th>Hide it</th><th>What it says</th><th>Answer</th></tr></thead><tbody>'+rows+'</tbody></table><h3>Check before you start</h3><div class="lines"><div>&#9744; Nothing hidden near anything hot, in cleaning cupboards or inside a washing machine</div><div>&#9744; Garden cards and treats go out in the morning</div><div>&#9744; No small hard eggs for young children (choking risk): check the packet</div><div>&#9744; Eggs counted, so none are left for the dog</div><div>&#9744; Clue 1 in your pocket</div></div>'+foot('Easter egg hunt hiding plan')+'</div>')});
+$('shuf').addEventListener('click',function(){for(var i=S.sel.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=S.sel[i];S.sel[i]=S.sel[j];S.sel[j]=t}boxes();draw()});
+$('clr').addEventListener('click',function(){S={nm:'',lvl:$('lvl').value,sel:[],tr:'',own:S.own,edit:{}};$('nm').value='';boxes();draw()});
+$('ownAdd').addEventListener('click',function(){var p=$('ownP').value.trim(),c=$('ownC').value.trim();if(!p||!c){$('msg').className='note bad';$('msg').textContent='Type the place and its clue, then press Add.';return}
+ var id='own'+Date.now();S.own.push([id,p,p,c,c]);if(S.sel.length<12)S.sel.push(id);$('ownP').value='';$('ownC').value='';boxes();draw()});
+$('nm').addEventListener('input',draw);$('lvl').addEventListener('change',draw);$('tr').addEventListener('change',function(){S.tr=this.value;draw()});
+try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&o.sel){S=o;S.own=S.own||[];S.edit=S.edit||{};S.sel=S.sel.filter(place);if(!place(S.tr)||S.sel.indexOf(S.tr)>=0)S.tr=''}}catch(e){}
+$('nm').value=S.nm;$('lvl').value=S.lvl;boxes();draw();
+})();
+</script>
+</body>
+</html>
