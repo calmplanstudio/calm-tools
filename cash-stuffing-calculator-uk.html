@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cash Stuffing Calculator UK &amp; Free Printable Cash Envelopes</title>
+<meta name="description" content="Free UK cash stuffing calculator. Split your pay into envelopes, see which notes and coins to withdraw, and print fold-up A4 cash envelopes. No sign-up.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/cash-stuffing-calculator-uk.html">
+<meta property="og:title" content="Cash Stuffing Calculator UK &amp; Printable Envelopes">
+<meta property="og:description" content="Split your pay into cash envelopes, see the notes and coins to ask for, and print fold-up envelopes on A4. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calmplanstudio.github.io/calm-tools/cash-stuffing-calculator-uk.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="printable.css">
+<style>
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.money{position:relative}
+.money:before{content:"£";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.money input{padding-left:22px}
+.er{display:grid;grid-template-columns:1fr 130px 32px;gap:8px;align-items:center;margin-bottom:8px}
+.er.h{font-size:13px;color:var(--soft);font-weight:600;margin-bottom:4px}
+.er input{padding:8px 9px}
+.er .money input{padding-left:22px}
+.er .x{border:0;background:none;font-size:22px;color:var(--soft);cursor:pointer;padding:0;min-height:40px}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:14px}
+.note.bad{background:#fff6e6;border-left:4px solid var(--warm)}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0 0;font-size:15px}
+.opts label{font-weight:400;display:flex;gap:8px;align-items:center;margin:0;width:auto}
+.opts input{width:20px;height:20px;min-height:0;margin:0;flex:none}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.stats3 div{background:var(--tint);border-radius:10px;padding:10px 12px}
+.stats3 span{display:block;font-size:13px;color:var(--soft)}
+.stats3 b{font-size:22px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;color:var(--soft);padding:4px 8px 4px 0}
+.tbl td{padding:8px 8px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+.tbl .r{text-align:right;white-space:nowrap}
+.tbl tr.total td{font-weight:700}
+.scroll{overflow-x:auto}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
+#print{display:none}
+.sheet h2,.sheet td:first-child{overflow-wrap:anywhere}
+.tbl td:first-child{overflow-wrap:break-word}
+.sheet .ask{margin:0;font-size:14px;line-height:1.5}
+.sheet ol{margin:3mm 0 0;padding-left:18px;font-size:12.5px;line-height:1.5}
+@media (max-width:560px){.row2{grid-template-columns:1fr}.stats3{grid-template-columns:1fr}.stats3 b{font-size:19px}.er{grid-template-columns:1fr 110px 32px}}
+@media print{
+ body{background:#fff}
+ .wrap{max-width:none;padding:0}
+ .wrap>*:not(#print){display:none!important}
+ #print{display:block}
+ .sheet{page-break-after:always}
+ .sheet:last-child{page-break-after:auto}
+ .sheet.plan{height:auto;min-height:296mm;overflow:visible}
+ .sheet tr{break-inside:avoid}
+ .sheet svg{display:block;width:180mm;height:auto;margin:0 auto}
+ .sheet.envs{padding:8mm 7mm}
+ .sheet.envs svg{width:196mm;height:200mm;margin:2mm 0 0;flex:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="budget-calculator-50-30-20.html">Budget</a><a href="sinking-funds-calculator.html">Savings</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>Cash stuffing calculator (UK)</h1>
+<p class="lede">Cash stuffing means taking the money you'll spend on things like food and fuel out as cash on pay day, and splitting it into labelled envelopes. When an envelope is empty, that spending stops until next pay day. Plan your envelopes below, see exactly which notes and coins to ask for, then print fold-up envelopes on A4.</p>
+
+<div class="card">
+<h2>1. Your pay day</h2>
+<div class="row2">
+<div><label for="pay">Take-home pay each pay day</label><div class="money"><input id="pay" type="text" inputmode="decimal" autocomplete="off" placeholder="1800"></div></div>
+<div><label for="freq">I'm paid</label><select id="freq"><option value="12">Monthly</option><option value="13">Every 4 weeks</option><option value="26">Fortnightly</option><option value="52">Weekly</option></select></div>
+</div>
+<div class="row2" style="margin-bottom:0">
+<div><label for="bills">Bills that stay in the bank this pay day</label><div class="money"><input id="bills" type="text" inputmode="decimal" autocomplete="off" placeholder="1100"></div><p class="hint" style="font-size:14px;color:var(--soft);margin:6px 0 0">Rent or mortgage, council tax, energy, phone, debts, savings transfers: anything paid by direct debit or card.</p></div>
+</div>
+</div>
+
+<div class="card">
+<h2>2. Your cash envelopes</h2>
+<div class="er h"><span>Envelope</span><span>Cash this pay day</span><span></span></div>
+<div id="list"></div>
+<div class="acts" style="margin-top:6px"><button class="ghost" id="add" type="button">+ Add an envelope</button><button class="ghost" id="eg" type="button">Fill in an example</button><button class="ghost" id="clr" type="button">Start again</button></div>
+<div class="opts">
+<label><input type="checkbox" id="easy" checked> Mix in £10s and £5s (easier to spend)</label>
+<label><input type="checkbox" id="round"> Round each envelope up to the next £5</label>
+<label><input type="checkbox" id="fifty"> Use £50 notes</label>
+<label><input type="checkbox" id="coins" checked> Allow coins</label>
+</div>
+</div>
+
+<div class="card" id="res">
+<h2>3. Your cash plan</h2>
+<div class="stats3">
+<div><span>Left after bills</span><b id="left">£0</b></div>
+<div><span>Cash to withdraw</span><b id="cash">£0</b></div>
+<div><span id="spareL">Not yet given a job</span><b id="spare">£0</b></div>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Notes and coins for each envelope"><table class="tbl">
+<thead><tr><th>Envelope</th><th class="r">Amount</th><th>Notes and coins to put in</th></tr></thead>
+<tbody id="out"></tbody>
+</table></div>
+<div class="note" id="msg" role="status">Add your pay and at least one envelope to see your plan.</div>
+<div class="acts">
+<button type="button" id="pPlan">Print my plan</button>
+<button type="button" class="ghost" id="pEnv">Print my envelopes</button>
+<button type="button" class="ghost" id="pBlank">Print a blank envelope</button>
+</div>
+<p style="font-size:14px;color:var(--soft);margin:10px 0 0">Envelopes print one per A4 page with a spending log on the front and back. Print at 100% (Actual size), cut along the outside line and follow the four fold steps on the sheet. Every Bank of England note fits flat, including the £50.</p>
+</div>
+<noscript><div class="card">The planner needs JavaScript. The guide below works without it.</div></noscript>
+
+<div class="cta">
+<img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1ka37u9scnn2cdqbusth8r8r1f.png" alt="UK Savings Challenges and Cash Stuffing Inserts cover" width="120" height="120" style="height:auto" loading="lazy">
+<div>
+<h3>Want inserts for your A6 budget binder?</h3>
+<p>The UK Savings Challenges &amp; Cash Stuffing Inserts are 54 printable A6 pages in pounds: 22 savings challenges, from £50 to the 100 envelope challenge (£5,050), 17 sinking fund pages for things like Christmas and the MOT, and 9 cash envelope pages. PDF files in A6, A4 and ink-saver versions. Binder not included. £4, instant download.</p>
+<a class="btn" href="https://payhip.com/b/8BhMq">See the Cash Stuffing Inserts</a>
+</div>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h2>How to start cash stuffing in the UK</h2>
+<ol style="margin:0;padding-left:20px">
+<li><b>Keep the bills in the bank.</b> Direct debits for rent, council tax, energy and your phone stay as they are. Cash is only for the spending that tends to creep up.</li>
+<li><b>Pick 3 to 6 envelopes.</b> Groceries, fuel or travel, eating out and takeaways, household bits, kids, and fun money are the usual ones. Look at your last two months of bank statements to set the amounts.</li>
+<li><b>Get the right notes.</b> Cash machines usually give £20s and £10s, and only some give £5s. For the exact mix of £5s and coins, ask at your bank's counter or a Post Office, where most UK bank customers can take out cash. Your bank sets the daily limit, and a branch may not always have the exact mix.</li>
+<li><b>Stuff the envelopes on pay day,</b> and write each spend on the envelope. When an envelope runs out, stop, or move money from another envelope on purpose.</li>
+<li><b>Deal with the leftovers.</b> At the end of the pay period, roll what's left into next time, or pay it into savings.</li>
+</ol>
+</div>
+
+<div class="card" style="margin-top:18px">
+<h2>Common questions</h2>
+<details><summary>Does cash stuffing actually work?</summary><p>Many people find it helps, because handing over cash feels more real than tapping a card, and an empty envelope is a clear stop sign. It works best for day-to-day spending you want to rein in. It isn't meant for bills, which are safer and easier by direct debit.</p></details>
+<details><summary>Is it safe to keep cash at home?</summary><p>Keep only what you need for the pay period, out of sight, and don't carry every envelope with you. You could take out a week's cash at a time instead of a month's. Home contents policies usually limit how much cash they cover, so check yours. Cash at home doesn't earn interest either, so keep savings in the bank.</p></details>
+<details><summary>Can I do it without cash?</summary><p>Yes. Many UK banking apps let you open free named pots or spaces. Use the same envelope amounts, move the money into each pot on pay day, and only spend from the matching pot. It's the same method, without the trip to the bank.</p></details>
+<details><summary>What about savings and sinking funds?</summary><p>Pay savings into a savings account by bank transfer where they can earn interest, and count that transfer as a bill above. For yearly costs like the MOT, car insurance or Christmas, the <a href="sinking-funds-calculator.html">sinking funds calculator</a> works out what to put aside each pay day.</p></details>
+<details><summary>How much should go in each envelope?</summary><p>Start from what you really spent in the last two months, then trim a little. If you'd like a starting split for your whole budget, try the <a href="budget-calculator-50-30-20.html">50/30/20 budget calculator</a>.</p></details>
+</div>
+
+<footer>A planning guide, not financial advice. Nothing you type leaves your device; your envelopes are saved in this browser only.</footer>
+
+<div id="print"></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K='cpsCashStuff1';
+var EG=[['Groceries',300],['Fuel and travel',120],['Eating out and takeaways',60],['Household',40],['Kids',60],['Fun money',50]];
+var S={pay:'',freq:'12',bills:'',env:[['Groceries',''],['Fuel and travel',''],['Fun money','']],round:false,fifty:false,coins:true,easy:true};
+var P=function(v){v=parseFloat(String(v).replace(/[£,\s]/g,''));return isFinite(v)&&v>0?Math.round(v*100):0};
+var F=function(p){var neg=p<0;p=Math.abs(p);var s='£'+Math.floor(p/100).toLocaleString('en-GB');if(p%100)s+='.'+String(p%100).padStart(2,'0');return (neg?'-':'')+s};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})};
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function denoms(){var d=[];if(S.fifty)d.push(5000);d.push(2000,1000,500);if(S.coins)d.push(200,100,50,20,10,5,2,1);return d}
+function name(d){return d>=100?(d>=500?'£'+d/100+'&nbsp;note':'£'+d/100+'&nbsp;coin'):d+'p'}
+function greedy(p,d,acc){d.forEach(function(x){var n=Math.floor(p/x);if(n){acc[x]=(acc[x]||0)+n;p-=n*x}});return p}
+function split(p){var acc={},d=denoms();
+ if(S.easy){var r=Math.min(Math.floor(p/500)*500,3000);p-=r;p=greedy(p,d.filter(function(x){return x>=1000}),acc);if(p>=500){r+=Math.floor(p/500)*500;p%=500}if(r>=1500){var t=r>=3500?2:1;acc[1000]=(acc[1000]||0)+t;r-=1000*t}acc[500]=(acc[500]||0)+r/500;if(!acc[500])delete acc[500];p=greedy(p,d,acc)}
+ else p=greedy(p,d,acc);
+ var out=Object.keys(acc).map(Number).sort(function(a,b){return b-a}).map(function(k){return[k,acc[k]]});return {parts:out,rest:p}}
+function amt(p){if(S.round&&p%500)p+=500-p%500;if(!S.coins)p=Math.ceil(p/500)*500;return p}
+function rows(){var L=$('list');L.innerHTML='';S.env.forEach(function(e,i){
+ var r=document.createElement('div');r.className='er';
+ r.innerHTML='<input type="text" maxlength="40" aria-label="Envelope name" value="'+esc(e[0])+'"><div class="money"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Cash for '+esc(e[0]||'this envelope')+'" value="'+esc(e[1])+'"></div><button type="button" class="x" aria-label="Remove '+esc(e[0]||'envelope')+'">&times;</button>';
+ var t=r.querySelectorAll('input');
+ t[0].addEventListener('input',function(){S.env[i][0]=this.value;calc()});
+ t[1].addEventListener('input',function(){S.env[i][1]=this.value;calc()});
+ r.querySelector('.x').addEventListener('click',function(){S.env.splice(i,1);rows();calc()});
+ L.appendChild(r)})}
+var plan=[];
+function calc(){
+ byBtn=false;
+ S.pay=$('pay').value;S.freq=$('freq').value;S.bills=$('bills').value;S.round=$('round').checked;S.fifty=$('fifty').checked;S.coins=$('coins').checked;S.easy=$('easy').checked;save();
+ var pay=P(S.pay),bills=P(S.bills),left=pay-bills,tot=0,all={},h='';plan=[];
+ S.env.forEach(function(e){var a=P(e[1]);if(!a)return;a=amt(a);var s=split(a);tot+=a;plan.push({n:e[0]||'Envelope',a:a,parts:s.parts});
+  s.parts.forEach(function(x){all[x[0]]=(all[x[0]]||0)+x[1]});
+  h+='<tr><td>'+esc(e[0]||'Envelope')+'</td><td class="r">'+F(a)+'</td><td>'+s.parts.map(function(x){return x[1]+'&nbsp;&times;&nbsp;'+name(x[0])}).join(', ')+'</td></tr>'});
+ var ks=Object.keys(all).map(Number).sort(function(a,b){return b-a});
+ if(plan.length)h+='<tr class="total"><td>Ask for</td><td class="r">'+F(tot)+'</td><td>'+ks.map(function(k){return all[k]+'&nbsp;&times;&nbsp;'+name(k)}).join(', ')+'</td></tr>';
+ $('out').innerHTML=h;$('left').textContent=pay?F(left):'£0';$('cash').textContent=F(tot);
+ var spare=left-tot,m=$('msg'),per={12:'month',13:'4 weeks',26:'fortnight',52:'week'}[S.freq];
+ $('spareL').textContent=pay&&spare<0?'Over by':'Not yet given a job';$('spare').textContent=pay?F(Math.abs(spare)):'£0';
+ m.className='note';
+ if(pay&&left<0){m.className='note bad';m.textContent='Your bills are more than your pay this '+per+'. Check the figures, or talk to a free debt adviser such as StepChange or National Debtline before taking cash out.';return}
+ if(!pay||!plan.length){m.textContent='Add your pay and at least one envelope to see your plan.';return}
+ if(!left){m.className='note bad';m.textContent='Your bills use up all of your pay this '+per+', so there is nothing left for envelopes. Check the figures, or talk to a free debt adviser such as StepChange or National Debtline.';return}
+ if(spare<0){m.className='note bad';m.textContent='Your envelopes come to '+F(-spare)+' more than you have after bills. Trim an envelope until this goes to £0.';return}
+ var yr=Math.round(tot*Number(S.freq));
+ m.textContent=(spare?F(spare)+' is still in the bank without a job. Give it one: savings, a sinking fund, or another envelope. ':'Every pound has a job. ')+'Over a year, your envelopes come to '+F(yr)+'.'+(S.coins?'':' With coins switched off, amounts round up to the next £5.');
+}
+function parts(l){return l.map(function(x){return x[1]+'&nbsp;&times;&nbsp;'+name(x[0])}).join(', ')}
+function askFor(){var all={};plan.forEach(function(p){p.parts.forEach(function(x){all[x[0]]=(all[x[0]]||0)+x[1]})});return parts(Object.keys(all).map(Number).sort(function(a,b){return b-a}).map(function(k){return[k,all[k]]}))}
+var STEPS='<ol><li>Cut along the solid outside line. Fold back along the dashed lines, print side out.</li><li>Fold the two side flaps behind the panel. Put glue or tape on the side flaps only, so the pocket stays open.</li><li>Fold the bottom flap up and press it onto the side flaps.</li><li>Put the cash in, then fold the top flap down to close.</li></ol>';
+function sheet(inner,c){return '<div class="sheet'+(c?' '+c:'')+'">'+inner+'<div class="foot"><span>Calm Plan Studio &middot; calmplanstudio.github.io/calm-tools</span><span>Cash stuffing planner</span></div></div>'}
+function fit(t,room){var w=1e9;try{var c=document.createElement('canvas').getContext('2d');c.font='700 100px Helvetica,Arial,sans-serif';w=c.measureText(t).width/100}catch(e){w=t.length*.7}return Math.min(9,Math.floor(room/w*95)/100)}
+function env(n,a){
+ // A4 net: panel 160x90mm, side flaps 16mm, bottom flap 62mm, top flap 42mm. Units: mm.
+ var W=160,H=90,sf=16,bf=62,tf=42,x0=sf,y0=tf,L='';
+ for(var i=0;i<7;i++)L+='<line x1="'+(x0+6)+'" y1="'+(y0+41+i*7.4)+'" x2="'+(x0+W-6)+'" y2="'+(y0+41+i*7.4)+'" stroke="#c9c2b6" stroke-width=".3"/>';
+ var cut='M'+x0+' '+y0+' L'+(x0+28)+' 4 Q'+(x0+W/2)+' 0 '+(x0+W-28)+' 4 L'+(x0+W)+' '+y0+' L'+(x0+W+sf)+' '+(y0+10)+' L'+(x0+W+sf)+' '+(y0+H-10)+' L'+(x0+W)+' '+(y0+H)+' L'+(x0+W-6)+' '+(y0+H+bf)+' L'+(x0+6)+' '+(y0+H+bf)+' L'+x0+' '+(y0+H)+' L0 '+(y0+H-10)+' L0 '+(y0+10)+' Z';
+ return '<svg viewBox="-2 -2 196 200" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica,Arial,sans-serif">'+
+ '<path d="'+cut+'" fill="#fff" stroke="#1f2a2e" stroke-width=".4"/>'+
+ '<rect x="'+x0+'" y="'+y0+'" width="'+W+'" height="'+H+'" fill="#eef6f3" stroke="#2f7d6d" stroke-width=".4" stroke-dasharray="2 1.4"/>'+
+ '<text x="'+(x0+6)+'" y="'+(y0+13)+'" font-size="'+(n?fit(n,W-18-(a?F(a).length*5.1:0)):9)+'" font-weight="700" fill="#1f2a2e">'+esc(n||'')+'</text>'+
+ (n?'':'<line x1="'+(x0+6)+'" y1="'+(y0+14)+'" x2="'+(x0+100)+'" y2="'+(y0+14)+'" stroke="#9aa5a8" stroke-width=".3"/>')+
+ '<text x="'+(x0+W-6)+'" y="'+(y0+13)+'" font-size="9" font-weight="700" text-anchor="end" fill="#2f7d6d">'+(a?F(a):'£')+'</text>'+
+ '<text x="'+(x0+6)+'" y="'+(y0+22)+'" font-size="3.6" fill="#5d6a6e">Pay day: ____________   Budget for this pay day: '+(a?F(a):'________')+'</text>'+
+ '<text x="'+(x0+6)+'" y="'+(y0+33)+'" font-size="3.2" fill="#5d6a6e" font-weight="700">DATE</text><text x="'+(x0+30)+'" y="'+(y0+33)+'" font-size="3.2" fill="#5d6a6e" font-weight="700">SPENT ON</text><text x="'+(x0+112)+'" y="'+(y0+33)+'" font-size="3.2" fill="#5d6a6e" font-weight="700">AMOUNT</text><text x="'+(x0+136)+'" y="'+(y0+33)+'" font-size="3.2" fill="#5d6a6e" font-weight="700">LEFT</text>'+L+
+ '<text x="'+(x0+W/2)+'" y="'+(y0-16)+'" font-size="3.4" text-anchor="middle" fill="#9aa5a8">top flap (step 4)</text>'+
+ '<g transform="rotate(180 '+(x0+W/2)+' '+(y0+H+bf/2)+')"><text x="'+(x0+W/2)+'" y="'+(y0+H+10)+'" font-size="3.4" text-anchor="middle" fill="#9aa5a8">bottom flap (step 3)</text>'+
+ [['DATE',12],['SPENT ON',36],['AMOUNT',108],['LEFT',132]].map(function(h){return '<text x="'+(x0+h[1])+'" y="'+(y0+H+20)+'" font-size="3.2" fill="#5d6a6e" font-weight="700">'+h[0]+'</text>'}).join('')+
+ [0,1,2,3,4].map(function(i){var y=y0+H+27.5+i*7.4;return '<line x1="'+(x0+12)+'" y1="'+y+'" x2="'+(x0+W-12)+'" y2="'+y+'" stroke="#c9c2b6" stroke-width=".3"/>'}).join('')+'</g>'+
+ '<text x="'+(sf/2)+'" y="'+(y0+H/2)+'" font-size="3" text-anchor="middle" fill="#9aa5a8" transform="rotate(-90 '+(sf/2)+' '+(y0+H/2)+')">fold behind</text>'+
+ '<text x="'+(x0+W+sf/2)+'" y="'+(y0+H/2)+'" font-size="3" text-anchor="middle" fill="#9aa5a8" transform="rotate(90 '+(x0+W+sf/2)+' '+(y0+H/2)+')">fold behind</text>'+
+ '</svg>'}
+var byBtn=false;
+function go(h){byBtn=true;$('print').innerHTML=h;setTimeout(function(){window.print()},60)}
+window.addEventListener('beforeprint',function(){if(byBtn)return;calc();$('print').innerHTML=plan.length?planSheet():sheet(blankSheet,'envs')});
+function planSheet(){var r=plan.map(function(p){return '<tr><td>'+esc(p.n)+'</td><td style="text-align:right">'+F(p.a)+'</td><td>'+p.parts.map(function(x){return x[1]+'&nbsp;&times;&nbsp;'+name(x[0])}).join(', ')+'</td><td></td></tr>'}).join('');
+ var blank='';for(var i=plan.length;i<8;i++)blank+='<tr><td></td><td></td><td></td><td></td></tr>';
+ return sheet('<h2>My cash stuffing plan</h2><p class="sub">Pay day: ____________</p><div class="boxes"><div><span>Take-home pay</span>'+F(P(S.pay))+'</div><div><span>Bills in the bank</span>'+F(P(S.bills))+'</div><div><span>Cash to withdraw</span>'+$('cash').textContent+'</div><div><span>'+$('spareL').textContent+'</span>'+$('spare').textContent+'</div></div><h3>Envelopes</h3><table><thead><tr><th>Envelope</th><th style="text-align:right">Amount</th><th>Notes and coins</th><th>Left at the end</th></tr></thead><tbody>'+r+blank+'</tbody></table><h3>What to ask for at the bank</h3><p class="ask"><b>'+$('cash').textContent+'</b>: '+askFor()+'</p><h3>Notes for next pay day</h3><div class="lines"><div></div><div></div><div></div></div>','plan')}
+$('pPlan').addEventListener('click',function(){calc();if(!plan.length){$('msg').textContent='Add at least one envelope with an amount first.';return}go(planSheet())});
+$('pEnv').addEventListener('click',function(){calc();if(!plan.length){$('msg').textContent='Add at least one envelope with an amount first.';return}
+ go(plan.map(function(p){return sheet('<h2>'+esc(p.n)+'</h2>'+env(p.n,p.a)+STEPS,'envs')}).join(''))});
+var blankSheet='<h2>Cash envelope</h2>'+env('',0)+STEPS;
+$('pBlank').addEventListener('click',function(){go(sheet(blankSheet,'envs'))});
+$('add').addEventListener('click',function(){S.env.push(['','']);rows();calc();var t=$('list').querySelectorAll('.er input[type=text]');t[t.length-1].focus()});
+$('eg').addEventListener('click',function(){$('pay').value=1800;$('bills').value=1100;$('freq').value='12';S.env=EG.map(function(e){return[e[0],String(e[1])]});rows();calc()});
+$('clr').addEventListener('click',function(){$('pay').value='';$('bills').value='';S.env=[['Groceries',''],['Fuel and travel',''],['Fun money','']];rows();calc()});
+['pay','bills','freq','round','fifty','coins','easy'].forEach(function(i){$(i).addEventListener(i==='freq'||$(i).type==='checkbox'?'change':'input',calc)});
+try{var o=JSON.parse(localStorage.getItem(K)||'null');if(o&&Array.isArray(o.env)&&o.env.every(Array.isArray))S=o}catch(e){}
+$('pay').value=S.pay;$('bills').value=S.bills;$('freq').value=S.freq;$('round').checked=!!S.round;$('fifty').checked=!!S.fifty;$('coins').checked=S.coins!==false;$('easy').checked=S.easy!==false;
+rows();calc();
+})();
+</script>
+</body>
+</html>
