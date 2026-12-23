@@ -1,5 +1,5 @@
 {
- "fts_count": 14592,
+ "fts_count": 14697,
  "index": {
   "animal-dog-services-tenders": {
    "indexed": true,
@@ -23,15 +23,15 @@
   },
   "removals-house-clearance-tenders": {
    "indexed": false,
-   "streak": 2
+   "streak": 3
   },
   "tutoring-tuition-tenders": {
    "indexed": false,
-   "streak": 2
+   "streak": 3
   },
   "window-cleaning-contracts": {
    "indexed": false,
-   "streak": 2
+   "streak": 0
   }
  }
 }
