@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Debt Snowball Calculator UK: Snowball vs Avalanche, Free</title>
-<meta name="description" content="Free UK debt snowball and avalanche calculator. Add your credit cards and loans to see your debt-free date, total interest and the order to pay them off.">
+<meta name="description" content="Free UK debt snowball calculator: snowball vs avalanche, your debt-free date, total interest and a month-by-month plan. Add your credit cards and loans.">
 <link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/debt-snowball-calculator.html">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -70,15 +70,24 @@ details p{margin:8px 0 0}
 <div class="card" id="schedCard" style="display:none">
 <h2>4. Month by month</h2>
 <div id="chart" role="img" aria-label="Chart of total debt balance over time"></div>
-<div class="legend"><i style="background:var(--accent)"></i>Your plan<span id="lgMin"><i style="background:#9a9284"></i>Minimums only</span></div>
+<div class="legend"><i style="background:var(--accent)"></i>Your plan<span id="lgMin"><i style="background:#9a9284"></i>No extra payment</span></div>
 <div class="sched" tabindex="0" role="region" aria-label="Month by month payment schedule"><table class="plan"><thead><tr><th>Month</th><th>You pay</th><th>Interest</th><th>Debt left</th></tr></thead><tbody id="sched"></tbody></table></div>
 <p class="note" style="margin-top:12px">Paying more some months? Put the extra on the debt at the top of your payoff order.</p>
 </div>
 
 <div class="card">
+<h2>Debt snowball example</h2>
+<p>Three debts, £8,450 in all: a £3,200 credit card at 34.9% APR (£96 minimum), a £450 catalogue account at 24.9% (£25 minimum) and a £4,800 car loan at 8.9% (£180 minimum).</p>
+<div tabindex="0" role="region" aria-label="Debt snowball and avalanche example" style="overflow-x:auto;border:1px solid var(--line);border-radius:10px"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th style="text-align:left;padding:6px">Plan</th><th style="text-align:left;padding:6px">Debt-free in</th><th style="text-align:left;padding:6px">Total interest</th><th style="text-align:left;padding:6px">First debt cleared</th></tr></thead><tbody><tr><td style="padding:6px;border-top:1px solid var(--line)">No extra (£301 every month)</td><td style="padding:6px;border-top:1px solid var(--line)">39 months</td><td style="padding:6px;border-top:1px solid var(--line)">£3,134</td><td style="padding:6px;border-top:1px solid var(--line)">Catalogue, month 23</td></tr><tr><td style="padding:6px;border-top:1px solid var(--line)">Snowball, £100 extra (£401 a month)</td><td style="padding:6px;border-top:1px solid var(--line)">26 months</td><td style="padding:6px;border-top:1px solid var(--line)">£1,642</td><td style="padding:6px;border-top:1px solid var(--line)">Catalogue, month 4</td></tr><tr><td style="padding:6px;border-top:1px solid var(--line)">Avalanche, £100 extra (£401 a month)</td><td style="padding:6px;border-top:1px solid var(--line)">26 months</td><td style="padding:6px;border-top:1px solid var(--line)">£1,601</td><td style="padding:6px;border-top:1px solid var(--line)">Credit card and catalogue, month 22</td></tr></tbody></table></div>
+<p class="hint" style="margin-top:10px">Every plan keeps paying the same total each month, so a cleared debt's payment rolls onto the next. An extra £100 a month cuts nearly £1,500 of interest and clears everything 13 months sooner. The avalanche saves another £41, but the snowball clears the catalogue in month 4, which is the quick win many people need to keep going.</p>
+</div>
+<div class="card">
 <h2>How it works</h2>
 <details open><summary>Snowball or avalanche?</summary><p>Both pay the minimum on every debt and put all your spare money on one target. When that debt is cleared, its payment rolls onto the next one, so your payments snowball. The avalanche targets the highest interest rate first, which usually costs the least. The snowball targets the smallest balance first, so you clear whole debts sooner, which many people find easier to stick with.</p></details>
 <details><summary>What this calculator assumes</summary><p>Your first payment is next month, interest is worked out monthly from the APR, and your minimums stay the same until each debt is paid off. Real card minimums often fall as the balance falls, so paying a fixed amount like this clears debt faster than paying the bank's minimum. Fees, promotional rate changes and new spending aren't included.</p></details>
+<details><summary>What is the debt snowball method?</summary><p>List your debts from smallest balance to largest. Pay the minimum on all of them, and put every spare pound on the smallest. When it's paid off, add its payment to the next smallest, and so on. Each cleared debt frees up more money for the next, like a snowball rolling downhill.</p></details>
+<details><summary>Should I use my savings to pay off debt?</summary><p>Keep a small emergency fund first, even £500 to £1,000, so a surprise bill doesn't go back on a card. After that, money sitting in savings usually earns far less than a credit card charges, so clearing high-interest debt often makes sense.</p></details>
+<details><summary>Would a 0% balance transfer help?</summary><p>It can, if you'll be accepted and can clear the balance before the 0% deal ends. Check the transfer fee (often around 3% to 3.5% on the longest deals, less on shorter ones) and the rate afterwards, and keep paying the same amount each month instead of just the new, lower minimum.</p></details>
 <details><summary>If you're struggling</summary><p>If you can't make your minimum payments, free, confidential debt advice is available from <a href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt" rel="noopener">MoneyHelper</a>, <a href="https://www.stepchange.org" rel="noopener">StepChange</a> and <a href="https://www.nationaldebtline.org" rel="noopener">National Debtline</a>. Avoid companies that charge for debt help.</p></details>
 </div>
 
@@ -108,11 +117,12 @@ document.querySelectorAll('input[name=m]').forEach(x=>{if(S.m===x.value)x.checke
 const f=n=>'£'+Math.round(n).toLocaleString('en-GB');
 const mon=k=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+k);return d.toLocaleDateString('en-GB',{month:'long',year:'numeric'})};
 const dur=k=>{const y=Math.floor(k/12),m=k%12;return (y?y+' year'+(y>1?'s':''):'')+(y&&m?' ':'')+(m?m+' month'+(m>1?'s':''):'')||'0 months'};
+const mr=a=>Math.pow(1+a/100,1/12)-1;
 function sim(D,extra,method){
  const ds=D.map((d,i)=>({...d,i,bal:d.b,int:0,done:0}));
  const pool=ds.reduce((s,d)=>s+d.p,0)+extra;let k=0,tot=0;const H=[];
  while(ds.some(d=>d.bal>0.005)&&k<600){k++;let mi=0;
-  ds.forEach(d=>{if(d.bal>0){const it=d.bal*d.r/1200;d.bal+=it;d.int+=it;tot+=it;mi+=it}});
+  ds.forEach(d=>{if(d.bal>0){const it=d.bal*mr(d.r);d.bal+=it;d.int+=it;tot+=it;mi+=it}});
   let left=pool;
   ds.forEach(d=>{if(d.bal>0){const pay=Math.min(d.p,d.bal);d.bal-=pay;left-=pay}});
   const act=ds.filter(d=>d.bal>0.005).sort(method==='aval'?(a,b)=>b.r-a.r||a.bal-b.bal:(a,b)=>a.bal-b.bal||b.r-a.r);
@@ -132,7 +142,7 @@ function calc(){
  msg.innerHTML='';cmp.style.display='none';
  document.getElementById('schedCard').style.display='none';
  if(!A.length){set('-','','-','','-');ord.innerHTML='<tr><td colspan="4" style="color:var(--soft)">Add a debt to see your order.</td></tr>';return}
- const low=A.filter(d=>d.p<=d.b*d.r/1200+0.005&&d.p<d.b);
+ const low=A.filter(d=>d.p<=d.b*mr(d.r)+0.005&&d.p<d.b);
  const R=sim(A,extra,method),base=sim(A,0,method),other=sim(A,extra,method==='aval'?'snow':'aval');
  set(R.ok?mon(R.k):'Not within 50 years',R.ok?'in '+dur(R.k):'',R.ok?f(R.tot):'Never cleared',extra>0&&R.ok?(base.ok?'saves '+f(base.tot-R.tot)+' vs no extra':'minimums alone never clear it'):'',f(R.pool));
  const help=' Struggling to pay? Free, confidential help: <a href="https://www.stepchange.org" rel="noopener">StepChange</a>, <a href="https://www.nationaldebtline.org" rel="noopener">National Debtline</a> or <a href="https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt" rel="noopener">MoneyHelper</a>.';
@@ -163,7 +173,7 @@ function sched(R,base,start){
  const tp=R.H.reduce((a,h)=>a+h.paid,0),ti=R.H.reduce((a,h)=>a+h.it,0);
  document.getElementById('sched').innerHTML=R.H.map((h,j)=>`<tr><td>${mon(j+1).replace(/^(\w{3})\w*/,'$1')}${cl[j+1]?'<br><small style="color:var(--accent);font-weight:600">✓ '+cl[j+1].join(', ')+' paid off</small>':''}</td><td>${f2(h.paid)}</td><td>${f2(h.it)}</td><td>${f2(h.bal)}</td></tr>`).join('')+`<tr style="font-weight:700"><td>Total</td><td>${f2(tp)}</td><td>${f2(ti)}</td><td></td></tr>`;
  document.getElementById('chart').setAttribute('aria-label','Chart of total debt: from '+f(start)+' to £0 by '+mon(R.k)+(same?'':', compared with paying minimums only'));
- document.getElementById('lgMin').style.display=same?'none':'';document.getElementById('lgMin').lastChild.textContent=base.ok?'Minimums only':'Minimums only (debt keeps growing)';
+ document.getElementById('lgMin').style.display=same?'none':'';document.getElementById('lgMin').lastChild.textContent=base.ok?'No extra payment':'No extra payment (debt keeps growing)';
  const n=Math.max(R.k,same?0:(base.ok?base.k:Math.min(base.H.length,R.k*2))),W=Math.max(300,(LW=document.getElementById('chart').clientWidth)||600),Hh=W<500?180:220,px=56,py=14;
  const x=i=>px+(W-px-10)*i/n,y=v=>py+(Hh-py-26)*(1-v/start);
  const line=(H,c,dash)=>'<polyline fill="none" stroke="'+c+'" stroke-width="3"'+(dash?' stroke-dasharray="6 5"':'')+' points="'+[[0,start],...H.slice(0,n).map((h,i)=>[i+1,h.bal])].map(([i,v])=>x(i).toFixed(1)+','+y(Math.min(v,start)).toFixed(1)).join(' ')+'"/>';
