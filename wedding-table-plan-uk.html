@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Wedding Table Plan Maker UK: Seating Plan to Print</title>
+<meta name="description" content="Free UK wedding table plan maker. Paste your guest list, set up a top table and round tables, seat everyone and print it on A4. No sign-up or watermark.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/wedding-table-plan-uk.html">
+<meta property="og:title" content="Free Wedding Table Plan Maker (UK)">
+<meta property="og:description" content="Paste your guest list, seat everyone, then print the table plan, an A to Z guest list and a dietary list for your caterer. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calmplanstudio.github.io/calm-tools/wedding-table-plan-uk.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btns button{padding:10px 15px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--warm);outline-offset:2px}
+.say{margin:10px 0 0;font-size:14px;background:var(--tint);border-radius:10px;padding:10px 12px}
+.say:empty{display:none}
+#guests{min-height:210px}
+.pool{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;border:1.5px dashed #c9c1b3;border-radius:12px;padding:10px;margin:6px 0 16px}
+.pool .fam{display:flex;flex-wrap:wrap;gap:5px;background:var(--bg);border-radius:10px;padding:5px}
+.g{background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:9px;padding:7px 10px;font-weight:500;font-size:14px;line-height:1.25;text-align:left;overflow-wrap:anywhere}
+.g small{display:block;color:#8a4b00;font-size:12px}
+.g[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.g[aria-pressed=true] small{color:#fff}
+.tabs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:12px}
+.t{border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;min-width:0}
+.t.top{grid-column:1/-1}
+.t.over{border-color:#b3372a}
+.t.drop{border-color:var(--accent);background:var(--tint)}
+.t .hd{display:flex;gap:6px;align-items:center}
+.t .hd input{padding:6px 8px;font-weight:700}
+.t .hd input.n{width:62px;flex:none;font-weight:500}
+.t .hd .rm{background:none;color:var(--soft);padding:6px 8px;font-size:18px;line-height:1}
+.t .cnt{font-size:13px;color:var(--soft);margin:6px 0}
+.t.over .cnt{color:#a5281b;font-weight:700}
+.t svg{display:block;margin:4px auto 8px;max-width:100%}
+.t ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.t.top ol{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.t li{display:flex;gap:6px;align-items:center}
+.t li i{font-style:normal;font-size:12px;color:var(--soft);width:18px;text-align:right;flex:none}
+.t li .g{flex:1;min-width:0}
+.t .here{width:100%;margin-top:8px;padding:9px}
+#pick{position:sticky;bottom:8px;z-index:5;background:#fff;border:2px solid var(--accent);border-radius:14px;padding:12px 14px;box-shadow:0 6px 24px rgba(0,0,0,.18);margin-bottom:18px}
+#pick .btns{margin-top:8px}
+#pick .btns button{padding:8px 12px;font-size:14px}
+#pick select{padding:8px 10px}
+#pick .ck{display:flex;gap:8px;align-items:center;font-weight:500;margin:8px 0 0}
+#pick .ck input{width:auto}
+.rules{list-style:none;padding:0;margin:12px 0 0}
+.rules li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 0;font-size:15px}
+.rules button{padding:6px 12px;font-size:14px}
+.warn{color:#a5281b;font-weight:600}
+.views{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.views button[aria-pressed=false]{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.doc{border:1px solid var(--line);border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.06);padding:26px 28px;background:#fff}
+.doc h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:30px;text-align:center;margin:0;line-height:1.2;overflow-wrap:anywhere}
+.doc .sub{text-align:center;color:var(--soft);margin:4px 0 18px;font-size:14px}
+.doc .top{border:1.5px solid var(--accent);border-radius:10px;padding:10px 14px;text-align:center;margin-bottom:16px;break-inside:avoid}
+.doc h3{font-family:Georgia,"Times New Roman",serif;font-size:17px;margin:0 0 5px;color:#215d51;overflow-wrap:anywhere}
+.doc .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 18px}
+.doc .cols>div{break-inside:avoid;text-align:center;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.doc .top .nm{display:inline-block;max-width:100%}
+.doc .az{columns:3;column-gap:24px;font-size:14px}
+.doc .az h3{margin:10px 0 2px;break-after:avoid}
+.doc .az h3:first-child{margin-top:0}
+.doc .az p{margin:0;display:flex;justify-content:space-between;gap:8px;break-inside:avoid;border-bottom:1px solid #eee7db;padding:2px 0}
+.doc .az span{overflow-wrap:anywhere}
+.doc .az b{font-weight:600;text-align:right;max-width:50%;flex:none;overflow-wrap:break-word}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.tbl tr{break-inside:avoid}
+.scroll{overflow-x:auto}
+.q{border-top:1px solid var(--line);padding:10px 0}
+.q summary{font-weight:600;cursor:pointer}
+.q p{margin:8px 0 0}
+.order{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0}
+.order li{background:var(--tint);border-radius:8px;padding:7px 10px;font-size:14px}
+.small{font-size:14px;color:var(--soft)}
+@media (max-width:640px){.doc{padding:16px 14px}.doc h2{font-size:24px}.doc .cols{grid-template-columns:repeat(2,1fr)}.doc .az{columns:1}}
+@media (min-width:480px) and (max-width:640px){.doc .az{columns:2}}
+@media print{
+  @page{size:A4;margin:13mm}
+  .wrap{max-width:none}
+  body>.wrap>*:not(#print){display:none!important}
+  #print{border:0!important;padding:0;margin:0;break-inside:auto}
+  #print>*:not(.doc){display:none!important}
+  .doc,.doc.hide{display:block;border:0;box-shadow:none;border-radius:0;padding:0;break-after:page}
+  .doc:last-child{break-after:auto}
+  body[data-print=plan] .doc:not(#d-plan),body[data-print=az] .doc:not(#d-az),body[data-print=cat] .doc:not(#d-cat){display:none}
+  body[data-print=plan] .doc,body[data-print=az] .doc{break-after:auto}
+  .doc .cols{grid-template-columns:repeat(3,1fr)}
+  .doc .cols.four{grid-template-columns:repeat(4,1fr);gap:16px 12px}
+  .doc .cols.four>div{font-size:13px}
+  .doc .cols.roomy{gap:30px 18px}
+  .doc .cols.roomy>div{font-size:17px;line-height:1.6}
+  .doc .cols.roomy h3{font-size:21px}
+  .doc .top{font-size:17px;line-height:1.7;margin-bottom:24px}
+  .doc .az{columns:3}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="money-leak-finder.html">Money</a><a href="self-assessment-calculator.html">Tax</a><a href="daily-plan-maker.html">Daily plan</a></nav></header>
+<h1>Free wedding table plan maker (UK)</h1>
+<p class="lede">Paste your guest list, set up your top table and round tables, and seat everyone. Then print the table plan, an A to Z guest list and a dietary list for your caterer. No sign-up, no watermark, and your guest list stays on your device.</p>
+
+<div class="card">
+  <h2>1. Your guest list</h2>
+  <div class="two" style="margin-bottom:14px">
+    <div><label for="couple">Your names <span class="hint">(for the printout)</span></label><input id="couple" maxlength="60" autocomplete="off" placeholder="e.g. Amelia &amp; Jack"></div>
+    <div><label for="date">Wedding date <span class="hint">(optional)</span></label><input id="date" type="date"></div>
+  </div>
+  <label for="guests">Guests, one per line</label>
+  <p class="hint" style="margin:0 0 6px">Leave a blank line between families or friend groups you'd like kept together. Add dietary needs after a comma. You can paste from a spreadsheet too: names in the first column, dietary needs in the second.</p>
+  <textarea id="guests" spellcheck="false" placeholder="Margaret Shaw, vegetarian&#10;Peter Shaw&#10;&#10;Tom &amp; Priya Patel&#10;Leo Patel, nut allergy"></textarea>
+  <div class="btns"><button type="button" id="add">Add guests</button><button type="button" class="ghost" id="demo">Try it with an example</button></div>
+  <p class="say" id="say1" role="status"></p>
+  <p class="say warn" id="nosave" role="status"></p>
+</div>
+
+<div class="card">
+  <h2>2. Your tables</h2>
+  <div class="two">
+    <div><label for="topn">Top table seats <span class="hint">(0 for none)</span></label><input id="topn" type="number" inputmode="numeric" min="0" max="30" value="8"></div>
+    <div><label for="num">Number of other tables</label><input id="num" type="number" inputmode="numeric" min="0" max="100" value="8"></div>
+    <div><label for="per">Seats at each</label><input id="per" type="number" inputmode="numeric" min="1" max="40" value="10"></div>
+    <div><label for="shape">Shape</label><select id="shape"><option value="round">Round</option><option value="long">Long</option></select></div>
+  </div>
+  <p class="say" id="hint2"></p>
+  <div class="btns"><button type="button" id="setup">Set up my tables</button></div>
+</div>
+
+<div class="card">
+  <h2>Keep people together or apart <span class="hint">(optional)</span></h2>
+  <div class="two">
+    <div><label for="ra">Guest</label><select id="ra"></select></div>
+    <div><label for="rk">Should be</label><select id="rk"><option value="apart">at a different table from</option><option value="with">at the same table as</option></select></div>
+    <div><label for="rb">Other guest</label><select id="rb"></select></div>
+  </div>
+  <div class="btns"><button type="button" class="ghost" id="addr">Add this rule</button></div>
+  <p class="say" id="say4" role="status"></p>
+  <ul class="rules" id="rules"></ul>
+</div>
+
+<div class="card" id="arrange">
+  <h2>3. Seat everyone</h2>
+  <div class="stats" id="stats"></div>
+  <p style="margin:14px 0 0">Tap a guest, then tap <b>Seat here</b> on a table. On a computer you can drag them. Fill your top table first, then let the page seat everyone else and move anyone you like.</p>
+  <div class="btns"><button type="button" id="auto">Seat the rest for me</button><button type="button" class="ghost" id="undo">Undo</button><button type="button" class="ghost" id="clear">Clear the seating</button></div>
+  <p class="say" id="say3" role="status"></p>
+  <div id="checks" style="margin-top:12px"></div>
+  <h3 id="poolh" style="margin:16px 0 0;font-size:16px">Still to seat</h3>
+  <div class="pool" id="pool"></div>
+  <div class="tabs-grid" id="tables"></div>
+  <div class="btns"><button type="button" class="ghost" id="addt">Add a table</button></div>
+</div>
+
+<div id="pick" class="hide" role="region" aria-label="Selected guest"></div>
+
+<div class="card" id="print">
+  <h2>4. Print your table plan</h2>
+  <div class="views" role="group" aria-label="Choose a printout">
+    <button type="button" data-v="plan" aria-pressed="true">Table plan</button>
+    <button type="button" data-v="az" aria-pressed="false">A to Z list</button>
+    <button type="button" data-v="cat" aria-pressed="false">Caterer's list</button>
+  </div>
+  <div class="btns" style="margin:0 0 14px"><button type="button" id="pr1">Print this one</button><button type="button" class="ghost" id="pr3">Print all three</button><button type="button" class="ghost" id="copy">Copy for a spreadsheet</button></div>
+  <p class="say" id="say5" role="status" style="margin-bottom:12px"></p>
+  <div class="doc" id="d-plan"></div>
+  <div class="doc hide" id="d-az"></div>
+  <div class="doc hide" id="d-cat"></div>
+</div>
+
+<div class="cta">
+  <img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1kafvv9tngh56ennd7n5512ak1f.png" alt="UK Wedding Signs and Table Plan Kit cover" width="120" height="120">
+  <div>
+    <h3>Turn your plan into the sign: UK Wedding Signs &amp; Table Plan Kit</h3>
+    <p>An editable table plan sign for a top table and 12 tables, one for 20 tables and an A to Z one, all set up at A2. You also get a welcome sign, order of the day, menu, table numbers and place cards to match, in black and white, sage or terracotta. Edit them in PowerPoint or free Google Slides. £7, instant download.</p>
+    <a class="btn" href="https://payhip.com/b/PNF59">See the signs kit</a>
+    <p style="margin:14px 0 0;font-size:14px">Just engaged? The <a href="https://payhip.com/b/n1RDV">UK Wedding Planner</a> (£6) covers the budget, a 12-month timeline and giving notice.</p>
+  </div>
+</div>
+
+<div class="card" style="margin-top:18px">
+  <h2>Save it or share it</h2>
+  <p style="margin-top:0">Your plan saves itself in this browser. To carry on using another device, or let your partner or venue have a go, download the plan file and open it on this page there.</p>
+  <div class="btns"><button type="button" class="ghost" id="save">Download the plan file</button><button type="button" class="ghost" id="open">Open a plan file</button><button type="button" class="ghost" id="reset">Delete everything</button></div>
+  <input type="file" id="file" accept=".json,application/json" class="hide" aria-label="Plan file">
+  <p class="say" id="say6" role="status"></p>
+</div>
+
+<div class="card">
+  <h2>How to do a wedding table plan</h2>
+  <ol class="list" style="padding-left:22px">
+    <li><b>Ask your venue for the room layout.</b> You need the number of tables, the size of each one and the most people they'll seat at it.</li>
+    <li><b>Wait for your RSVPs.</b> Start from the people who've said yes, not your invitation list. You only need day guests here, because evening guests don't usually have a set place.</li>
+    <li><b>Fill the top table.</b> Decide this together first, because it affects where close family sit.</li>
+    <li><b>Seat people in groups.</b> Put families and friends who know each other together, and try not to leave anyone at a table where they know nobody.</li>
+    <li><b>Give the caterer their list.</b> Print it with each table's numbers and dietary needs once your venue has agreed the final count.</li>
+    <li><b>Keep it easy to change.</b> Someone may drop out in the last week, so print the sign as late as your print shop allows.</li>
+  </ol>
+</div>
+
+<div class="card">
+  <h2>Traditional top table order</h2>
+  <p style="margin-top:0">For a bride and groom, the traditional UK order is a line facing the room. From left to right, as your guests see it:</p>
+  <ol class="order"><li>Chief bridesmaid</li><li>Groom's father</li><li>Bride's mother</li><li>Groom</li><li>Bride</li><li>Bride's father</li><li>Groom's mother</li><li>Best man</li></ol>
+  <p>It's a custom, not a rule. Two brides, two grooms, or parents who'd rather not sit together can all use a different order. These are common ones:</p>
+  <ul class="list">
+    <li><b>Parents with new partners:</b> seat each parent beside their partner on a longer top table, or let each parent host a table of their own close to yours.</li>
+    <li><b>Wedding party only:</b> you two, the best man and the bridesmaids, with parents hosting their own tables.</li>
+    <li><b>Just the two of you:</b> a small table for two, often called a sweetheart table. Set the top table to 2 seats.</li>
+    <li><b>No top table:</b> join a round table with friends or family. Set the top table to 0.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>How many guests fit at each table?</h2>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Table</th><th>Guests</th></tr></thead><tbody>
+  <tr><td>4ft round</td><td>4</td></tr><tr><td>4ft 6in round</td><td>6 to 8</td></tr><tr><td>5ft round</td><td>8 to 10</td></tr><tr><td>5ft 6in round</td><td>10</td></tr><tr><td>6ft round</td><td>10 to 12</td></tr><tr><td>6ft trestle (long), both sides</td><td>6</td></tr><tr><td>8ft long, both sides</td><td>8</td></tr></tbody></table></div>
+  <p class="small" style="margin-bottom:0">Sizes from <a href="https://www.allenshire.co.uk/whats-hot/table-size-seating-plan-guide/" rel="noopener">Allens Catering Hire</a>. The lower number gives people more elbow room. Your venue's own limit comes first.</p>
+</div>
+
+<div class="card">
+  <h2>Common questions</h2>
+  <details class="q"><summary>Is this table plan maker really free?</summary><p>Yes. There's no account or watermark, it takes up to 1,000 guests, and all three printouts are included. We make it to introduce people to our wedding printables.</p></details>
+  <details class="q"><summary>Who can see my guest list?</summary><p>Only people who use this browser, plus anyone you send the plan file to. The names and dietary needs aren't sent to us. On a shared computer, use Delete everything when you've finished.</p></details>
+  <details class="q"><summary>Should the sign be by table or A to Z?</summary><p>A plan by table shows people who they're sitting with. An A to Z list by surname is quicker to read when lots of guests arrive at once, so it suits bigger weddings. You can print both here.</p></details>
+  <details class="q"><summary>Do we have to have a table plan?</summary><p>No, but a sit-down meal is easier with one. The caterer knows where each dietary meal goes, and couples and families don't end up split between the last few seats.</p></details>
+  <details class="q"><summary>Do guests need a set seat, or just a table?</summary><p>Either works. Setting the table is usually enough. If you're using place cards, the numbers beside each name here give you a seating order around the table.</p></details>
+</div>
+<footer>Free for personal use. Please share a link to this page rather than the file itself.</footer>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},KEY='cpsTablePlan';
+var S,past=[],sel=null,swap=false,edit=false,view='plan';
+function blank(){return {c:'',d:'',next:1,g:[],t:[],r:[]}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function cut(s,n){return String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,n)}
+function int(v,a,b,d){var n=parseInt(v,10);return isNaN(n)?d:Math.min(b,Math.max(a,n))}
+function many(n,w){return n+' '+w+(n===1?'':'s')}
+/* Rebuild a saved or opened plan from known fields only. */
+function clean(o){
+  var s=blank(),seen={};if(!o||!Array.isArray(o.g)||!Array.isArray(o.t))return null;
+  s.c=cut(o.c,60);s.d=/^\d{4}-\d\d-\d\d$/.test(o.d)?o.d:'';
+  o.g.slice(0,1000).forEach(function(g){var i=int(g&&g.i,1,1e9,0),n=cut(g&&g.n,80);if(!i||!n||seen[i])return;seen[i]=1;
+    s.g.push({i:i,n:n,x:cut(g.x,120),f:int(g.f,1,1e9,i),p:int(g.p,0,1e9,0)});s.next=Math.max(s.next,i+1,int(g.f,1,1e9,1)+1,int(g.p,0,1e9,0)+1)});
+  var used={},ids={};
+  o.t.slice(0,120).forEach(function(t){var i=int(t&&t.i,1,1e9,0);if(!i||ids[i])return;ids[i]=1;s.next=Math.max(s.next,i+1);
+    s.t.push({i:i,n:cut(t.n,40)||'Table',s:int(t.s,1,40,10),k:['top','round','long'].indexOf(t.k)<0?'round':t.k,
+      m:(Array.isArray(t.m)?t.m:[]).filter(function(x){if(!seen[x]||used[x])return false;used[x]=1;return true})})});
+  (Array.isArray(o.r)?o.r:[]).slice(0,300).forEach(function(r){if(r&&seen[r.a]&&seen[r.b]&&r.a!==r.b)s.r.push({a:r.a,b:r.b,k:r.k==='with'?'with':'apart'})});
+  return s;
+}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S));$('nosave').textContent='';return true}catch(e){$('nosave').textContent='This browser isn\'t saving your plan, perhaps because it\'s a private window. Use Download the plan file near the bottom before you close the page.';return false}}
+function change(fn,whole){var b=JSON.stringify(S);fn();if(JSON.stringify(S)!==b){past.push({s:b,w:whole});if(past.length>60)past.shift()}store();draw()}
+function guest(i){return S.g.filter(function(g){return g.i===i})[0]}
+function where(i){return S.t.filter(function(t){return t.m.indexOf(i)>=0})[0]}
+function off(i){S.t.forEach(function(t){t.m=t.m.filter(function(x){return x!==i})})}
+function pool(){var u={};S.t.forEach(function(t){t.m.forEach(function(i){u[i]=1})});return S.g.filter(function(g){return !u[g.i]})}
+
+/* ---- guest list ---- */
+var DIET=/^(no\b|non\b|none\b|vegan|veg\b|veggie|vegetarian|pesc|coeliac|celiac|halal|kosher|gluten|wheat\b|dairy\b|lactose|milk\b|eggs?\b|fish\b|shellfish|seafood|nuts?\b|peanut|sesame|soya?\b|diabet|gf\b|df\b|vg?\b|ve\b|meat\b|chicken\b|beef\b|lamb\b|child(ren)?'?s meal|kids'? meal)|allerg|intoleran|\bfree$/i;
+var TITLE=/^(mr|mrs|ms|miss|mx|dr|rev|sir|lady|lord|prof)\.?( [a-z]\.?)?$/i;
+var UNNAMED=/^(guest|partner|plus one|tbc|tba|child|baby|unknown|unnamed)$/i;
+function split(name){
+  var m=name.match(/^(.+?)\s*\(?\s*(?:\+|\bplus\b|&|\band\b)\s*(\d|one|guest|partner|plus one)\s*\)?$/i);
+  if(m){var o=[m[1]],k=/^\d$/.test(m[2])?+m[2]:1;for(var j=1;j<=k;j++)o.push('Guest '+(k>1?j+' ':'')+'of '+m[1]);return o}
+  m=name.split(/\s*[&\/]\s*|\s+(?:\+|and)\s+/i).filter(function(p){return p});
+  if(m.length<2)return [name];
+  var last=m[m.length-1].split(' ');
+  return m.map(function(p,i){
+    if(i<m.length-1&&TITLE.test(p)){var w=m[i+1].split(' ');return w.length>1?p+' '+w[w.length-1]:p}
+    return i<m.length-1&&p.indexOf(' ')<0&&last.length>1?p+' '+last[last.length-1]:p});
+}
+/* One line into cells: tabs, commas or semicolons, with "quoted, cells" kept whole. */
+function cells(l){
+  var d=l.indexOf('\t')>=0?'\t':l.indexOf(',')<0&&l.indexOf(';')>=0?';':',',o=[''],q=false;
+  for(var i=0;i<l.length;i++){var c=l[i];if(c==='"')q=!q;else if(c===d&&!q)o.push('');else o[o.length-1]+=c}
+  return o.map(function(x){return x.replace(/\s+/g,' ').trim()});
+}
+function parse(txt){
+  var out=[],blk=0,gap=false,blocks=false,pairs=0,heads=0,unused=[],fams=0,cols=null;
+  var rows=txt.replace(/[\u200b-\u200d\ufeff]/g,'').replace(/\r\n?/g,'\n').split('\n').map(cells);
+  var full=rows.filter(function(a){return a.join('').replace(/[\s,;"]/g,'')});
+  /* A header row tells us which column is which. */
+  var h=full[0],word=/^(guests?|names?|full ?names?|guest ?names?|first ?names?|forenames?|last ?names?|surnames?)$/i;
+  if(h&&h.some(function(x){return word.test(x)})&&h.every(function(x){return !x||word.test(x)||!/^[A-Z]\S+ [A-Z]\S+$/.test(x)||/name|need|diet|allerg|meal|table|group/i.test(x)})){
+    cols={f:-1,l:-1,n:-1,x:-1};
+    h.forEach(function(x,i){
+      if(/^(first ?names?|forenames?)$/i.test(x))cols.f=i;else if(/^(last ?names?|surnames?)$/i.test(x))cols.l=i;
+      else if(word.test(x)&&cols.n<0)cols.n=i;else if(/diet|allerg|food|requirement/i.test(x)&&cols.x<0)cols.x=i;else if(x)unused.push(x)});
+    if(cols.f<0&&cols.n>=0&&cols.l>=0){cols.f=cols.n;cols.n=-1}
+    rows=rows.filter(function(a){return a!==h});full.shift();
+  }
+  /* No header: "First[tab]Last" or "Last, First" on nearly every line. */
+  var tab=txt.indexOf('\t')>=0,two=full.filter(function(a){return a[1]&&/^[^a-z\d]/.test(a[1])}),one=full.filter(function(a){return a[0].indexOf(' ')<0});
+  var half=!cols&&full.length>2&&two.length>=full.length*.8&&one.length>=full.length*.6&&full.filter(function(a){return DIET.test(a[1]||'')}).length<=full.length*.2;
+  /* Names all on one line. */
+  if(!cols&&full.length===1&&full[0].length>2&&full[0].every(function(x){return !x||(/^[^a-z\d]/.test(x)&&!DIET.test(x))}))rows=full[0].map(function(x){return [x]});
+  rows.forEach(function(a,k){
+    if(!a.join('').replace(/[\s,;"]/g,'')){gap=out.length>0;return}
+    var n,x;
+    if(cols){n=cols.n>=0?a[cols.n]||'':((a[cols.f]||'')+' '+(a[cols.l]||'')).trim();x=cols.x>=0?a[cols.x]||'':''}
+    else if(half&&a[1]){n=tab?a[0]+' '+a[1]:a[1]+' '+a[0];x=a.slice(2).filter(Boolean).join(', ')}
+    else{n=a[0];x=a.slice(1).filter(Boolean).join(', ')}
+    if(/^#|:$/.test(n)&&!x){gap=out.length>0;blocks=true;heads++;return}
+    n=n.replace(/^\s*(?:\[[ x]?\]|\d+[.)]?(?=\s)|[-*•])\s*/i,'');
+    var c=n.match(/^([^,]+),\s*([^,]+)$/);if(c)n=c[2]+' '+c[1];
+    c=n.match(/^(.+?)\s*(?:\(([^)]+)\)|\s[-–]\s+(.+))$/);if(c&&DIET.test(c[2]||c[3])){n=c[1];x=[c[2]||c[3],x].filter(Boolean).join(', ')}
+    n=cut(n,80);x=cut(x,120);if(!n)return;
+    if(/\bfamily\b/i.test(n))fams++;
+    if(gap){blk++;blocks=true;gap=false}
+    var p=split(n);if(p.length>1)pairs++;
+    /* "Tom & Priya Patel, Priya vegan" is Priya's only. */
+    var own=p.filter(function(q){return p.length>1&&(' '+x.toLowerCase()+' ').indexOf(' '+q.split(' ')[0].toLowerCase()+' ')>=0});
+    if(!own.length&&/^Guest (\d )?of /.test(p[1]||''))own=[p[0]];
+    p.forEach(function(q){out.push({n:cut(q,80),x:!own.length||own.indexOf(q)>=0?x:'',b:blk,l:k,pair:p.length>1})});
+  });
+  return {rows:out,blocks:blocks,pairs:pairs,joined:half||(cols&&cols.n<0),heads:heads,unused:unused,fams:fams};
+}
+function addGuests(txt){
+  var p=parse(txt),have={},dup=[],n=0,over=0,fam={},pr={},one=!p.blocks&&p.rows.length<=6;
+  if(!p.rows.length){$('say1').textContent='Type or paste at least one name first.';return}
+  change(function(){
+    S.g.forEach(function(g){have[g.n.toLowerCase()]=1});
+    p.rows.forEach(function(r){
+      if(UNNAMED.test(r.n)){var j=1,q=r.n;while(have[r.n.toLowerCase()])r.n=q+' '+(++j)}
+      if(have[r.n.toLowerCase()]){dup.push(r.n);return}
+      if(S.g.length>=1000){over++;return}
+      have[r.n.toLowerCase()]=1;
+      var fk=p.blocks||one?'b'+r.b:'l'+r.l;
+      if(!fam[fk])fam[fk]=S.next++;
+      if(r.pair&&!pr[r.l])pr[r.l]=S.next++;
+      S.g.push({i:S.next++,n:r.n,x:r.x,f:fam[fk],p:r.pair?pr[r.l]:0});n++;
+    });
+    if(!S.t.length&&n)suggest(true);
+  });
+  var m=many(n,'guest')+' added.';
+  if(p.joined)m+=' First names and surnames were in separate columns, so they were joined up.';
+  if(p.pairs)m+=' '+(p.pairs===1?'One line had more than one person on it, so it was':p.pairs+' lines had more than one person on them, so they were')+' split into separate guests. Check their names and dietary needs below.';
+  if(dup.length)m+=' Already on the list, so not added again: '+dup.slice(0,6).join(', ')+(dup.length>6?' and '+(dup.length-6)+' more':'')+'. If they\'re different people with the same name, add an initial.';
+  if(p.fams)m+=' '+(p.fams===1?'A line with "family" counts':'Lines with "family" count')+' as one guest, so list each person by name instead.';
+  if(p.unused.length)m+=' Columns not used: '+p.unused.join(', ')+'.';
+  if(over)m+=' '+many(over,'guest')+' left out, because this page holds up to 1,000.';
+  if(n>1&&!p.blocks&&!one)m+=' There were no blank lines, so only couples on one line are kept together.';
+  $('say1').textContent=m;if(n&&!over)$('guests').value='';
+}
+
+/* ---- tables ---- */
+function suggest(fill){
+  var top=int($('topn').value,0,30,0),per=int($('per').value,1,40,10),rest=Math.max(0,S.g.length-top),need=Math.min(100,Math.ceil(rest/per));
+  if(fill&&S.g.length)$('num').value=need;
+  return {top:top,per:per,rest:rest,need:need};
+}
+function hint(){
+  var q=suggest(false),n=S.g.length;
+  if(!n){$('hint2').textContent='Add your guests and this will work out how many tables you need.';return}
+  $('hint2').textContent=many(n,'guest')+(q.top?': '+Math.min(n,q.top)+' at the top table leaves '+q.rest+'.':'.')+(q.rest>q.need*q.per?' That needs more than 100 tables, so put more seats at each.':q.rest?' You need at least '+many(q.need,'table')+' of '+q.per+', which gives you '+many(q.need*q.per-q.rest,'spare seat')+'.':'');
+}
+function setup(){
+  var top=int($('topn').value,0,30,0),num=int($('num').value,0,100,0),per=int($('per').value,1,40,10),k=$('shape').value;
+  $('topn').value=top;$('num').value=num;$('per').value=per;
+  change(function(){
+    var old=S.t.filter(function(t){return t.k==='top'})[0],rest=S.t.filter(function(t){return t.k!=='top'}),out=[];
+    if(top)out.push(old?(old.s=top,old):{i:S.next++,n:'Top table',s:top,k:'top',m:[]});
+    for(var j=0;j<num;j++){var t=rest[j];if(t){t.s=per;t.k=k}else t={i:S.next++,n:freeName(out.concat(rest)),s:per,k:k,m:[]};out.push(t)}
+    S.t=out;
+  });
+}
+function freeName(list){var j=1,h={};list.forEach(function(t){h[t.n.toLowerCase()]=1});while(h['table '+j])j++;return 'Table '+j}
+
+/* ---- seating ---- */
+function group(i){var g=guest(i);return S.g.filter(function(x){return x.f===g.f}).map(function(x){return x.i})}
+function seat(ids,tid,before){
+  change(function(){
+    ids.forEach(off);
+    var t=S.t.filter(function(x){return x.i===tid})[0];if(!t)return;
+    var at=before==null?t.m.length:t.m.indexOf(before);if(at<0)at=t.m.length;
+    Array.prototype.splice.apply(t.m,[at,0].concat(ids));
+  });
+}
+function autoSeat(){
+  var tabs=S.t.filter(function(t){return t.k!=='top'}),free=pool();
+  if(!free.length)return 'Everyone already has a seat. To seat them again with new rules, tap Clear the seating first. Your top table stays as it is.';
+  if(!tabs.length)return 'Set up some tables in step 2 first.';
+  var fam={},apart={},withs={},order=[],seed=7;
+  S.g.forEach(function(g){fam[g.i]=g.f});
+  S.r.forEach(function(r){var m=r.k==='apart'?apart:withs;(m[r.a]=m[r.a]||[]).push(r.b);(m[r.b]=m[r.b]||[]).push(r.a)});
+  free.forEach(function(g){if(order.indexOf(g.f)<0)order.push(g.f)});
+  var byF={},root={};
+  free.forEach(function(g){(byF[g.f]=byF[g.f]||[]).push(g.i);root[g.i]=g.p?'p'+g.p:'g'+g.i});
+  S.r.forEach(function(r){if(r.k==='with'&&root[r.a]&&root[r.b]){var o=root[r.b],n=root[r.a];for(var k in root)if(root[k]===o)root[k]=n}});
+  function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+  function run(first,even){
+    var at={},room={},mem={},left=[];
+    S.t.forEach(function(t){t.m.forEach(function(i){at[i]=t.i})});
+    tabs.forEach(function(t){room[t.i]=t.s-t.m.length;mem[t.i]=t.m.slice()});
+    function clash(ids,t){return ids.some(function(i){return (apart[i]||[]).some(function(o){return at[o]===t||ids.indexOf(o)>=0})})}
+    function best(ids){
+      var b=null,bs=-1e9;
+      tabs.forEach(function(t){
+        if(room[t.i]<ids.length||clash(ids,t.i))return;
+        var s=(room[t.i]-ids.length)*(even?.1:-.1);
+        ids.forEach(function(i){(withs[i]||[]).forEach(function(o){if(at[o]===t.i)s+=50})});
+        mem[t.i].forEach(function(o){if(fam[o]===fam[ids[0]])s+=5});
+        if(!first)s+=rnd()*.6;
+        if(s>bs){bs=s;b=t.i}
+      });
+      return b;
+    }
+    function pull(c){return c.some(function(i){return (withs[i]||[]).some(function(o){return at[o]})})?1:0}
+    function put(ids){var t=best(ids);if(t==null)return false;ids.forEach(function(i){at[i]=t;mem[t].push(i)});room[t]-=ids.length;return true}
+    var u=order.map(function(f){return {f:f,w:byF[f].length+(first?0:rnd()*3)}}).sort(function(a,b){return b.w-a.w});
+    u.forEach(function(x){
+      var ids=byF[x.f],b=best(ids);
+      /* Someone here must sit with a guest whose table can't fit the whole group: on some tries, split the group instead. */
+      var miss=b!=null&&ids.some(function(i){return (withs[i]||[]).some(function(o){return at[o]&&at[o]!==b})});
+      if(!(miss&&rnd()<.6)&&put(ids))return;
+      var cl=[],ix={};ids.forEach(function(i){var r=root[i];if(ix[r]==null){ix[r]=cl.length;cl.push([])}cl[ix[r]].push(i)});
+      if(miss)cl.sort(function(a,b){return pull(b)-pull(a)});
+      cl.forEach(function(c){if(!put(c))c.forEach(function(i){if(!put([i]))left.push(i)})});
+    });
+    var score=left.length*1000;
+    S.r.forEach(function(r){if(r.k==='with'&&at[r.a]!==at[r.b])score+=60});
+    var fs={},ps={};
+    S.g.forEach(function(g){if(!at[g.i]||g.i in root===false)return;(fs[g.f]=fs[g.f]||{})[at[g.i]]=1;if(g.p)(ps[g.p]=ps[g.p]||{})[at[g.i]]=1});
+    for(var f in fs)score+=(Object.keys(fs[f]).length-1)*10;
+    for(var p in ps)score+=(Object.keys(ps[p]).length-1)*40;
+    tabs.forEach(function(t){mem[t.i].forEach(function(i){if(mem[t.i].length>1&&S.g.filter(function(g){return g.f===fam[i]}).length>1&&!mem[t.i].some(function(o){return o!==i&&fam[o]===fam[i]}))score+=6})});
+    var sz=tabs.map(function(t){return mem[t.i].length});score+=(Math.max.apply(0,sz)-Math.min.apply(0,sz))*.5;
+    return {score:score,mem:mem,left:left};
+  }
+  var win=null,end=Date.now()+700;
+  for(var n=0;n<400&&(n<5||Date.now()<end);n++){var r=run(n===0,n%2);if(!win||r.score<win.score)win=r;if(!win.score)break}
+  if(win.left.length||S.r.some(function(r){var a=0,b=0;tabs.forEach(function(t){if(win.mem[t.i].indexOf(r.a)>=0)a=t.i;if(win.mem[t.i].indexOf(r.b)>=0)b=t.i});return r.k==='with'&&a!==b}))improve();
+  function improve(){
+    var at={},room={},ids=free.map(function(g){return g.i}),stop=Date.now()+600;
+    S.t.forEach(function(t){(t.k==='top'?t.m:win.mem[t.i]).forEach(function(i){at[i]=t.i})});
+    tabs.forEach(function(t){room[t.i]=t.s-win.mem[t.i].length});
+    function cost(){
+      var c=0,fs={},ps={};
+      ids.forEach(function(i){if(!at[i])c+=1000});
+      S.r.forEach(function(r){if(r.k==='with'?at[r.a]!==at[r.b]:at[r.a]&&at[r.a]===at[r.b])c+=r.k==='with'?60:5000});
+      S.g.forEach(function(g){if(!at[g.i]||!root[g.i])return;var k=g.f+'_'+at[g.i];if(!fs[k]){fs[k]=1;c+=10}if(g.p){k=g.p+'_'+at[g.i];if(!ps[k]){ps[k]=1;c+=40}}});
+      return c;
+    }
+    var now=cost(),low=now,keep=null,k=0,heat=40;
+    while((k++%50||Date.now()<stop)&&k<60000){
+      if(k%50===0)heat=Math.max(1,40*(stop-Date.now())/600);
+      var a=ids[Math.floor(rnd()*ids.length)],pick=Math.floor(rnd()*(ids.length+tabs.length)),b=ids[pick],to=b?at[b]:tabs[pick-ids.length].i,from=at[a];
+      if(to===from||(!b&&room[to]<1))continue;
+      at[a]=to;if(b)at[b]=from;else{room[to]--;if(from)room[from]++}
+      var c=cost();
+      if(c<=now||rnd()<Math.exp((now-c)/heat)){now=c;if(c<low){low=c;keep=ids.map(function(i){return at[i]})}}
+      else{at[a]=from;if(b)at[b]=to;else{room[to]++;if(from)room[from]--}}
+    }
+    if(!keep)return;
+    var mem={},left=[];tabs.forEach(function(t){mem[t.i]=t.m.slice()});
+    ids.map(function(i,n){return {i:i,t:keep[n]}}).sort(function(x,y){return fam[x.i]-fam[y.i]}).forEach(function(x){if(x.t)mem[x.t].push(x.i);else left.push(x.i)});
+    win={mem:mem,left:left};
+  }
+  var done=free.length-win.left.length;
+  change(function(){tabs.forEach(function(t){t.m=win.mem[t.i]})});
+  var top=S.t.filter(function(t){return t.k==='top'})[0];
+  var miss=S.r.filter(function(r){return r.k==='with'&&broken(r)}).length;
+  return (done?many(done,'guest')+' seated. ':'')+(miss?many(miss,'keep-together rule')+' couldn\'t be met. See the list below. ':'')+(win.left.length?many(win.left.length,'guest')+' couldn\'t be seated, because the tables are full or a keep-apart rule got in the way. Add a table or move someone.':'Tap anyone you\'d like to move.')+(top&&!top.m.length?' Your top table is still empty, because this leaves it for you to fill.':'');
+}
+
+/* ---- drawing ---- */
+function initials(n){var w=n.replace(/^Guest of /,'+').split(' ');return ((w[0][0]||'')+(w.length>1?w[w.length-1][0]:'')).toUpperCase()}
+function picture(t){
+  var n=Math.max(t.s,t.m.length),r=11,pts=[],W,H,body;
+  if(t.k==='round'){
+    var R=Math.max(34,n*26/(2*Math.PI)),c=R+r+2;W=H=c*2;
+    for(var i=0;i<n;i++){var a=2*Math.PI*i/n-Math.PI/2;pts.push([c+R*Math.cos(a),c+R*Math.sin(a)])}
+    body='<circle cx="'+c+'" cy="'+c+'" r="'+(R-r-4)+'" fill="#eef6f3" stroke="#2f7d6d"/>';
+  }else{
+    var one=t.k==='top',per=one?n:Math.ceil(n/2);W=per*26+4;H=one?46:72;
+    for(i=0;i<n;i++)pts.push([15+(i%per)*26,one?13:(i<per?13:59)]);
+    body='<rect x="3" y="'+(one?28:26)+'" width="'+(W-6)+'" height="'+(one?15:20)+'" rx="4" fill="#eef6f3" stroke="#2f7d6d"/>';
+  }
+  pts.forEach(function(p,i){var g=t.m[i]&&guest(t.m[i]),o=i>=t.s;
+    body+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+r+'" '+(g?'fill="'+(o?'#b3372a':g.i===sel?'#e9a23b':'#2f7d6d')+'"':'fill="#fff" stroke="#b9b1a3" stroke-dasharray="3 2"')+'/>';
+    if(g)body+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+3).toFixed(1)+'" text-anchor="middle" font-size="9" font-weight="700" fill="'+(g.i===sel&&!o?'#1f2a2e':'#fff')+'">'+esc(initials(g.n))+'</text>'});
+  return '<svg aria-hidden="true" width="'+W.toFixed(0)+'" height="'+H.toFixed(0)+'" viewBox="0 0 '+W.toFixed(0)+' '+H.toFixed(0)+'">'+body+'</svg>';
+}
+function chip(g){return '<button type="button" class="g" draggable="true" data-g="'+g.i+'" aria-pressed="'+(g.i===sel)+'">'+esc(g.n)+(g.x?'<small>'+esc(g.x)+'</small>':'')+'</button>'}
+function broken(r){var a=where(r.a),b=where(r.b);if(!a||!b)return false;return r.k==='apart'?a===b:a!==b}
+function surname(n){var w=n.split(' ');return (w[w.length-1]+' '+n).toLowerCase()}
+function sorted(){return S.g.slice().sort(function(a,b){return surname(a.n).localeCompare(surname(b.n),'en-GB')})}
+function heading(){
+  var d='';if(S.d){var p=S.d.split('-');d=new Date(Date.UTC(+p[0],p[1]-1,+p[2])).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}
+  return {t:S.c||'Our wedding',d:d};
+}
+function tally(){
+  var k={},out=[];S.g.forEach(function(g){if(!g.x)return;var q=g.x.toLowerCase();if(!k[q]){k[q]={x:g.x,n:0};out.push(k[q])}k[q].n++});
+  return out.sort(function(a,b){return b.n-a.n||a.x.localeCompare(b.x)});
+}
+function docs(){
+  var h=heading(),un=pool(),none='<p class="sub">Your guests will show here once you\'ve added them.</p>';
+  function top(s){return '<h2>'+esc(h.t)+'</h2><p class="sub">'+esc(s+(h.d?' · '+h.d:''))+'</p>'}
+  var tt=S.t.filter(function(t){return t.k==='top'&&t.m.length}),o=S.t.filter(function(t){return t.k!=='top'&&t.m.length});
+  function names(t,j){return t.m.map(function(i){return '<span class="nm">'+esc(guest(i).n)+'</span>'}).join(j)}
+  $('d-plan').innerHTML=top('Table plan')+(tt.length||o.length?tt.map(function(t){return '<div class="top"><h3>'+esc(t.n)+'</h3>'+names(t,' &middot; ')+'</div>'}).join('')+'<div class="cols'+(o.length>9?' four':o.length<7?' roomy':'')+'">'+o.map(function(t){return '<div><h3>'+esc(t.n)+'</h3>'+names(t,'<br>')+'</div>'}).join('')+'</div>':S.g.length?'<p class="sub">Seat your guests in step 3 and the plan will fill in here.</p>':none);
+  var last='';
+  $('d-az').innerHTML=top('Find your seat')+(S.g.length?'<div class="az">'+sorted().map(function(g){var l=surname(g.n)[0].toUpperCase().normalize('NFD')[0],t=where(g.i),x=l!==last?'<h3>'+esc(l)+'</h3>':'';last=l;return x+'<p><span>'+esc(g.n)+'</span><b>'+(t?esc(t.n):'Not seated')+'</b></p>'}).join('')+'</div>':none);
+  var tl=tally();
+  $('d-cat').innerHTML=top("Caterer's list")+(S.g.length?'<p style="margin-top:0"><b>'+many(S.g.length,'guest')+'</b> at '+many(S.t.filter(function(t){return t.m.length}).length,'table')+'.'+(un.length?' <span class="warn">'+un.length+' not seated yet.</span>':'')+'</p>'+
+    '<table class="tbl"><thead><tr><th style="width:24%">Table</th><th style="width:13%">Guests</th><th>Dietary needs</th></tr></thead><tbody>'+
+    S.t.filter(function(t){return t.m.length}).map(function(t){return row(t.n,t.m.map(guest))}).join('')+(un.length?row('Not seated yet',un):'')+'</tbody></table>'+
+    '<h3 style="margin:18px 0 4px">Totals</h3>'+(tl.length?'<table class="tbl"><tbody>'+tl.map(function(x){return '<tr><td>'+esc(x.x)+'</td><td style="width:20%">'+x.n+'</td></tr>'}).join('')+'<tr><td>Nothing noted</td><td>'+S.g.filter(function(g){return !g.x}).length+'</td></tr></tbody></table>':'<p style="margin:0">No dietary needs noted.</p>'):none);
+  function row(n,l){var d=l.filter(function(g){return g.x});return '<tr><td><b>'+esc(n)+'</b></td><td>'+l.length+'</td><td>'+(d.length?d.map(function(g){return esc(g.n)+': '+esc(g.x)}).join('<br>'):'None noted')+'</td></tr>'}
+}
+function draw(){
+  var act=document.activeElement,fk=act&&(act.dataset&&(act.dataset.g?'[data-g="'+act.dataset.g+'"]':act.dataset.tn?'[data-tn="'+act.dataset.tn+'"]':act.dataset.ts?'[data-ts="'+act.dataset.ts+'"]':act.dataset.do?'[data-do="'+act.dataset.do+'"]':''));
+  if(sel&&!guest(sel)){sel=null;swap=edit=false}
+  var un=pool(),seats=0;S.t.forEach(function(t){seats+=Math.max(0,t.s-t.m.length)});
+  $('stats').innerHTML=[[S.g.length,'guests'],[S.g.length-un.length,'seated'],[un.length,'still to seat'],[seats,'empty seats']].map(function(x){return '<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+  var fam=[],ix={};un.forEach(function(g){if(ix[g.f]==null){ix[g.f]=fam.length;fam.push([])}fam[ix[g.f]].push(g)});
+  $('pool').innerHTML=fam.map(function(f){return f.length>1?'<div class="fam">'+f.map(chip).join('')+'</div>':chip(f[0])}).join('')||'<span class="small">'+(S.g.length?'Everyone has a seat.':'Your guests will show here once you\'ve added them.')+'</span>';
+  $('tables').innerHTML=S.t.map(function(t){var over=t.m.length>t.s,h=sel&&!swap&&where(sel)!==t;
+    return '<div class="t '+(t.k==='top'?'top ':'')+(over?'over':'')+'" data-t="'+t.i+'"><div class="hd"><input data-tn="'+t.i+'" value="'+esc(t.n)+'" maxlength="40" aria-label="Table name"><input class="n" type="number" inputmode="numeric" min="1" max="40" data-ts="'+t.i+'" value="'+t.s+'" aria-label="Seats at '+esc(t.n)+'"><button type="button" class="rm" data-rm="'+t.i+'" aria-label="Remove '+esc(t.n)+'">&times;</button></div>'+
+    '<p class="cnt">'+t.m.length+' of '+t.s+' seats taken'+(over?', '+(t.m.length-t.s)+' too many':'')+'</p>'+picture(t)+
+    '<ol>'+t.m.map(function(i,n){return '<li><i>'+(n+1)+'</i>'+chip(guest(i))+'</li>'}).join('')+'</ol>'+(h?'<button type="button" class="here ghost" data-here="'+t.i+'">Seat here</button>':'')+'</div>'}).join('');
+  var w=[];
+  S.t.forEach(function(t){if(t.m.length>t.s)w.push(esc(t.n)+' has '+(t.m.length-t.s)+' more than it seats.')});
+  S.r.forEach(function(r){if(broken(r))w.push(esc(guest(r.a).n)+' and '+esc(guest(r.b).n)+(r.k==='apart'?' are at the same table.':' are at different tables.'))});
+  $('checks').innerHTML=w.length?'<ul class="list warn" style="margin:0">'+w.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'';
+  $('rules').innerHTML=S.r.map(function(r,i){return '<li><span'+(broken(r)?' class="warn"':'')+'>'+esc(guest(r.a).n)+(r.k==='apart'?' away from ':' with ')+esc(guest(r.b).n)+'</span><button type="button" class="ghost" data-rr="'+i+'">Remove</button></li>'}).join('');
+  var va=$('ra').value,vb=$('rb').value,op='<option value="">Choose a guest</option>'+sorted().map(function(g){return '<option value="'+g.i+'">'+esc(g.n)+'</option>'}).join('');
+  $('ra').innerHTML=$('rb').innerHTML=op;$('ra').value=va;$('rb').value=vb;
+  if($('ra').selectedIndex<0)$('ra').value='';if($('rb').selectedIndex<0)$('rb').value='';
+  $('undo').disabled=!past.length;
+  hint();picker();docs();
+  if(fk){var e=document.querySelector(fk);if(e&&e!==document.activeElement)e.focus({preventScroll:true})}
+}
+function picker(){
+  var p=$('pick'),g=sel&&guest(sel);p.classList.toggle('hide',!g);if(!g){p.innerHTML='';return}
+  var t=where(sel),fam=group(sel),all=$('all')&&$('all').checked,k=t?t.m.indexOf(sel):-1;
+  p.innerHTML='<div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>'+esc(g.n)+'</b><button type="button" class="ghost" data-do="close" style="padding:6px 12px">Done</button></div>'+
+  (swap?'<p style="margin:8px 0 0">Tap the guest you want to swap them with.</p><div class="btns"><button type="button" class="ghost" data-do="swap">Cancel the swap</button></div>':
+   edit?'<div class="two" style="margin-top:8px"><div><label for="en">Name</label><input id="en" maxlength="80" value="'+esc(g.n)+'"></div><div><label for="ex">Dietary needs</label><input id="ex" maxlength="120" value="'+esc(g.x)+'"></div></div><div class="btns"><button type="button" data-do="keep">Save changes</button><button type="button" class="ghost" data-do="edit">Cancel</button></div>':
+   '<label for="mv" style="margin-top:8px">Table</label><select id="mv"><option value="0">Not seated yet</option>'+S.t.map(function(x){return '<option value="'+x.i+'"'+(x===t?' selected':'')+'>'+esc(x.n)+' ('+x.m.length+' of '+x.s+')</option>'}).join('')+'</select>'+
+   (fam.length>1?'<label class="ck"><input type="checkbox" id="all"'+(all?' checked':'')+'> Move their whole group ('+fam.length+')</label>':'')+
+   '<div class="btns">'+(t?'<button type="button" class="ghost" data-do="up"'+(k?'':' disabled')+'>Move up a seat</button><button type="button" class="ghost" data-do="down"'+(k<t.m.length-1?'':' disabled')+'>Move down a seat</button>':'')+'<button type="button" class="ghost" data-do="swap">Swap with someone</button><button type="button" class="ghost" data-do="edit">Edit</button><button type="button" class="ghost" data-do="del">Remove guest</button></div>');
+}
+function movers(){return $('all')&&$('all').checked?group(sel):[sel]}
+function pickGuest(i){
+  if(swap&&sel&&i!==sel){
+    var a=sel,b=i;swap=false;sel=null;
+    change(function(){var x=where(a),y=where(b),p=x?x.m.indexOf(a):-1,q=y?y.m.indexOf(b):-1;if(x)x.m[p]=b;if(y)y.m[q]=a});return;
+  }
+  sel=sel===i?null:i;swap=edit=false;if($('all'))$('all').checked=false;draw();
+}
+
+/* ---- events ---- */
+$('add').onclick=function(){addGuests($('guests').value)};
+$('demo').onclick=function(){
+  if(S.g.length){$('say1').textContent='The example only loads into an empty plan. Use Delete everything near the bottom of the page first.';return}
+  $('couple').value=S.c='Amelia & Jack';
+  $('topn').value=8;$('per').value=8;
+  addGuests('Hannah Reid\nDavid Cole\nSusan Hart\nJack Cole\nAmelia Hart\nRobert Hart\nLinda Cole, gluten free\nSam Okafor\n\nMargaret Shaw, vegetarian\nPeter Shaw\nClaire Shaw\nNina Shaw, vegan\n\nTom & Priya Patel\nLeo Patel, nut allergy\nAnya Patel\n\nGrace Bennett\nOliver Bennett\nEmily Bennett, coeliac\n\nChris Doyle\nAoife Doyle\nMarcus Lane\nJess Lane, vegetarian\nBen Fraser\n\nIvy Hart\nGeorge Hart\nRose Hart, dairy free\n\nDaniel Price\nMegan Price\nZoe Clarke\nRyan Clarke, halal\n\nHelen Cole\nMartin Cole\nEthan Cole');
+  change(setupQuiet);
+  $('say1').textContent='Example loaded: '+S.g.length+' made-up guests with the top table filled in. Go to step 3 and tap Seat the rest for me.';
+};
+function setupQuiet(){
+  var top=8,per=8,num=Math.ceil((S.g.length-top)/per);$('num').value=num;
+  S.t=[{i:S.next++,n:'Top table',s:top,k:'top',m:S.g.slice(0,8).map(function(g){return g.i})}];
+  for(var j=0;j<num;j++)S.t.push({i:S.next++,n:'Table '+(j+1),s:per,k:'round',m:[]});
+}
+$('setup').onclick=function(){var was=pool().length;setup();var n=pool().length-was;$('say3').textContent=n>0?many(n,'guest')+(n===1?' is':' are')+' back in the list, because their table was removed. Undo brings the tables back.':''};
+['topn','per','num'].forEach(function(i){$(i).oninput=hint});
+$('auto').onclick=function(){$('say3').textContent=autoSeat()};
+$('clear').onclick=function(){var o=S.t.filter(function(t){return t.k!=='top'&&t.m.length}),top=!o.length;change(function(){(top?S.t:o).forEach(function(t){t.m=[]})});$('say3').textContent=(top||!S.t.some(function(t){return t.m.length})?'Everyone is back in the list.':'Everyone except your top table is back in the list. Tap again to clear the top table too.')+' Undo brings the seating back.'};
+$('undo').onclick=function(){if(!past.length)return;var p=past.pop(),o=S;S=JSON.parse(p.s);if(!p.w){S.c=o.c;S.d=o.d}$('couple').value=S.c;$('date').value=S.d;store();draw();$('say3').textContent='Undone.'};
+$('addt').onclick=function(){change(function(){if(S.t.length<120)S.t.push({i:S.next++,n:freeName(S.t),s:int($('per').value,1,40,10),k:$('shape').value,m:[]})})};
+$('couple').oninput=function(){S.c=cut(this.value,60);store();docs()};
+$('date').onchange=function(){S.d=this.value;store();docs()};
+$('addr').onclick=function(){
+  var a=+$('ra').value,b=+$('rb').value,k=$('rk').value,m='';
+  if(!a||!b)m='Choose two guests first.';else if(a===b)m='Choose two different guests.';
+  else{var i=S.r.filter(function(r){return (r.a===a&&r.b===b)||(r.a===b&&r.b===a)})[0];
+    change(function(){if(i)i.k=k;else S.r.push({a:a,b:b,k:k})});$('ra').value=$('rb').value='';
+    m='Rule added. It\'s used when the page seats people, and you\'ll see a warning if the plan breaks it.'}
+  $('say4').textContent=m;
+};
+$('rules').onclick=function(e){var b=e.target.closest('[data-rr]');if(b)change(function(){S.r.splice(+b.dataset.rr,1)})};
+$('arrange').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.g)pickGuest(+b.dataset.g);
+  else if(b.dataset.here){var m=movers();sel=null;seat(m,+b.dataset.here)}
+  else if(b.dataset.rm){var n=S.t.filter(function(t){return t.i===+b.dataset.rm})[0];change(function(){S.t=S.t.filter(function(t){return t!==n})});$('say3').textContent=n.n+' removed.'+(n.m.length?' Its guests are back in the list.':'')+' Undo brings it back.'}
+});
+$('arrange').addEventListener('change',function(e){
+  var d=e.target.dataset;
+  function t(i){return S.t.filter(function(x){return x.i===+i})[0]}
+  if(d.tn)change(function(){t(d.tn).n=cut(e.target.value,40)||'Table'});
+  if(d.ts)change(function(){t(d.ts).s=int(e.target.value,1,40,t(d.ts).s)});
+});
+$('pick').addEventListener('change',function(e){if(e.target.id==='mv'){var v=+e.target.value;seat(movers(),v)}});
+$('pick').addEventListener('click',function(e){
+  var b=e.target.closest('[data-do]');if(!b)return;var d=b.dataset.do,g=guest(sel),t=where(sel);
+  if(d==='close'){sel=null;swap=edit=false;draw()}
+  if(d==='swap'){swap=!swap;draw()}
+  if(d==='edit'){edit=!edit;draw();if(edit)$('en').focus()}
+  if(d==='keep'){var n=cut($('en').value,80),x=cut($('ex').value,120);edit=false;change(function(){if(n)g.n=n;g.x=x})}
+  if(d==='del'){var i=sel;sel=null;change(function(){off(i);S.g=S.g.filter(function(q){return q.i!==i});S.r=S.r.filter(function(r){return r.a!==i&&r.b!==i})});$('say3').textContent=g.n+' removed. Undo brings them back.'}
+  if(d==='up'||d==='down')change(function(){var k=t.m.indexOf(sel),j=k+(d==='up'?-1:1);if(j<0||j>=t.m.length)return;t.m[k]=t.m[j];t.m[j]=sel});
+});
+var drag=null;
+$('arrange').addEventListener('dragstart',function(e){var b=e.target.closest&&e.target.closest('[data-g]');if(!b)return;drag=+b.dataset.g;e.dataTransfer.setData('text/plain',b.textContent);e.dataTransfer.effectAllowed='move'});
+$('arrange').addEventListener('dragover',function(e){if(!drag)return;var t=e.target.closest('.t,.pool');document.querySelectorAll('.t.drop').forEach(function(x){if(x!==t)x.classList.remove('drop')});if(t){e.preventDefault();if(t.dataset.t)t.classList.add('drop')}});
+$('arrange').addEventListener('drop',function(e){var t=e.target.closest('.t,.pool');if(!drag||!t)return;e.preventDefault();var b=e.target.closest('[data-g]'),i=drag;drag=null;if(b&&+b.dataset.g===i)return;seat([i],+(t.dataset.t||0),b&&t.dataset.t?+b.dataset.g:null)});
+$('arrange').addEventListener('dragend',function(){drag=null;document.querySelectorAll('.t.drop').forEach(function(x){x.classList.remove('drop')})});
+document.querySelector('.views').onclick=function(e){var b=e.target.closest('[data-v]');if(!b)return;view=b.dataset.v;
+  document.querySelectorAll('.views button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  ['plan','az','cat'].forEach(function(v){$('d-'+v).classList.toggle('hide',v!==view)})};
+function out(w){document.body.dataset.print=w;var un=pool().length;$('say5').textContent=un?many(un,'guest')+(un===1?' hasn\'t':' haven\'t')+' got a seat yet.':'';window.print()}
+window.addEventListener('afterprint',function(){delete document.body.dataset.print});
+$('pr1').onclick=function(){out(view)};$('pr3').onclick=function(){out('all')};
+$('copy').onclick=function(){
+  var L=[],safe=function(s){return /^[=+\-@]/.test(s)?"'"+s:s};
+  if(view==='plan'){var T=S.t.filter(function(t){return t.m.length}),mx=0;T.forEach(function(t){mx=Math.max(mx,t.m.length)});L.push(T.map(function(t){return safe(t.n)}).join('\t'));for(var i=0;i<mx;i++)L.push(T.map(function(t){return t.m[i]?safe(guest(t.m[i]).n):''}).join('\t'))}
+  else{L.push(view==='az'?'Guest\tTable':'Guest\tTable\tDietary needs');sorted().forEach(function(g){var t=where(g.i);L.push([g.n,t?t.n:'Not seated'].concat(view==='cat'?[g.x]:[]).map(safe).join('\t'))})}
+  var txt=L.join('\n');
+  function ok(){$('say5').textContent='Copied. Paste it into Excel or Google Sheets.'}
+  function old(){var a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();var y=false;try{y=document.execCommand('copy')}catch(e){}a.remove();if(y)ok();else $('say5').textContent='Your browser blocked the copy. Try another browser.'}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,old);else old();
+};
+$('save').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='wedding-table-plan.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},5000);$('say6').textContent='Saved to your downloads as wedding-table-plan.json. It has your guests\' names and dietary needs in it, so only send it to people you trust.'};
+$('open').onclick=function(){$('file').click()};
+$('file').onchange=function(){var f=this.files[0],me=this;if(!f)return;var r=new FileReader();r.onload=function(){var s=null;try{s=clean(JSON.parse(r.result))}catch(e){}me.value='';
+  if(!s){$('say6').textContent='That isn\'t a plan file from this page.';return}
+  sel=null;change(function(){S=s},true);sync();$('say6').textContent='Plan opened with '+many(S.g.length,'guest')+'. To get your old plan back, use Undo in step 3.'};r.readAsText(f)};
+$('reset').onclick=function(){sel=null;change(function(){S=blank()},true);try{localStorage.removeItem(KEY)}catch(e){}sync();$('guests').value='';['say1','say3','say4','say5'].forEach(function(i){$(i).textContent=''});$('say6').innerHTML='Deleted from this browser. <button type="button" class="ghost" id="bring" style="padding:6px 12px">Bring it back</button> This only works until you close the page.';$('bring').onclick=function(){$('undo').click();sync();$('say6').textContent='Your plan is back.'}};
+function sync(){
+  $('couple').value=S.c;$('date').value=S.d;
+  var o=S.t.filter(function(t){return t.k!=='top'}),t=S.t.filter(function(t){return t.k==='top'})[0];
+  if(S.t.length){$('topn').value=t?t.s:0;$('num').value=o.length;if(o[0]){$('per').value=o[0].s;$('shape').value=o[0].k}}
+}
+try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+S=S||blank();sync();draw();
+})();
+</script>
+</body>
+</html>
