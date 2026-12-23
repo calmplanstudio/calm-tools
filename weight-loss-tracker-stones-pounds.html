@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weight Loss Tracker in Stones and Pounds (Free UK Printable)</title>
+<meta name="description" content="Free weight loss tracker in stones and pounds or kg. Log weekly weigh-ins, see your chart, and print a 12-week tracker on A4 with your own 2027 dates. No sign-up.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/weight-loss-tracker-stones-pounds.html">
+<meta property="og:title" content="Weight Loss Tracker in Stones and Pounds">
+<meta property="og:description" content="Log your weekly weigh-ins, see your chart and print a 12-week tracker on A4. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calmplanstudio.github.io/calm-tools/weight-loss-tracker-stones-pounds.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="printable.css">
+<style>
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;align-items:start}
+.form>div{min-width:0}
+input[type=date]{min-height:46px;-webkit-appearance:none;appearance:none}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-weight:600;font-size:14px;margin-bottom:4px;padding:0}
+.pair{display:flex;gap:8px}
+.pair.hide,.pair .hide{display:none}
+.pair label{position:relative;flex:1;min-width:0;margin:0;font-weight:400;font-size:16px}
+@media (max-width:560px){.stat b{font-size:19px}}
+.pair input{padding-right:36px}
+.pair span{position:absolute;right:12px;top:11px;color:var(--soft);font-size:15px;pointer-events:none}
+.note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:15px;margin:14px 0 0}
+.safe{border-left:4px solid var(--warm);background:#fff6e6;border-radius:8px;padding:10px 14px;font-size:15px;margin:0 0 18px}
+#care{margin:14px 0 0}
+.err{color:#a5281b;font-weight:600;font-size:14px;margin:10px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.lnk{background:none;color:var(--accent);padding:6px 0;font-size:14px;text-align:left;text-decoration:underline}
+.chart{position:relative;margin:16px 0 0}
+.chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;top:0;left:0;background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:6px 10px;border-radius:8px;pointer-events:none;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl .r{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.w-in{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;border-bottom:1px solid var(--line);padding:9px 0;font-size:15px}
+.w-in>div{min-width:0;overflow-wrap:anywhere}
+.w-in small{display:block;color:var(--soft);font-size:13px}
+.w-in .ed{display:flex;gap:4px;min-height:40px}
+.w-in button{background:none;color:var(--accent);padding:8px;font-size:14px}
+#list{max-height:460px;overflow-y:auto}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+.bare{border:0;padding:14px 0 0}
+#print{display:none}
+@media print{
+#print{display:block}
+#print .sheet:last-child{page-break-after:auto}
+#print .sheet td{height:30px;overflow:hidden}
+#print .sheet td.lg{font-size:10px;line-height:12px;overflow-wrap:anywhere}
+#print .sheet svg{display:block;width:100%;height:auto;margin:14px 0}
+#print table{table-layout:fixed}
+#print .sheet td{white-space:nowrap}
+#print .sheet td.lg{white-space:normal}
+#print .sheet td+td{border-left:1px solid #ece7dd}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site noprint"><a class="brand" href="index.html">Calm Tools</a><nav><a href="habit-tracker-2027.html">Habits</a><a href="weekly-meal-planner.html">Meals</a><a href="index.html#work">Shop</a></nav></header>
+<h1>Weight loss tracker in stones and pounds</h1>
+<p class="lede">Log your weekly weigh-ins in stones and pounds or kilograms, see them on a chart, and print a 12-week tracker on one A4 page with your own dates. Free, no sign-up.</p>
+<div class="toolbar noprint"><button type="button" class="ghost" id="blank">Just want paper? Print a blank one</button></div>
+<p class="safe noprint"><strong>For adults only.</strong> This tracker isn't suitable if you're pregnant, or if you have or think you may have an eating disorder. <a href="#help">Where to get help</a>. If you have a medical condition, talk to a GP first.</p>
+
+<div class="card noprint">
+<h2>1. My starting point</h2>
+<div class="form">
+<div><label for="unit">I weigh myself in</label><select id="unit"><option value="s">Stones and pounds</option><option value="k">Kilograms</option></select></div>
+<div><label for="start">Start date</label><input id="start" type="date"><button type="button" class="lnk hide" id="jan">Use Monday 4 January 2027</button></div>
+<fieldset><legend>Starting weight</legend><div class="pair" data-w="a"></div></fieldset>
+<div><label for="goal">First target <span class="hint">optional</span></label><select id="goal"><option value="">No target, just tracking</option><option value="p5">Lose 5% of my weight</option><option value="h">Lose half a stone</option><option value="s1">Lose 1 stone</option><option value="own">My own target weight</option></select></div>
+<fieldset id="ownbox" class="hide"><legend>My target weight</legend><div class="pair" data-w="t"></div></fieldset>
+<fieldset><legend>Height <span class="hint">optional, to check a target isn't too low</span></legend><div class="pair" id="hs"><label><input id="hf" type="number" min="3" max="7" step="1" inputmode="numeric" aria-label="Height, feet"><span>ft</span></label><label><input id="hi" type="number" min="0" max="11.9" step="0.5" inputmode="decimal" aria-label="Height, inches"><span>in</span></label></div><div class="pair hide" id="hk"><label><input id="hc" type="number" min="100" max="230" step="0.5" inputmode="decimal" aria-label="Height, centimetres"><span>cm</span></label></div></fieldset>
+</div>
+<p class="err hide" id="serr" role="alert"></p>
+<p class="hint" style="margin:12px 0 0">Saved only in this browser on this device. We can't see it, but anyone else who uses this browser can.</p>
+</div>
+
+<div class="card noprint">
+<h2>2. My progress</h2>
+<p id="none" style="margin:0">Enter your starting weight above to see your progress and chart.</p>
+<div id="prog" class="hide">
+<div class="big" id="big"></div>
+<div id="bigl"></div>
+<div class="stats" style="margin-top:14px">
+<div class="stat"><b id="s1">-</b><span>latest weight</span></div>
+<div class="stat"><b id="s2">-</b><span id="s2l">average a week</span></div>
+<div class="stat"><b id="s3">-</b><span id="s3l">first target</span></div>
+</div>
+<p class="note" id="msg" aria-live="polite"></p>
+<p class="safe hide" id="care" role="status"></p>
+<div class="chart" id="chart"></div>
+<div class="acts"><button type="button" id="pr">Print my tracker</button><button type="button" class="ghost" id="dated">Print with my dates, weights blank</button></div>
+</div>
+</div>
+
+<div class="card noprint" id="logcard">
+<h2 id="logh">3. Add a weigh-in</h2>
+<form id="f" novalidate>
+<div class="form">
+<div><label for="d">Date</label><input id="d" type="date"></div>
+<fieldset><legend>Weight</legend><div class="pair" data-w="w"></div></fieldset>
+<div><label for="n">How did the week go? <span class="hint">optional</span></label><input id="n" type="text" maxlength="60" autocomplete="off" placeholder="e.g. walked to work twice"></div>
+</div>
+<p class="err hide" id="err" role="alert"></p>
+<div class="acts"><button type="submit" id="add">Add weigh-in</button><button type="button" class="ghost hide" id="cancel">Cancel</button></div>
+</form>
+<h2 style="margin-top:22px">My weigh-ins</h2>
+<p id="empty" style="margin:0">No weigh-ins yet. Once a week is plenty.</p>
+<div id="list"></div>
+<p class="hide" id="undo" role="status" style="margin:12px 0 0"><span id="undot"></span> <button type="button" class="ghost" id="undob" style="padding:6px 12px">Undo</button></p>
+<details class="bare"><summary>Back up or move to another device</summary>
+<p style="margin:10px 0">Browsers can clear saved data, and some do it after a week or so without a visit. Save a backup every few weeks, and always before you clear your history or change phone.</p>
+<div class="acts"><button type="button" class="ghost" id="save">Save a backup</button><button type="button" class="ghost" id="load">Restore a backup</button><button type="button" class="ghost" id="csv">Download for Excel</button><button type="button" class="ghost" id="wipe">Clear everything</button></div>
+<input type="file" id="file" accept=".json,application/json" class="hide" aria-label="Choose a backup file">
+<p id="bmsg" role="status" style="margin:10px 0 0;font-weight:600"></p></details>
+</div>
+<noscript><div class="card">The tracker needs JavaScript. The tables and answers below work without it.</div></noscript>
+
+<div class="cta noprint" id="cta">
+<img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1ka37rtcjcif3q86bi1t0ttr1f.png" alt="Weight Loss Tracker UK printable cover" width="120" height="120" style="height:auto" loading="lazy">
+<div>
+<h3>Prefer to colour in every pound?</h3>
+<p>The Weight Loss Tracker UK has colour-in charts from 1 to 10 stone (and in kilos), a 52-week weigh-in log, body measurements, a food diary, a weekly meal planner and a page for wins the scales can't show. 30 undated pages to print or use on a tablet. £4, instant download.</p>
+<a class="btn" href="https://payhip.com/b/sIHVw">See the Weight Loss Tracker</a>
+</div>
+</div>
+
+<div class="card noprint" style="margin-top:18px">
+<h2>What 5% looks like in stones and pounds</h2>
+<p>If you're overweight, the NHS says losing <a href="https://www.nhs.uk/conditions/obesity/treatment">5 to 10% of your body weight</a> can improve your health. It can make a good first target.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="5 and 10 percent of body weight"><table class="tbl"><thead><tr><th>Starting weight</th><th class="r">In kg</th><th class="r">5% is</th><th class="r">10% is</th></tr></thead><tbody>
+<tr><td>11 stone</td><td class="r">69.9</td><td class="r">8 lb</td><td class="r">1 st 1 lb</td></tr>
+<tr><td>12 stone</td><td class="r">76.2</td><td class="r">8 lb</td><td class="r">1 st 3 lb</td></tr>
+<tr><td>13 stone</td><td class="r">82.6</td><td class="r">9 lb</td><td class="r">1 st 4 lb</td></tr>
+<tr><td>14 stone</td><td class="r">88.9</td><td class="r">10 lb</td><td class="r">1 st 6 lb</td></tr>
+<tr><td>15 stone</td><td class="r">95.3</td><td class="r">11 lb</td><td class="r">1 st 7 lb</td></tr>
+<tr><td>16 stone</td><td class="r">101.6</td><td class="r">11 lb</td><td class="r">1 st 8 lb</td></tr>
+<tr><td>17 stone</td><td class="r">108.0</td><td class="r">12 lb</td><td class="r">1 st 10 lb</td></tr>
+<tr><td>18 stone</td><td class="r">114.3</td><td class="r">13 lb</td><td class="r">1 st 11 lb</td></tr>
+<tr><td>19 stone</td><td class="r">120.7</td><td class="r">13 lb</td><td class="r">1 st 13 lb</td></tr>
+<tr><td>20 stone</td><td class="r">127.0</td><td class="r">1 st</td><td class="r">2 st</td></tr>
+<tr><td>21 stone</td><td class="r">133.4</td><td class="r">1 st 1 lb</td><td class="r">2 st 1 lb</td></tr>
+<tr><td>22 stone</td><td class="r">139.7</td><td class="r">1 st 1 lb</td><td class="r">2 st 3 lb</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--soft);margin-bottom:0">Rounded to the nearest pound. Not sure if you need to lose weight? Check with the <a href="https://www.nhs.uk/health-assessment-tools/calculate-your-body-mass-index/calculate-bmi-for-adults">NHS BMI calculator</a>, which takes your ethnic background into account.</p>
+</div>
+
+<div class="card noprint">
+<h2>Pounds and stones to kg</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Pounds and stones in kilograms"><table class="tbl"><thead><tr><th>Weight lost</th><th class="r">In pounds</th><th class="r">In kg</th></tr></thead><tbody>
+<tr><td>1 pound</td><td class="r">1 lb</td><td class="r">0.5</td></tr>
+<tr><td>2 pounds</td><td class="r">2 lb</td><td class="r">0.9</td></tr>
+<tr><td>5 pounds</td><td class="r">5 lb</td><td class="r">2.3</td></tr>
+<tr><td>Half a stone</td><td class="r">7 lb</td><td class="r">3.2</td></tr>
+<tr><td>10 pounds</td><td class="r">10 lb</td><td class="r">4.5</td></tr>
+<tr><td>1 stone</td><td class="r">14 lb</td><td class="r">6.4</td></tr>
+<tr><td>1&frac12; stone</td><td class="r">21 lb</td><td class="r">9.5</td></tr>
+<tr><td>2 stone</td><td class="r">28 lb</td><td class="r">12.7</td></tr>
+<tr><td>3 stone</td><td class="r">42 lb</td><td class="r">19.1</td></tr>
+<tr><td>4 stone</td><td class="r">56 lb</td><td class="r">25.4</td></tr>
+<tr><td>5 stone</td><td class="r">70 lb</td><td class="r">31.8</td></tr>
+</tbody></table></div>
+<p style="margin-bottom:0">There are 14 pounds in a stone, and a pound is 0.4536 kg. To turn stones and pounds into kilograms, multiply the stones by 14, add the pounds, then multiply by 0.4536. So 12 stone 7 is 175 lb, or 79.4 kg.</p>
+</div>
+
+<div class="card noprint" id="help">
+<h2>When to talk to someone</h2>
+<ul class="list" style="margin-bottom:0">
+<li><strong>You want help losing weight.</strong> A GP can advise you and refer you for support. You may be able to refer yourself to some services, so ask at your surgery. The free <a href="https://www.nhs.uk/better-health/lose-weight/">NHS Weight Loss Plan app</a> has a 12-week plan.</li>
+<li><strong>You keep losing weight without trying.</strong> The NHS says to <a href="https://www.nhs.uk/symptoms/unintentional-weight-loss">see a GP</a> if you haven't changed your diet or exercise.</li>
+<li><strong>You're worried about how you feel about food, eating or your weight.</strong> If you think you may have an <a href="https://www.nhs.uk/conditions/eating-disorders/">eating disorder</a>, see a GP as soon as you can. You can also talk in confidence to the charity <a href="https://www.beateatingdisorders.org.uk/get-information-and-support/get-help-for-myself/i-need-support-now/helplines/">Beat</a>: England <a href="tel:08088010677" style="white-space:nowrap">0808 801 0677</a>, Scotland <a href="tel:08088010432" style="white-space:nowrap">0808 801 0432</a>, Wales <a href="tel:08088010433" style="white-space:nowrap">0808 801 0433</a>, Northern Ireland <a href="tel:08088010434" style="white-space:nowrap">0808 801 0434</a>.</li>
+<li><strong>You're under 18.</strong> This tracker isn't for you, because your body is still growing. If you're worried about your weight, talk to an adult you trust, a school nurse or a GP.</li>
+<li><strong>You're pregnant.</strong> The NHS advice is <a href="https://www.nhs.uk/pregnancy/related-conditions/existing-health-conditions/overweight">not to try to lose weight during pregnancy</a>. Your midwife can help with eating well and staying active.</li>
+</ul>
+</div>
+
+<div class="card noprint">
+<h2>Common questions</h2>
+<details><summary>How often should I weigh myself?</summary><p>NHS England suggests <a href="https://www.england.nhs.uk/long-read/how-to-record-your-weight/">weekly to monthly</a>, at the same time of day and preferably in the morning. Use the same scales in the same place, on a firm, level floor, and wear similar clothes each time. If weighing yourself gets you down, do it less often or stop.</p></details>
+<details><summary>How much weight should I lose a week?</summary><p>The NHS advice is to <a href="https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/tips-to-help-you-lose-weight/">aim for 1 to 2 lb, or 0.5 to 1 kg, a week</a>. Plenty of weeks will be less than that, and some will go up. The tracker uses this range to show roughly how long a target could take. It's a guide, not a promise or a deadline.</p></details>
+<details><summary>My weight went up this week. What now?</summary><p>One weigh-in is only one reading. Log it, then look at the line on your chart over a month or so instead of a single week. Your notes can help you spot what was different.</p></details>
+<details><summary>When does a 12-week plan starting in January 2027 finish?</summary><p>If you start on Monday 4 January 2027, week 12 is Monday 29 March 2027. Set any start date in step 1 and the tracker works out all 12 weigh-in dates for you. You can keep going after week 12, and the chart grows to fit.</p></details>
+<details><summary>Can I use this with a slimming club or weight loss medicine?</summary><p>Yes. It only records your weight, so it works alongside any plan. Follow the advice from your group, clinic or prescriber, including how quickly they expect your weight to change.</p></details>
+<details><summary>Can I print the tracker without entering my weight?</summary><p>Yes. Use the button at the top of the page for a blank 12-week A4 tracker with a chart to fill in by hand. It works for stones and pounds or kilograms.</p></details>
+<details><summary>Who can see my weight?</summary><p>Your weigh-ins are kept in this browser on this device, and they aren't sent to us. Anyone who can use this browser could open the page and see them. "Clear everything" under "Back up or move to another device" removes them.</p></details>
+</div>
+
+<div class="card noprint">
+<h2>More free tools</h2>
+<ul class="list" style="margin-bottom:0">
+<li><a href="weekly-meal-planner.html">Weekly meal planner</a> with a shopping list and food budget</li>
+<li><a href="habit-tracker-2027.html">2027 habit tracker</a> for walks, water and early nights</li>
+<li><a href="goal-planner-2027.html">2027 goal setting worksheet</a> for your why and your first step</li>
+</ul>
+</div>
+<footer>Calm Plan Studio is independent and isn't connected to the NHS. This is a tracking tool, not medical advice. NHS guidance checked 23 December 2026.</footer>
+<div id="print"></div>
+</div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},K='cpsWeight',DAY=864e5,LB=0.45359237;
+var F=['unit','start','goal'],S=blankState(),edit=null,gone=null,okSave=true,chartPts=[];
+// Weights are stored in kg and only rounded for display.
+function blankState(){return {v:1,unit:'s',start:'',a:null,goal:'',t:null,h:null,log:[]}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function day(s){var m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');if(!m)return NaN;var t=Date.UTC(+m[1],m[2]-1,+m[3]);return new Date(t).toISOString().slice(0,10)===s?t:NaN}
+function today(){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())}
+function iso(t){return new Date(t).toISOString().slice(0,10)}
+function say(t,o){o=o||{weekday:'short',day:'numeric',month:'short',year:'numeric'};o.timeZone='UTC';return new Date(t).toLocaleDateString('en-GB',o)}
+function plural(n,w){return n+' '+w+(n===1?'':'s')}
+function r1(n){return Math.round(n*10)/10}
+function isS(){return S.unit==='s'}
+function stlb(kg){var p=r1(kg/LB),s=Math.floor(p/14+1e-9);return [s,r1(p-s*14)]}
+function W(kg){if(!isS())return r1(kg)+' kg';var x=stlb(kg);return x[0]+' st'+(x[1]?' '+x[1]+' lb':'')}
+// The difference between two weights, taken from the rounded values people can see.
+function diff(a,b){return isS()?r1(r1(a/LB)-r1(b/LB)):r1(r1(a)-r1(b))}
+function D(x){x=Math.abs(x);if(!isS())return x+' kg';if(x<14)return x+' lb';var s=Math.floor(x/14+1e-9),p=r1(x-s*14);return s+' st'+(p?' '+p+' lb':'')}
+function sorted(){return S.log.slice().sort(function(x,y){return day(x.d)-day(y.d)})}
+function okKg(k){return typeof k==='number'&&k>=30&&k<=320}
+
+document.querySelectorAll('[data-w]').forEach(function(e){
+  var i=e.dataset.w,n={a:'Starting weight',t:'Target weight',w:'Weight'}[i];
+  function f(u,l,max,step){return '<label class="u'+(u==='kg'?'k':'s')+'"><input id="'+i+u+'" type="number" min="0" max="'+max+'" step="'+step+'" inputmode="'+(u==='st'?'numeric':'decimal')+'" aria-label="'+n+', '+l+'"><span>'+u+'</span></label>'}
+  e.innerHTML=f('st','stones',50,1)+f('lb','pounds',13.9,0.1)+f('kg','kilograms',320,0.1);
+});
+function getW(i){ // null when empty, NaN when it doesn't make sense
+  var a=$(i+'st').value.trim(),b=$(i+'lb').value.trim(),k=$(i+'kg').value.trim(),v;
+  if(isS()){
+    if($(i+'st').validity.badInput||$(i+'lb').validity.badInput)return NaN;
+    if(a===''&&b==='')return null;if(a==='')return NaN;
+    if(+a<0||+a%1||+b<0||+b>=14)return NaN;v=(+a*14+ +b)*LB;
+  }else{if($(i+'kg').validity.badInput)return NaN;if(k==='')return null;v=+k}
+  return okKg(v)?v:NaN;
+}
+function setW(i,kg){var x=kg?stlb(kg):['',''];$(i+'st').value=x[0];$(i+'lb').value=x[1];$(i+'kg').value=kg?r1(kg):''}
+function whyW(i){return isS()?($(i+'lb').value!==''&&+$(i+'lb').value>=14?'There are 14 pounds in a stone, so pounds go up to 13.9.':$(i+'st').value===''?'Enter the stones as well as the pounds.':'Check that weight. Stones should be a whole number, with the rest in pounds.'):'Check that weight. It should be in kilograms.'}
+function getH(){
+  if(isS()){var f=$('hf').value,i=$('hi').value;if(f===''||+f%1||+i<0||+i>=12)return null;var c=(+f*12+ +i)*2.54;return c>=100&&c<=230?c:null}
+  var k=+$('hc').value;return k>=100&&k<=230?k:null;
+}
+function setH(){var c=S.h;if(!c){$('hf').value=$('hi').value=$('hc').value='';return}var i=Math.round(c/2.54*2)/2;$('hf').value=Math.floor(i/12);$('hi').value=i%12;$('hc').value=r1(c)}
+function target(){
+  if(!S.a||!S.goal)return null;
+  var g=S.goal;return g==='p5'?S.a*.95:g==='h'?S.a-7*LB:g==='s1'?S.a-14*LB:S.t;
+}
+// 1 = BMI under 18.5, 2 = would be under 18.5 for someone 1.75 m tall, so ask for a height, 0 = fine
+function low(kg){if(S.h)return kg/Math.pow(S.h/100,2)<18.5?1:0;return kg<18.5*1.75*1.75?2:0}
+
+function store(){try{localStorage.setItem(K,JSON.stringify(S));okSave=true}catch(e){okSave=false}}
+function goodLog(x){return x&&!isNaN(day(x.d))&&okKg(x.k)&&(x.n===undefined||typeof x.n==='string')}
+function read(o){
+  if(!o||typeof o!=='object'||o.v!==1||!Array.isArray(o.log))return false;
+  var n=blankState(),seen={};
+  if(o.unit==='k')n.unit='k';
+  if(!isNaN(day(o.start)))n.start=o.start;
+  if(okKg(o.a))n.a=o.a;if(okKg(o.t))n.t=o.t;
+  if(['p5','h','s1','own'].indexOf(o.goal)>=0)n.goal=o.goal;
+  if(typeof o.h==='number'&&o.h>=100&&o.h<=230)n.h=o.h;
+  n.log=o.log.filter(function(x){if(!goodLog(x)||seen[x.d]||(n.start&&day(x.d)<=day(n.start)))return false;return seen[x.d]=true}).map(function(x){return {d:x.d,k:x.k,n:(x.n||'').slice(0,60)}});
+  if(o.log.length&&!n.log.length)return false;
+  if(!o.log.length&&!n.a&&!n.start)return false;
+  S=n;return true;
+}
+function fill(){
+  if(!S.start||(!S.a&&!S.log.length&&day(S.start)<today()))S.start=iso(today());
+  F.forEach(function(i){$(i).value=S[i]});setW('a',S.a);setW('t',S.t);setH();units();
+}
+function units(){
+  document.querySelectorAll('.us').forEach(function(e){e.classList.toggle('hide',!isS())});
+  document.querySelectorAll('.uk').forEach(function(e){e.classList.toggle('hide',isS())});
+  $('hs').classList.toggle('hide',!isS());$('hk').classList.toggle('hide',isS());
+  $('goal').options[2].text='Lose half a stone'+(isS()?' (7 lb)':' (3.2 kg)');$('goal').options[3].text='Lose 1 stone'+(isS()?' (14 lb)':' (6.4 kg)');
+}
+
+function draw(){
+  var has=!!S.a,L=sorted(),st=day(S.start);
+  $('ownbox').classList.toggle('hide',S.goal!=='own');
+  $('jan').classList.toggle('hide',!(today()<Date.UTC(2027,0,4)&&S.start!=='2027-01-04'&&!L.length));
+  $('none').classList.toggle('hide',has);$('prog').classList.toggle('hide',!has);
+  if(has){
+    var last=L.length?L[L.length-1]:null,now=last?last.k:S.a,ch=diff(S.a,now),T=target(),m=[],care='';
+    var lowNow=low(now),lowT=T?low(T):0,days=last?(day(last.d)-st)/DAY:0;
+    if(T&&T>=S.a)T=null;
+    $('big').textContent=!last?W(S.a):lowNow?W(now):ch>0?D(ch)+' lost':ch<0?D(ch)+' up':'No change';
+    $('bigl').textContent=!last?'starting weight on '+say(st):(lowNow?'on ':'since '+say(st)+', as of ')+say(day(last.d));
+    $('s1').textContent=W(now);
+    if(days>=14&&!lowNow){var a=r1(Math.abs(ch)/(days/7));$('s2').textContent=a?(a+(isS()?' lb ':' kg ')+(ch>0?'down':'up')):'Steady';$('s2l').textContent='average a week'}
+    else{$('s2').textContent='-';$('s2l').textContent=lowNow?'average a week':'average a week, after 2 weeks'}
+    if(lowNow){
+      T=null;m.push(last?'Your latest weigh-in is logged.':'Your starting weight is saved.');
+      care=lowNow===2?'Add your height in step 1 so we can check this weight isn\'t too low for you. If you\'re worried about your weight or eating, talk to a GP. <a href="#help">Where to get help</a>.':'At your height, '+W(now)+' is a BMI under 18.5, which is usually classed as underweight. Losing more weight isn\'t a good idea. Please talk to a GP, who can help. <a href="#help">More places to get help</a>.';
+    }else if(lowT===1){
+      T=null;care='That target would take your BMI under 18.5, which is usually classed as underweight, so we\'ve left it out. Choose a higher one, or talk to a GP about what\'s right for you.';
+    }else if(lowT===2){
+      T=null;care='Add your height in step 1 so we can check this target isn\'t too low for you.';
+    }
+    $('s3').textContent=T?W(T):'-';$('s3l').textContent=T?'first target':'no target set';
+    if(!last&&!lowNow)m.push(st>today()?'All set. Your first weigh-in after the start is due on '+say(st+7*DAY)+'.':'All set. Your next weigh-in is due on '+say(nextDue(L,st))+'.');
+    if(T&&!lowNow){
+      var left=diff(now,T);
+      if(left<=0)m.push('You\'ve reached your first target. Well done. You can stay here, or choose a new target in step 1.');
+      else{
+        var hi=Math.ceil(left/(isS()?1:.5)-1e-9),lo=Math.ceil(left/(isS()?2:1)-1e-9);
+        m.push(D(left)+' to your target. At the NHS guide rate of '+(isS()?'1 to 2 lb':'0.5 to 1 kg')+' a week, that\'s about '+(lo===hi?plural(hi,'week'):lo+' to '+plural(hi,'week'))+'. Slower is fine too.');
+      }
+    }
+    if(T&&!lowNow&&!S.h&&S.goal==='own'&&T<18.5*1.9*1.9)m.push('Add your height in step 1 to check this target isn\'t too low for you.');
+    if(last&&!lowNow&&ch<0)m.push('Weight goes up as well as down, so look at the line over a few weeks and not one reading.');
+    else if(last&&!lowNow&&!T)m.push('Next weigh-in: '+say(nextDue(L,st))+'.');
+    if(last&&lowNow!==1){
+      // Pace over at least the last 3 weeks, or the first 2 if it's more than twice the guide
+      var all=[{d:S.start,k:S.a}].concat(L),base=null;
+      all.forEach(function(x){if(day(last.d)-day(x.d)>=21*DAY)base=x});
+      var max=1.02;if(!base&&days>=14){base=all[0];max=2.04}
+      if(base){var wk=(day(last.d)-day(base.d))/DAY/7,rate=(base.k-now)/wk;
+        if(rate>max)care+=(care?'<br><br>':'')+'Over the last '+Math.round(wk)+' weeks you\'ve lost about '+r1(isS()?rate/LB:rate)+(isS()?' lb':' kg')+' a week. That\'s quicker than the '+(isS()?'1 to 2 lb':'0.5 to 1 kg')+' a week the NHS suggests. If a doctor, clinic or prescriber isn\'t already looking after you, talk to a GP or pharmacist.'}
+    }
+    if(!okSave)m.push('This browser isn\'t saving your tracker. Save a backup before you close the page.');
+    $('msg').textContent=m.join(' ');$('msg').classList.toggle('hide',!m.length);
+    $('care').innerHTML=care;$('care').classList.toggle('hide',!care);
+    paint(T,L);
+  }
+  $('cta').style.display=has&&low(L.length?L[L.length-1].k:S.a)?'none':'';
+  list(L);
+}
+function nextDue(L,st){var from=L.length?day(L[L.length-1].d):st,n=Math.floor((from-st)/DAY/7)+1;return st+n*7*DAY}
+function list(L){
+  $('empty').classList.toggle('hide',L.length>0);
+  var p=S.a;
+  $('list').innerHTML=L.map(function(x){
+    var c=p?diff(p,x.k):0,t=p===null?'':c>0?D(c)+' down':c<0?D(c)+' up':'no change';p=x.k;var d=say(day(x.d),{day:'numeric',month:'short',year:'numeric'});
+    return '<div class="w-in"><div>'+d+'<small>'+(t||'')+(x.n?(t?' · ':'')+esc(x.n):'')+'</small></div><strong>'+W(x.k)+'</strong><div class="ed"><button type="button" data-e="'+x.d+'" aria-label="Edit weigh-in on '+d+'">Edit</button><button type="button" data-x="'+x.d+'" aria-label="Delete weigh-in on '+d+'">Delete</button></div></div>'}).reverse().join('');
+}
+
+// One chart for the screen and for paper. o: w, h, start (kg) or null, target, log, weeks, print
+function chart(o){
+  var P={l:o.start?56:20,r:o.print?14:16,t:16,b:34},w=o.w,h=o.h,N=o.weeks,u=isS()?LB:1,pts=[],fs=o.print?11:12;
+  var X=function(wk){return P.l+wk/N*(w-P.l-P.r)},lo,hi,step;
+  if(o.start){
+    pts=[{d:S.start,k:o.start}].concat(o.log);
+    var v=pts.map(function(x){return x.k/u});if(o.target)v.push(o.target/u);
+    hi=Math.max.apply(0,v);lo=Math.min.apply(0,v);
+    if(!o.target)lo=Math.min(lo,o.start/u-(isS()?7:3));
+    if(o.print&&!o.log.length)hi+=isS()?3:1.5;
+    var steps=isS()?[1,2,7,14,28,56]:[.5,1,2,5,10,20,50],max=o.print?16:7;
+    for(var i=0;i<steps.length;i++){step=steps[i];var a=Math.floor(lo/step-.25)*step,b=Math.ceil(hi/step+.25)*step;if((b-a)/step<=max||i===steps.length-1){lo=a;hi=b;break}}
+  }else{lo=0;hi=14;step=1}
+  var Y=function(q){return P.t+(hi-q)/(hi-lo)*(h-P.t-P.b)};
+  var s='<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" role="img" aria-label="'+(o.log.length?'Line chart of your weight from '+W(o.start)+' to '+W(o.log[o.log.length-1].k)+'. Every weigh-in is listed below.':'Weight chart, ready for your weigh-ins')+'" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="'+fs+'">';
+  for(var q=lo;q<=hi+1e-6;q+=step){
+    s+='<line x1="'+P.l+'" x2="'+(w-P.r)+'" y1="'+Y(q).toFixed(1)+'" y2="'+Y(q).toFixed(1)+'" stroke="'+(o.print?'#d5cfc4':'#e6e0d6')+'"/>';
+    if(o.start)s+='<text x="'+(P.l-8)+'" y="'+(Y(q)+4).toFixed(1)+'" text-anchor="end" fill="#5d6a6e">'+(isS()?Math.floor(q/14+1e-9)+' st'+(Math.round(q%14)?' '+Math.round(q%14):''):r1(q)+' kg')+'</text>';
+  }
+  var every=N<=12?(w<420?2:1):Math.ceil(N/12/(w<420?.5:1));
+  for(var k=0;k<=N;k++){
+    if(o.print&&N<=24)s+='<line x1="'+X(k).toFixed(1)+'" x2="'+X(k).toFixed(1)+'" y1="'+P.t+'" y2="'+(h-P.b)+'" stroke="#e6e0d6"/>';
+    if(k%every===0)s+='<text x="'+X(k).toFixed(1)+'" y="'+(h-P.b+16)+'" text-anchor="middle" fill="#5d6a6e">'+k+'</text>';
+  }
+  s+='<text x="'+((P.l+w-P.r)/2)+'" y="'+(h-3)+'" text-anchor="middle" fill="#5d6a6e">Week</text>';
+  if(o.target&&o.start){var y=Y(o.target/u);s+='<line x1="'+P.l+'" x2="'+(w-P.r)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#1f2a2e" stroke-width="1.5" stroke-dasharray="5 4"/><text x="'+(P.l+6)+'" y="'+(y-6).toFixed(1)+'" fill="#1f2a2e" font-weight="600" stroke="#fff" stroke-width="3" paint-order="stroke">First target '+W(o.target)+'</text>'}
+  var xy=pts.map(function(x){return {x:X((day(x.d)-day(S.start))/DAY/7),y:Y(x.k/u),d:x.d,k:x.k}});
+  if(xy.length>1)s+='<polyline fill="none" stroke="#2f7d6d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="'+xy.map(function(p){return p.x.toFixed(1)+','+p.y.toFixed(1)}).join(' ')+'"/>';
+  if(!o.log.length&&o.print)xy=xy.slice(0,o.blank?0:1);
+  var rad=xy.length>40?0:4;
+  xy.forEach(function(p,i){var e=i===xy.length-1;if(rad||e)s+='<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+(e?5:rad)+'" fill="#2f7d6d" stroke="#fff" stroke-width="2"/>'});
+  if(o.log.length){var e=xy[xy.length-1],end=e.x>w-P.r-70,side=!end&&xy[xy.length-2].y<e.y&&e.y+20>=h-P.b;s+='<text x="'+(end?w-P.r:side?e.x+10:e.x).toFixed(1)+'" y="'+(function(){var pr=xy[xy.length-2],below=pr.y<e.y&&e.y+20<h-P.b;return side?e.y+2:below?e.y+20:Math.max(12,e.y-11)})().toFixed(1)+'" text-anchor="'+(end?'end':side?'start':'middle')+'" fill="#1f2a2e" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">'+W(e.k)+'</text>'}
+  if(!o.print)chartPts=xy;
+  return s+'<g id="'+(o.print?'px':'hov')+'"></g></svg>';
+}
+function weeks(L){var e=L.length?(day(L[L.length-1].d)-day(S.start))/DAY/7:0;return Math.max(12,Math.ceil(e/12-1e-9)*12)}
+function paint(T,L){
+  var c=$('chart'),w=Math.max(260,Math.round(c.clientWidth||680));
+  c.innerHTML=chart({w:w,h:w<480?270:320,start:S.a,target:T,log:L,weeks:weeks(L)})+'<div class="tip hide" id="tip"></div>';
+  c.dataset.w=w;
+}
+$('chart').addEventListener('pointermove',function(e){
+  if(!chartPts.length)return;var b=this.getBoundingClientRect(),x=(e.clientX-b.left)*(+this.dataset.w/b.width),p=chartPts[0];
+  chartPts.forEach(function(q){if(Math.abs(q.x-x)<Math.abs(p.x-x))p=q});
+  var t=$('tip');t.innerHTML='<b>'+W(p.k)+'</b><br>'+say(day(p.d),{day:'numeric',month:'short',year:'numeric'});t.classList.remove('hide');
+  t.style.left=Math.max(0,Math.min(b.width-t.offsetWidth,p.x-t.offsetWidth/2))+'px';t.style.top=(p.y>70?p.y-t.offsetHeight-14:p.y+14)+'px';
+  $('hov').innerHTML='<circle cx="'+p.x+'" cy="'+p.y+'" r="7" fill="none" stroke="#2f7d6d" stroke-width="2"/>';
+});
+$('chart').addEventListener('pointerleave',function(){var t=$('tip');if(t){t.classList.add('hide');$('hov').innerHTML=''}});
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(S.a&&$('chart').clientWidth&&$('chart').clientWidth!==+$('chart').dataset.w)draw()},150)});
+
+function serr(s){$('serr').textContent=s;$('serr').classList.toggle('hide',!s)}
+function same(o,n){return o&&n&&W(o)===W(n)?o:n} // keep the exact weight if what's shown hasn't changed
+function setup(){
+  var a=getW('a'),t=S.goal==='own'?getW('t'):S.t,m='';
+  if(a!==a)m=whyW('a');else S.a=same(S.a,a);
+  if(S.goal==='own'){if(t!==t){m=m||whyW('t');S.t=null}else S.t=same(S.t,t);if(!m&&S.a&&S.t&&S.t>=S.a)m='Your target is the same as or above your starting weight.'}
+  var h=getH(),hid=isS()?['hf','hi']:['hc'];
+  if(h===null&&hid.some(function(i){return $(i).value!==''||$(i).validity.badInput})){S.h=null;m=m||(isS()?'Check your height. Enter feet, then inches from 0 to 11.':'Check your height. It should be in centimetres, such as 168.')}
+  else if(this&&hid.indexOf(this.id)>=0)S.h=h;
+  serr(m);store();draw();
+}
+['ast','alb','akg','tst','tlb','tkg','hf','hi','hc'].forEach(function(i){$(i).addEventListener('change',setup)});
+$('goal').addEventListener('change',function(){S.goal=this.value;setup()});
+$('unit').addEventListener('change',function(){var w=getW('w');S.unit=this.value;setW('a',S.a);setW('t',S.t);setW('w',w||null);setH();units();serr('');err('');store();draw()});
+function setStart(v){
+  var t=day(v),L=sorted();
+  if(isNaN(t)||t<Date.UTC(2015,0,1)||t>today()+366*DAY){serr('Choose a start date within the next year.');$('start').value=S.start;return}
+  if(L.length&&day(L[0].d)<=t){serr('You have a weigh-in on '+say(day(L[0].d))+', so the start date has to be before that.');$('start').value=S.start;return}
+  serr('');if(gone&&gone.d&&day(gone.d)<=t){gone=null;$('undo').classList.add('hide')}S.start=v;$('start').value=v;store();draw();
+}
+$('start').addEventListener('change',function(){setStart(this.value)});
+$('jan').addEventListener('click',function(){setStart('2027-01-04')});
+
+function err(s){$('err').textContent=s;$('err').classList.toggle('hide',!s)}
+function stop(){edit=null;$('logh').textContent='3. Add a weigh-in';$('add').textContent='Add weigh-in';$('cancel').classList.add('hide');setW('w',null);$('n').value='';$('d').value=iso(today());err('')}
+function bad(d,k){
+  var t=day(d),st=day(S.start);
+  if(!S.a)return 'Enter your starting weight in step 1 first.';
+  if(isNaN(t))return 'Choose the date you weighed yourself.';
+  if(t>today())return 'That date is in the future. Add it once you\'ve weighed yourself.';
+  if(t===st)return 'That\'s your start date. To change that weight, edit your starting weight in step 1.';
+  if(t<st)return 'Your tracker starts on '+say(st)+'. Choose a later date, or change the start date in step 1.';
+  if(k===null)return 'Enter your weight.';
+  if(k!==k)return whyW('w');
+  if(S.log.some(function(x){return x.d===d&&x.d!==edit}))return 'You already have a weigh-in for that day. Edit it in the list below.';
+  return '';
+}
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();var d=$('d').value,k=getW('w'),m=bad(d,k);err(m);if(m)return;
+  $('undo').classList.add('hide');gone=null;
+  if(edit){var o=S.log.filter(function(x){return x.d===edit})[0];if(o&&W(o.k)===W(k))k=o.k;S.log=S.log.filter(function(x){return x.d!==edit})}
+  var near=[{d:S.start,k:S.a}].concat(S.log).sort(function(x,y){return Math.abs(day(x.d)-day(d))-Math.abs(day(y.d)-day(d))})[0];
+  S.log.push({d:d,k:k,n:$('n').value.trim()});stop();store();draw();
+  if(Math.abs(near.k-k)>14*LB&&Math.abs(day(near.d)-day(d))<=28*DAY)err('Added. That\'s '+D(diff(near.k,k))+' different from '+say(day(near.d))+', so check it\'s right. You can edit it below.');
+});
+$('cancel').addEventListener('click',stop);
+$('list').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.e){
+    edit=b.dataset.e;var x=S.log.filter(function(y){return y.d===edit})[0];$('d').value=x.d;setW('w',x.k);$('n').value=x.n||'';
+    $('logh').textContent='3. Edit this weigh-in';$('add').textContent='Save changes';$('cancel').classList.remove('hide');err('');$('logcard').scrollIntoView();$('d').focus({preventScroll:true});
+  }else{
+    gone=S.log.filter(function(y){return y.d===b.dataset.x})[0];S.log=S.log.filter(function(y){return y.d!==b.dataset.x});stop();store();draw();undoMsg('Deleted '+say(day(b.dataset.x))+'.');
+  }
+});
+function keep(){gone=JSON.stringify(S)}
+function undoMsg(s){$('undot').textContent=s;$('undo').classList.remove('hide')}
+$('undob').addEventListener('click',function(){
+  if(gone&&gone.d){S.log.push(gone);gone=null;$('undo').classList.add('hide');store();draw();return}
+  if(gone)S=JSON.parse(gone);gone=null;$('undo').classList.add('hide');$('bmsg').textContent='';fill();stop();serr('');store();draw()});
+function file(name,type,text){var a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type:type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000)}
+$('csv').addEventListener('click',function(){
+  if(!S.a){$('bmsg').textContent='Enter your starting weight first.';return}
+  var q=function(s){s=String(s);if(/^[=+\-@\t]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  var R=['"Date","Stones","Pounds","Kg","Change since start ('+(isS()?'lb':'kg')+')","Note"'];
+  [{d:S.start,k:S.a,n:'Start'}].concat(sorted()).forEach(function(x){var s=stlb(x.k);R.push([q(say(day(x.d),{day:'2-digit',month:'2-digit',year:'numeric'})),s[0],s[1],r1(x.k),diff(x.k,S.a),q(x.n||'')].join(','))});
+  file('weight-tracker.csv','text/csv;charset=utf-8','\ufeff'+R.join('\r\n')+'\r\n');
+});
+$('save').addEventListener('click',function(){file('weight-tracker-backup-'+iso(today())+'.json','application/json',JSON.stringify(S));$('bmsg').textContent='Backup saved to your downloads.'});
+$('load').addEventListener('click',function(){$('file').click()});
+$('file').addEventListener('change',function(){
+  var f=this.files[0],me=this;if(!f)return;var r=new FileReader();
+  r.onload=function(){
+    var old=JSON.stringify(S),ok=false;try{ok=read(JSON.parse(r.result))}catch(e){}
+    if(!ok)$('bmsg').textContent='That isn\'t a backup from this tracker. Nothing has changed.';
+    else{fill();stop();serr('');store();draw();gone=old;undoMsg('Backup restored.');$('bmsg').textContent='Restored '+plural(S.log.length,'weigh-in')+'.'}
+    me.value='';
+  };r.readAsText(f);
+});
+$('wipe').addEventListener('click',function(){keep();S=blankState();fill();stop();serr('');try{localStorage.removeItem(K)}catch(e){}draw();undoMsg('Everything cleared.');$('bmsg').textContent='Everything cleared. Press Undo to get it back.'});
+
+function box(l,v){return '<div><span>'+l+'</span>'+(v||'')+'</div>'}
+function page(top,rows,n,N){
+  return '<div class="sheet">'+top+'<table><colgroup><col style="width:8%"><col style="width:18%"><col style="width:16%"><col style="width:15%"><col style="width:18%"><col style="width:25%"></colgroup><thead><tr><th>Week</th><th>Date</th><th>Weight</th><th>Change</th><th>Total</th><th>How it went</th></tr></thead><tbody>'+rows.join('')+'</tbody></table><div class="foot"><span>calmplanstudio.github.io/calm-tools</span><span>A tracking tool, not medical advice.'+(N>1?' Page '+n+' of '+N:'')+'</span></div></div>';
+}
+function row(a){return '<tr>'+a.map(function(x,i){return '<td'+(i===5&&x.length>24?' class="lg"':'')+'>'+x+'</td>'}).join('')+'</tr>'}
+function go(h){$('print').innerHTML=h;window.print()}
+var H='<h2>12-week weight tracker</h2>';
+$('blank').addEventListener('click',function(){
+  var r=[];for(var i=0;i<13;i++)r.push(row([i?String(i):'Start','','','','','']));
+  go(page(H+'<p class="sub">Weigh in once a week, on the same scales at the same time of day.</p><div class="boxes">'+box('Start date')+box('Starting weight')+box('First target')+box('My why')+'</div>'+chart({w:680,h:370,start:null,log:[],weeks:12,print:1,blank:1}).replace('</svg>','<text x="24" y="12" fill="#5d6a6e" font-size="10">Write your weights up the side, one line per pound or half kilo</text></svg>'),r,1,1));
+});
+$('dated').addEventListener('click',function(){
+  var r=[],st=day(S.start);for(var i=0;i<13;i++)r.push(row([i?String(i):'Start',say(st+i*7*DAY,{weekday:'short',day:'numeric',month:'short',year:'2-digit'}),'','','','']));
+  go(page(H+'<p class="sub">'+say(st,{day:'numeric',month:'long',year:'numeric'})+' to '+say(st+84*DAY,{day:'numeric',month:'long',year:'numeric'})+'</p><div class="boxes">'+box('Starting weight')+box('First target')+box('Reward')+box('My why')+'</div>'+chart({w:680,h:370,start:null,log:[],weeks:12,print:1,blank:1}).replace('</svg>','<text x="24" y="12" fill="#5d6a6e" font-size="10">Write your weights up the side, one line per pound or half kilo</text></svg>'),r,1,1));
+});
+$('pr').addEventListener('click',function(){
+  var L=sorted(),st=day(S.start),N=weeks(L),by={},T=target(),last=L.length?L[L.length-1]:null,now=last?last.k:S.a;
+  if(T&&(T>=S.a||low(T)||low(now)))T=null;
+  L.forEach(function(x){by[Math.max(1,Math.round((day(x.d)-st)/DAY/7))]=x});
+  var fmt={weekday:'short',day:'numeric',month:'short',year:'2-digit'},pg=[],p=S.a,rows=[row(['Start',say(st,fmt),W(S.a),'','',''])];
+  var sg=function(c){return c>0?D(c)+' down':c<0?D(c)+' up':'Same'};
+  for(var i=1;i<=N;i++){var x=by[i];if(x){rows.push(row([String(i),say(day(x.d),fmt),W(x.k),sg(diff(p,x.k)),sg(diff(S.a,x.k)),esc(x.n||'')]));p=x.k}else rows.push(row([String(i),say(st+i*7*DAY,fmt),'','','','']))}
+  pg.push(rows.splice(0,13));while(rows.length)pg.push(rows.splice(0,24));
+  var c=diff(S.a,now),top=(N>12?'<h2>My weight tracker</h2>':H)+'<p class="sub">'+say(st,{day:'numeric',month:'long',year:'numeric'})+' to '+say(st+N*7*DAY,{day:'numeric',month:'long',year:'numeric'})+(L.length>Object.keys(by).length?'. The table shows the last weigh-in each week.':'')+'</p><div class="boxes">'+box('Starting weight',W(S.a))+box('First target',T?W(T):'')+box('Latest weight',last?W(now):'')+box('Change so far',last&&!low(now)?sg(c):'')+'</div>'+chart({w:680,h:370,start:S.a,target:T,log:L,weeks:N,print:1});
+  go(pg.map(function(r,i){return page(i?'<h2>My weight tracker</h2><p class="sub">Weeks '+(13+(i-1)*24)+' to '+(12+(i-1)*24+r.length)+'</p>':top,r,i+1,pg.length)}).join(''));
+});
+window.addEventListener('storage',function(e){if(e.key!==K)return;try{if(e.newValue?read(JSON.parse(e.newValue)):(S=blankState())){fill();stop();draw()}}catch(x){}});
+$('start').max=iso(today()+366*DAY);$('d').max=iso(today());
+try{var o=localStorage.getItem(K);if(o)read(JSON.parse(o))}catch(e){}
+fill();stop();draw();
+})();
+</script>
+</body>
+</html>
