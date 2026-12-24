@@ -59,3 +59,4 @@ footer{margin-top:40px;color:var(--soft);font-size:13px}
 .grid.shop{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .jump{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 0}
 @media (max-width:560px){.grid.shop .card{padding:12px}.grid.shop .card h2{font-size:16px}.grid.shop .card p{font-size:14px}.grid.shop .btn{padding:9px 12px}}
+[hidden]{display:none!important}
