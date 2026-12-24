@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Sixth Rope: a game about ringing together</title>
+<meta name="description" content="Six bells, five ringers and one empty rope. A short rhythm story about English bell ringing. Play free in your browser.">
+<style>
+:root{--ink:#3a2622;--red:#6d2f2b;--paper:#fbf4e2;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#10163a;font-family:var(--serif);color:var(--ink);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+[hidden]{display:none!important}
+canvas#view{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.page{position:fixed;inset:0;display:flex;padding:max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom))}
+button{font:600 18px/1.2 var(--serif);color:var(--paper);background:var(--red);border:0;border-radius:10px;padding:13px 22px;cursor:pointer;min-height:46px}
+button:hover{background:#843a35}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+button.quiet{background:#efe2c4;color:var(--ink)}button.quiet:hover{background:#e5d3ab}
+.panel{margin:auto;background:var(--paper);border-radius:14px;padding:26px 28px;width:min(520px,100%);max-height:100%;overflow:auto;box-shadow:0 14px 50px rgba(8,10,35,.45)}
+.panel h2{margin:0 0 14px;font-size:30px;color:var(--red)}.panel p{line-height:1.5;margin:0 0 14px;font-size:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+#title{align-items:center;padding-left:max(24px,6vw);pointer-events:none}#title>div{max-width:min(440px,42vw);color:#fff7e6;pointer-events:auto}
+#title h1{font-size:clamp(44px,6.6vw,92px);line-height:.95;margin:0 0 18px;text-shadow:0 3px 24px rgba(5,8,35,.8);letter-spacing:-.01em}
+#title p{font-size:clamp(17px,1.6vw,22px);line-height:1.45;margin:0 0 22px;text-shadow:0 1px 12px #0a1230,0 1px 3px #0a1230}
+#title .row{max-width:380px}#title .note{font-size:16px;margin:-10px 0 18px;opacity:.92}
+#start{font-size:22px;padding:16px 30px;background:#ffd27a;color:#33210c;width:100%}#start:hover{background:#ffe0a0}
+#title .quiet{flex:1 1 auto}
+#card{align-items:center;justify-content:center;text-align:center;background:rgba(10,12,30,.5);color:#fff7e6;cursor:pointer;animation:fade .5s}
+#month{font-style:italic;font-size:clamp(20px,3vw,28px);margin:0}#chname{font-size:clamp(38px,7vw,76px);margin:6px 0 0;line-height:1.05}
+#talk{align-items:flex-end;justify-content:center;cursor:pointer}
+#talk .bubble{background:var(--paper);border-radius:14px;padding:20px 24px 16px;width:min(680px,100%);box-shadow:0 14px 50px rgba(8,10,35,.45);margin-bottom:2vh}
+#who,#rwho{font-weight:700;color:var(--red);font-size:18px;margin:0 0 4px}#line{font-size:clamp(19px,2.3vw,24px);line-height:1.4;margin:0 0 12px;min-height:2.8em;animation:fade .45s}
+#talk .row{justify-content:space-between;align-items:center}
+#rpct{font-size:58px;font-weight:700;color:var(--red);line-height:1}#rdetail{margin-top:6px}#rline{font-size:21px}
+#chlist{display:grid;gap:8px;margin-bottom:16px}#chlist button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:left}#chlist span{font-weight:400;font-style:italic;font-size:16px;opacity:.9}
+label{display:block;margin:0 0 16px;font-size:17px}label.tick{display:flex;gap:10px;align-items:flex-start;line-height:1.35}label.tick input{width:22px;height:22px;flex:none;accent-color:var(--red)}
+input[type=range],select{width:100%;margin-top:6px;accent-color:var(--red)}select{font:17px var(--serif);padding:10px;border:2px solid #cdb98e;border-radius:8px;background:#fff;color:var(--ink)}
+#pause{position:fixed;left:14px;top:14px;padding:0;width:46px;height:46px;background:rgba(40,24,28,.72);z-index:3}#pause i{display:inline-block;width:5px;height:17px;background:#fff;margin:0 3px;border-radius:2px;vertical-align:middle}
+#hint{position:fixed;left:0;bottom:max(8px,env(safe-area-inset-bottom));margin:0 0 0 14px;padding:6px 12px;border-radius:8px;background:rgba(20,14,30,.66);color:#fff7e6;font-size:15px;pointer-events:none;max-width:calc(100vw - 28px)}
+#keep{display:block;width:auto;height:auto;max-width:100%;max-height:56vh;margin:0 auto 14px;border-radius:6px;box-shadow:0 3px 14px rgba(60,40,20,.3)}#end .panel{width:min(620px,100%);text-align:center}#end .row{justify-content:center}
+@media (min-aspect-ratio:21/20){#talk{justify-content:flex-end;padding-right:3vw}#talk .bubble{width:min(560px,48vw);margin-bottom:9vh}#result .panel{margin-right:3vw;width:min(480px,48vw)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (max-aspect-ratio:21/20){#title{align-items:flex-start;justify-content:center;padding:4vh 24px;text-align:center}#title>div{max-width:440px}#title h1{font-size:clamp(42px,13vw,72px);margin-bottom:10px}#title .row{margin:auto}#title p{margin-bottom:14px}#hint{top:14px;bottom:auto;left:70px;margin:0;font-size:14px}#talk .bubble{margin-bottom:6vh}}
+@media (max-height:480px){.panel{padding:16px 20px}.panel h2{font-size:23px;margin-bottom:8px}.panel p,label{font-size:15px;margin-bottom:9px}button{padding:9px 16px;min-height:40px;font-size:16px}#title h1{font-size:44px;margin-bottom:8px}#title p{font-size:15px;margin-bottom:10px}#title .note{font-size:13px;margin:-4px 0 10px}#start{font-size:18px;padding:11px}#rpct{font-size:38px}#keep{max-height:46vh}#hint{font-size:12px}#line{font-size:17px;margin-bottom:6px}#talk .bubble{padding:12px 18px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="A church tower cut open to show six bells and the people ringing them"></canvas>
+<button id="pause" aria-label="Pause" hidden><i></i><i></i></button>
+<p id="hint" hidden></p>
+<section class="page" id="title"><div><h1>The Sixth Rope</h1><p>Six bells, five ringers and one empty rope. Learn to ring with your neighbours, one year in a village tower.</p><p class="note">Best with sound on. About ten minutes.</p><div class="row"><button id="start" data-first>Take hold</button><button id="chapters" class="quiet">Chapters</button><button id="practice" class="quiet">Practice night</button><button id="settings" class="quiet">Settings</button></div></div></section>
+<section class="page" id="card" hidden><div><p id="month"></p><h2 id="chname"></h2></div></section>
+<section class="page" id="talk" hidden><div class="bubble"><p id="who"></p><p id="line" aria-live="polite"></p><div class="row"><button data-first>Next</button><button id="skip" class="quiet">Skip to the ringing</button></div></div></section>
+<section class="page" id="result" hidden><div class="panel"><h2 id="rtitle"></h2><p id="rwho"></p><p id="rline"></p><div id="rscore"><div id="rpct"></div><p id="rdetail"></p></div><div class="row"><button id="next" data-first>Next chapter</button><button id="again" class="quiet">Ring it again</button><button class="quiet" data-home>Title</button></div></div></section>
+<section class="page" id="paused" hidden><div class="panel"><h2>Bells up</h2><p>Paused. The bells will wait on the balance until you’re ready.</p><div class="row"><button id="resume" data-first>Carry on</button><button id="restart" class="quiet">Start again</button><button id="psettings" class="quiet">Settings</button><button class="quiet" data-home>Title</button></div></div></section>
+<section class="page" id="chapterspage" hidden><div class="panel"><h2>Chapters</h2><div id="chlist"></div><button class="quiet" data-home>Back</button></div></section>
+<section class="page" id="practicepage" hidden><div class="panel"><h2>Practice night</h2><label>What shall we ring?<select id="pmethod"><option value="rounds">Rounds</option><option value="hunt">Plain Hunt</option><option value="doubles">Plain Bob Doubles</option><option value="minor">Plain Bob Minor</option></select></label><label>Which bell are you?<select id="pbell"><option value="1">1, the treble</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6, the tenor</option></select></label><label>Speed<select id="pspeed"><option value="0.4">Slow</option><option value="0.32" selected>Steady</option><option value="0.26">Quick</option><option value="0.21">Flying</option></select></label><label class="tick"><input type="checkbox" id="ptwo">Both hands: ring the next bell as well</label><div class="row"><button id="pstart" data-first>Look to!</button><button class="quiet" data-home>Back</button></div></div></section>
+<section class="page" id="settingspage" hidden><div class="panel"><h2>Settings</h2><label>Volume<input type="range" id="volume" min="0" max="1" step="0.05"></label><label>Timing nudge: <span id="offsetv"></span><input type="range" id="offset" min="-150" max="150" step="5"></label><p>If you keep hearing “late” when you feel on time, as can happen with wireless headphones, move this to the right.</p><label class="tick"><input type="checkbox" id="gentle">Gentle timing: more room for early and late strikes</label><label class="tick"><input type="checkbox" id="onebutton">One button: any press rings whichever of your ropes is due</label><button id="sback" data-first>Done</button></div></section>
+<section class="page" id="end" hidden><div class="panel"><canvas id="keep" width="1000" height="1360" aria-label="The line you rang, blue for you and gold for Nell"></canvas><div class="row"><button id="save" data-first>Save your line</button><button class="quiet" data-home>Title</button></div></div></section>
+<script>
+'use strict';
+/* ---------- Change ringing: rows, place notation, methods ---------- */
+const Ring = (() => {
+  const rounds = n => Array.from({ length: n }, (_, i) => i + 1);
+  // One change. `places` lists the positions that stay put; every other neighbouring pair swaps.
+  function change(row, places) {
+    const r = row.slice();
+    for (let i = 0; i < r.length;) {
+      if (places.includes(i + 1) || i === r.length - 1) { i++; continue; }
+      [r[i], r[i + 1]] = [r[i + 1], r[i]];
+      i += 2;
+    }
+    return r;
+  }
+  const X = [];
+  function course(start, notation, leads) {
+    const rows = [];
+    let r = start;
+    for (let l = 0; l < leads; l++) for (const pn of notation) { r = change(r, pn); rows.push(r); }
+    return rows;
+  }
+  const METHODS = {
+    hunt: { name: 'Plain Hunt', notation: [X, [1, 6]], leads: 6 },
+    minor: { name: 'Plain Bob Minor', notation: [X, [1, 6], X, [1, 6], X, [1, 6], X, [1, 6], X, [1, 6], X, [1, 2]], leads: 5 },
+    // Five bells change and the tenor covers in sixth place.
+    doubles: { name: 'Plain Bob Doubles', notation: [[5, 6], [1, 6], [5, 6], [1, 6], [5, 6], [1, 6], [5, 6], [1, 6], [5, 6], [1, 2, 5, 6]], leads: 4 }
+  };
+  const method = key => course(rounds(6), METHODS[key].notation, METHODS[key].leads);
+  const times = (row, n) => Array.from({ length: n }, () => row.slice());
+  // Call changes: one neighbouring swap at a time, each row held for `hold` rows.
+  function callTo(from, to, hold) {
+    const rows = [], calls = [];
+    let r = from.slice();
+    for (let i = 0; i < to.length; i++) {
+      let j = r.indexOf(to[i]);
+      while (j > i) {
+        calls.push({ at: rows.length, text: `${r[j - 1]} to ${r[j]}` });
+        [r[j - 1], r[j]] = [r[j], r[j - 1]];
+        for (let h = 0; h < hold; h++) rows.push(r.slice());
+        j--;
+      }
+    }
+    return { rows, calls };
+  }
+  return { rounds, change, course, method, METHODS, times, callTo };
+})();
+if (typeof module !== 'undefined') module.exports = Ring;
+</script>
+<script>
+'use strict';
+/* ---------- Sound: every bell, chord and gust of wind is synthesised here ---------- */
+const Sound = (() => {
+  let ctx, master, dry, wet, padBus, ambBus, bellBufs = [], muffledBufs = [], noiseBuf, ambNodes = [], volume = 0.9;
+  // Tenor D up to B: the six notes of a ring of six, treble first.
+  const FREQ = [493.88, 440, 392, 369.99, 329.63, 293.66];
+  // Partials of a true-harmonic English bell: ratio to the strike note, loudness, decay in seconds.
+  const PARTIALS = [[0.5, 0.42, 5.2], [1, 0.62, 2.9], [1.189, 0.5, 2.3], [1.498, 0.2, 1.4], [2, 0.8, 1.5], [2.52, 0.24, 0.8],
+    [2.67, 0.2, 0.7], [3.01, 0.36, 0.62], [4.16, 0.22, 0.36], [5.42, 0.13, 0.2], [6.79, 0.07, 0.12]];
+
+  function renderBell(f, muffled) {
+    const sr = ctx.sampleRate, len = Math.floor(sr * (muffled ? 2.2 : 4.6)), buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+    const size = Math.pow(293.66 / f, 0.5);
+    PARTIALS.forEach(([ratio, amp, decay], k) => {
+      if (muffled) { amp *= ratio > 2.2 ? 0.05 : ratio > 1.6 ? 0.18 : 0.62; decay *= 0.5; }
+      const beat = 1 + 0.0009 * ((k * 7) % 5 - 2);
+      [1, beat].forEach((detune, pair) => {
+        const w = 2 * Math.PI * f * ratio * detune / sr, dec = Math.exp(-1 / (sr * decay * size / 2.2)), g = amp * (pair ? 0.4 : 0.6);
+        // Rotating phasor: far cheaper than calling Math.sin for every sample.
+        const c = 2 * Math.cos(w); let y1 = 0, y0 = Math.sin(w), e = g;
+        for (let i = 0; i < len; i++) { d[i] += y1 * e; const y = c * y0 - y1; y1 = y0; y0 = y; e *= dec; }
+      });
+    });
+    let lp = 0;
+    const clap = Math.floor(sr * 0.02);
+    for (let i = 0; i < clap; i++) { lp += ((Math.random() * 2 - 1) - lp) * (muffled ? 0.08 : 0.5); d[i] += lp * (muffled ? 0.5 : 0.3) * Math.pow(1 - i / clap, 2); }
+    const att = Math.floor(sr * (muffled ? 0.006 : 0.0015)), rel = Math.floor(sr * 0.4);
+    for (let i = 0; i < att; i++) d[i] *= i / att;
+    for (let i = 0; i < rel; i++) d[len - 1 - i] *= i / rel;
+    return buf;
+  }
+
+  function init() {
+    if (ctx) return ctx;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch { /* older Safari */ }
+    ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -10; limiter.ratio.value = 8; limiter.attack.value = 0.004; limiter.release.value = 0.2;
+    master = ctx.createGain(); master.gain.value = volume;
+    master.connect(limiter).connect(ctx.destination);
+    dry = ctx.createGain(); dry.connect(master);
+    const sr = ctx.sampleRate, ir = ctx.createBuffer(2, Math.floor(sr * 2.8), sr);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = ir.getChannelData(ch); let lp = 0;
+      for (let i = 0; i < d.length; i++) { const t = i / d.length; lp += ((Math.random() * 2 - 1) - lp) * (0.5 - 0.42 * t); d[i] = lp * Math.pow(1 - t, 2.6); }
+    }
+    const conv = ctx.createConvolver(); conv.buffer = ir;
+    wet = ctx.createGain(); wet.gain.value = 0.34; wet.connect(conv).connect(master);
+    padBus = ctx.createGain(); padBus.gain.value = 0; padBus.connect(master); padBus.connect(wet);
+    ambBus = ctx.createGain(); ambBus.gain.value = 1; ambBus.connect(master);
+    noiseBuf = ctx.createBuffer(1, sr * 4, sr);
+    const n = noiseBuf.getChannelData(0); let b = 0;
+    for (let i = 0; i < n.length; i++) { b = (b + 0.02 * (Math.random() * 2 - 1)) / 1.02; n[i] = b * 3.2; }
+    bellBufs = FREQ.map(f => renderBell(f, false));
+    muffledBufs = FREQ.map(f => renderBell(f, true));
+    return ctx;
+  }
+
+  function bell(num, when, { gain = 1, muffled = false } = {}) {
+    if (!ctx) return;
+    const s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = (muffled ? muffledBufs : bellBufs)[num - 1];
+    g.gain.value = gain * (muffled ? 0.25 : 0.19);
+    let out = g;
+    if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = (num - 3.5) * 0.16; g.connect(p); out = p; }
+    s.connect(g); out.connect(dry); out.connect(wet);
+    s.start(Math.max(when, ctx.currentTime));
+  }
+
+  // Soft strings: one chord, held for `dur` seconds.
+  function chord(midis, when, dur, level) {
+    if (!ctx || level <= 0) return;
+    when = Math.max(when, ctx.currentTime);
+    midis.forEach((m, i) => {
+      const f = 440 * Math.pow(2, (m - 69) / 12), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 480 + 900 * level; lp.Q.value = 0.3;
+      const a = Math.min(1.1, dur * 0.4), peak = 0.042 * level * (i === 0 ? 1.3 : 1);
+      g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(peak, when + a);
+      g.gain.setValueAtTime(peak, when + dur - 0.05); g.gain.linearRampToValueAtTime(0.0001, when + dur + 1.2);
+      [-5, 4].forEach(cents => {
+        const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = cents;
+        o.connect(lp); o.start(when); o.stop(when + dur + 1.3);
+      });
+      lp.connect(g).connect(padBus);
+    });
+  }
+
+  // A single bowed note for the tune above the bells.
+  function bow(m, when, dur, level) {
+    if (!ctx || level <= 0) return;
+    when = Math.max(when, ctx.currentTime);
+    const f = 440 * Math.pow(2, (m - 69) / 12), o = ctx.createOscillator(), o2 = ctx.createOscillator(), v = ctx.createOscillator(), vg = ctx.createGain(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+    o.type = 'sawtooth'; o2.type = 'triangle'; o.frequency.value = o2.frequency.value = f; v.frequency.value = 5.1;
+    vg.gain.setValueAtTime(0, when); vg.gain.linearRampToValueAtTime(f * 0.005, when + dur * 0.6);
+    v.connect(vg); vg.connect(o.frequency); vg.connect(o2.frequency);
+    lp.type = 'lowpass'; lp.frequency.value = 1300;
+    g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(0.055 * level, when + 0.22);
+    g.gain.setValueAtTime(0.055 * level, when + dur * 0.8); g.gain.linearRampToValueAtTime(0.0001, when + dur + 0.35);
+    o.connect(lp); o2.connect(lp); lp.connect(g).connect(padBus);
+    [o, o2, v].forEach(x => { x.start(when); x.stop(when + dur + 0.4); });
+  }
+
+  function pad(level, t = 1.5) { if (ctx) padBus.gain.setTargetAtTime(level, ctx.currentTime, t / 3); }
+
+  function noise({ type = 'lowpass', freq = 400, q = 0.5, gain = 0.1, lfo = 0, depth = 0 }) {
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noiseBuf; s.loop = true; f.type = type; f.frequency.value = freq; f.Q.value = q;
+    g.gain.setValueAtTime(0, ctx.currentTime); g.gain.linearRampToValueAtTime(gain, ctx.currentTime + 2);
+    s.connect(f).connect(g).connect(ambBus); s.start(); ambNodes.push({ g, stop: [s] });
+    if (lfo) { const o = ctx.createOscillator(), og = ctx.createGain(); o.frequency.value = lfo; og.gain.value = depth; o.connect(og).connect(f.frequency); o.start(); ambNodes[ambNodes.length - 1].stop.push(o); }
+  }
+  function chirp(kind) {
+    const t = ctx.currentTime + 0.02, base = kind === 'cricket' ? 4100 : 2300 + Math.random() * 1500, n = kind === 'cricket' ? 3 : 2 + Math.floor(Math.random() * 4);
+    for (let i = 0; i < n; i++) {
+      const o = ctx.createOscillator(), g = ctx.createGain(), s = t + i * (kind === 'cricket' ? 0.045 : 0.13), len = kind === 'cricket' ? 0.03 : 0.09;
+      o.frequency.setValueAtTime(base * (1 + 0.1 * Math.random()), s); if (kind === 'bird') o.frequency.exponentialRampToValueAtTime(base * (0.8 + Math.random() * 0.5), s + len);
+      g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(kind === 'cricket' ? 0.008 : 0.016, s + len * 0.3); g.gain.linearRampToValueAtTime(0, s + len);
+      o.connect(g); g.connect(ambBus); g.connect(wet); o.start(s); o.stop(s + len + 0.02);
+    }
+  }
+  let chirpTimer;
+  function ambience(kind) {
+    if (!ctx) return;
+    clearInterval(chirpTimer);
+    ambNodes.forEach(({ g, stop }) => { g.gain.setTargetAtTime(0, ctx.currentTime, 0.4); stop.forEach(s => s.stop(ctx.currentTime + 2)); });
+    ambNodes = [];
+    if (kind === 'spring' || kind === 'summer') { noise({ freq: 500, gain: 0.035, lfo: 0.09, depth: 160 }); chirpTimer = setInterval(() => ctx.state === 'running' && Math.random() < 0.55 && chirp('bird'), 1700); }
+    if (kind === 'harvest') { noise({ freq: 380, gain: 0.035, lfo: 0.07, depth: 120 }); chirpTimer = setInterval(() => ctx.state === 'running' && chirp('cricket'), 900); }
+    if (kind === 'november') { noise({ type: 'bandpass', freq: 420, q: 0.8, gain: 0.16, lfo: 0.11, depth: 170 }); noise({ type: 'highpass', freq: 2600, gain: 0.1 }); }
+    if (kind === 'winter') noise({ type: 'bandpass', freq: 520, q: 1.1, gain: 0.1, lfo: 0.08, depth: 240 });
+  }
+  function thud(when) {
+    if (!ctx) return;
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = when || ctx.currentTime;
+    o.frequency.setValueAtTime(120, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.09);
+    g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    o.connect(g).connect(dry); o.start(t); o.stop(t + 0.14);
+  }
+  return {
+    init, bell, chord, bow, pad, ambience, thud,
+    get ctx() { return ctx; },
+    now: () => ctx ? ctx.currentTime : 0,
+    latency: () => ctx ? Math.min(0.25, ctx.outputLatency || ctx.baseLatency || 0) : 0,
+    setVolume(v) { volume = v; if (ctx) master.gain.setTargetAtTime(v, ctx.currentTime, 0.02); },
+    suspend: () => ctx && ctx.suspend(), resume: () => ctx && ctx.resume()
+  };
+})();
+</script>
+<script>
+'use strict';
+/* ---------- Chapters: words, light, and which rows are rung ---------- */
+const YOU = 5, NELL = 6;
+const D = 50; // D3
+const CHORDS = {
+  bright: [[D, 57, 66, 69], [47, 54, 62, 69], [43, 55, 62, 71], [45, 57, 64, 69]],
+  gold: [[47, 54, 62, 66], [43, 55, 62, 67], [D, 57, 62, 66], [45, 57, 64, 69]],
+  grey: [[47, 54, 59, 66], [43, 55, 59, 62], [40, 55, 59, 64], [42, 54, 61, 66]],
+  midnight: [[43, 55, 62, 71], [45, 57, 64, 69], [47, 54, 62, 69], [D, 57, 66, 69]]
+};
+const CHAPTERS = [
+  {
+    id: 'ropes', month: 'March', title: 'Learning the ropes', theme: 'spring', gap: 0.36, chords: CHORDS.bright,
+    intro: [
+      ['Nell', 'So you’re the one who answered the notice. Six bells, five ringers. We’ve had an empty rope since Arthur’s knees went.'],
+      ['Nell', 'That one’s yours. Take hold here. Not too tight. The bell does the work. You only tell it when.'],
+      ['Nell', 'You’re number five. Listen for the four, then ring. I’m the six, so I’ll be right behind you.']
+    ],
+    build() {
+      const a = Ring.times(Ring.rounds(6), 6), c = Ring.callTo(Ring.rounds(6), [1, 2, 3, 5, 4, 6], 6), back = Ring.callTo([1, 2, 3, 5, 4, 6], Ring.rounds(6), 4);
+      return { rows: [...a, ...c.rows, ...back.rows], calls: [{ at: 0, text: 'Look to!' }, { at: 6, text: 'You’re in front of Joan now: ring after the 3' }, { at: 12, text: 'And back to your own place' }] };
+    },
+    outro: ['Nell', 'There. That’s the whole village hearing you.']
+  },
+  {
+    id: 'wedding', month: 'June', title: 'The twinkly one', theme: 'summer', gap: 0.32, chords: CHORDS.bright,
+    intro: [
+      ['Nell', 'Wedding at two. The bride’s asked for “the twinkly one”. She means Queens.'],
+      ['Nell', 'When Joan makes a call, two bells swap places. Follow your line. The blue one’s you. The gold one’s me.']
+    ],
+    build() {
+      const r = Ring.rounds(6), q = [1, 3, 5, 2, 4, 6], t = [1, 4, 2, 5, 3, 6], rows = Ring.times(r, 4), calls = [{ at: 0, text: 'Look to!' }];
+      const add = (c, name) => { c.calls.forEach(k => calls.push({ at: rows.length + k.at, text: k.text })); rows.push(...c.rows); if (name) { calls.push({ at: rows.length, text: name }); rows.push(...Ring.times(rows[rows.length - 1], 4)); } };
+      add(Ring.callTo(r, q, 2), 'That’s Queens!');
+      add(Ring.callTo(q, t, 2), 'And Tittums, for the groom');
+      add(Ring.callTo(t, r, 2)); calls.push({ at: rows.length, text: 'Rounds' }); rows.push(...Ring.times(r, 2));
+      return { rows, calls };
+    },
+    outro: ['The bride', 'It was the twinkly one! Thank you!']
+  },
+  {
+    id: 'harvest', month: 'August', title: 'Plain hunt', theme: 'harvest', gap: 0.305, chords: CHORDS.gold,
+    intro: [
+      ['Nell', 'No more calls. In plain hunt everybody moves, every time, and nobody stops.'],
+      ['Nell', 'Going out to the back, hold up a little. Coming down to the front, pull in quicker.'],
+      ['Nell', 'You and I cross twice each time round. I always like that bit.']
+    ],
+    build() {
+      const r = Ring.rounds(6), h = Ring.method('hunt');
+      return { rows: [...Ring.times(r, 4), ...h, ...h, ...Ring.times(r, 2)], calls: [{ at: 0, text: 'Look to! Treble’s going… she’s gone' }, { at: 4, text: 'Go, plain hunt!' }, { at: 28, text: 'That’s all' }] };
+    },
+    outro: ['Nell', 'Did you feel it lock in? Forty years, and I still go home humming.']
+  },
+  {
+    id: 'open', month: 'November', title: 'An open place', theme: 'november', gap: 0.38, chords: CHORDS.grey, silent: NELL, muffled: true, byEar: 18,
+    intro: [
+      ['', 'Nell’s rope is tied up with green ribbon.'],
+      ['Joan', 'There’s leather on one side of each clapper. Every second row is only an echo. It’s how we say goodbye.'],
+      ['Joan', 'The next village offered us a sixth. Nobody wanted one. We’ll leave her place open.'],
+      ['Joan', 'Ring your own, and keep the gap.']
+    ],
+    build() {
+      const r = Ring.rounds(6);
+      return { rows: [...Ring.times(r, 4), ...Ring.method('hunt'), ...Ring.times(r, 8)], calls: [{ at: 0, text: 'Look to' }, { at: 4, text: 'Go, plain hunt' }, { at: 16, text: 'That’s all' }, { at: 18, text: 'By ear now. Keep her place' }] };
+    },
+    outro: ['Joan', 'Nobody say anything until the hum has gone.']
+  },
+  {
+    id: 'midnight', month: 'New Year’s Eve', title: 'Both hands', theme: 'winter', gap: 0.3, chords: CHORDS.midnight, silent: NELL, both: 18,
+    intro: [
+      ['Joan', 'Ten minutes to midnight. Five ringers, six ropes.'],
+      ['Joan', 'You’ve been staying late, practising with both hands. We’ve all heard you.'],
+      ['Joan', 'Start on your own. When I nod, take hers too.']
+    ],
+    build() {
+      const r = Ring.rounds(6);
+      return { rows: [...Ring.times(r, 6), ...Ring.method('minor'), ...Ring.times(r, 6)], calls: [{ at: 0, text: 'Look to! Treble’s going… she’s gone' }, { at: 6, text: 'Go, Plain Bob Minor!' }, { at: 15, text: 'Get ready…' }, { at: 18, text: 'Now. Take her rope' }, { at: 66, text: 'That’s all' }, { at: 71, text: 'Stand' }] };
+    },
+    outro: ['', 'There’s a girl at the tower door with snow on her hat. “Is that one taken?”']
+  }
+];
+</script>
+<script>
+'use strict';
+/* ---------- Picture: the tower cut open like a doll's house, and the village around it ---------- */
+const THEMES = {
+  spring:   { sky: ['#8fc9d9', '#d9ecdf', '#fbeed3'], hills: ['#a9c9a4', '#8fb985', '#6fa069'], ground: '#5d8f58', stone: '#d8cbb0', shade: '#b5a688', roof: '#8a6a55', tree: ['#f3bfc6', '#eaa3b0', '#7fae6e'], wall: '#efe3cc', glow: 0.25, sun: ['#fff6d8', 0.8, 0.2, 34], ink: '#33413f' },
+  summer:   { sky: ['#5fb4e0', '#b9e0ee', '#fff4d6'], hills: ['#a7cf8c', '#83b968', '#5f9e50'], ground: '#4b8b45', stone: '#e4d6b8', shade: '#bfae8b', roof: '#a5644a', tree: ['#5c9b52', '#4a8747', '#78b160'], wall: '#f6ead2', glow: 0.2, sun: ['#fffbe2', 0.84, 0.15, 40], ink: '#2d4038' },
+  harvest:  { sky: ['#4b4380', '#c8627a', '#f9b86a'], hills: ['#b87a5a', '#c99349', '#a9742f'], ground: '#7a5a2c', stone: '#d0a37c', shade: '#96694f', roof: '#6b3b38', tree: ['#8a5a2c', '#a86a2e', '#6d4a2a'], wall: '#e0b48a', glow: 0.75, sun: ['#ffd98a', 0.16, 0.5, 46], ink: '#3a2230' },
+  november: { sky: ['#4d5964', '#87929a', '#b9bdb8'], hills: ['#7e8781', '#69736a', '#555f54'], ground: '#454e43', stone: '#a29f96', shade: '#77756e', roof: '#4d484a', tree: null, wall: '#a5a197', glow: 0.8, sun: null, ink: '#23292d' },
+  winter:   { sky: ['#0a1230', '#1d2a5b', '#46508a'], hills: ['#5a6aa0', '#7f90c2', '#a7b6de'], ground: '#c9d5f0', stone: '#8288a8', shade: '#565c80', roof: '#dfe7f8', tree: null, wall: '#777da0', glow: 1, sun: ['#fdf6dc', 0.8, 0.17, 26], ink: '#10163a' }
+};
+const COATS = ['#b4483f', '#3f7f6c', '#7a5a9c', '#d07f3a', '#2f6fb4', '#dba32c'];
+const HAIR = ['#5a3423', '#22201f', '#8f8a84', '#a2452a', '#3b2a20', '#eceae4'];
+const SKIN = ['#e9b995', '#8a5a3c', '#f0c8a6', '#c98d63', '#dfa67e', '#f1cdb0'];
+const NAMES = ['Tom', 'Asha', 'Wilf', 'Joan', 'You', 'Nell'];
+const BLUE = '#2f74c0', GOLD = '#c98a12';
+
+function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+
+const Scene = {
+  // Everything is drawn in "tower units": x=0 is the tower's middle, y=0 the ground, up is negative.
+  T: { half: 200, top: -640, belfryFloor: -352, roomFloor: -26, bellX: i => (i - 2.5) * 62, bellY: i => (i % 2 ? -430 : -556) },
+  windows: [], crowd: [],
+  drawStatic(c, w, h, v, theme) {
+    const t = THEMES[theme], R = rng(7), { cx, gy, s } = v;
+    const sky = c.createLinearGradient(0, 0, 0, gy); t.sky.forEach((k, i) => sky.addColorStop(i / 2, k));
+    c.fillStyle = sky; c.fillRect(0, 0, w, h);
+    if (theme === 'winter') for (let i = 0; i < 130; i++) { c.fillStyle = `rgba(255,255,255,${0.25 + R() * 0.6})`; const r = (0.5 + R() * 1.1) * Math.max(1, s); c.fillRect(R() * w, R() * gy * 0.7, r, r); }
+    if (t.sun) {
+      const [col, sx, sy, r] = t.sun, x = v.sunX ?? w * sx, y = gy * sy, g = c.createRadialGradient(x, y, 0, x, y, r * s * 6);
+      g.addColorStop(0, col + 'cc'); g.addColorStop(0.2, col + '55'); g.addColorStop(1, col + '00');
+      c.fillStyle = g; c.fillRect(0, 0, w, gy); c.fillStyle = col; c.beginPath(); c.arc(x, y, r * s, 0, 7); c.fill();
+    }
+    if (theme !== 'winter') { // clouds
+      for (let i = 0; i < 6; i++) {
+        const x = R() * w, y = gy * (0.08 + R() * 0.36), k = (0.6 + R()) * s; c.fillStyle = theme === 'harvest' ? 'rgba(255,190,150,.28)' : theme === 'november' ? 'rgba(215,220,220,.2)' : 'rgba(255,255,255,.55)';
+        c.beginPath(); for (let j = 0; j < 6; j++) { const ex = x + (j - 2.5) * 30 * k, ey = y + Math.sin(j * 2.1) * 7 * k; c.moveTo(ex + 34 * k, ey); c.ellipse(ex, ey, 34 * k, (13 + (j % 3) * 5) * k, 0, 0, 7); } c.fill();
+      }
+    }
+    const L = -cx / s, Rr = (w - cx) / s, X = x => cx + x * s, Y = y => gy + y * s;
+    c.save(); c.translate(cx, gy); c.scale(s, s);
+    const hill = (base, amp, f, ph) => x => base - amp * (0.5 + 0.5 * Math.sin(x * f + ph)) - amp * 0.3 * Math.sin(x * f * 2.3 + ph * 2);
+    const hs = [hill(-120, 150, 0.0042, 1.2), hill(-70, 95, 0.0061, 3.4), hill(-22, 50, 0.0083, 0.4)];
+    this.windows = [];
+    hs.forEach((f, i) => {
+      c.fillStyle = t.hills[i]; c.beginPath(); c.moveTo(L - 5, 60); for (let x = L - 5; x <= Rr + 12; x += 12) c.lineTo(x, f(x)); c.lineTo(Rr + 12, 60); c.fill();
+      // hedges and field lines
+      c.strokeStyle = 'rgba(30,40,40,.10)'; c.lineWidth = 2;
+      for (let k = 0; k < 7; k++) { const x = L + R() * (Rr - L); c.beginPath(); c.moveTo(x, f(x) + 3); c.quadraticCurveTo(x + 20, f(x) + 30, x + 60 * (R() - 0.5), f(x) + 70); c.stroke(); }
+      const n = Math.ceil((Rr - L) / (i === 0 ? 170 : 120));
+      for (let k = 0; k < n; k++) {
+        const x = L + (k + 0.2 + R() * 0.6) * (Rr - L) / n, y = f(x), k2 = [0.42, 0.62, 0.92][i];
+        if (Math.abs(x) < 390) continue; // hidden behind the church
+        if (R() < 0.52) this.cottage(c, x, y + 4, k2, t, theme, R); else this.tree(c, x, y + 4, k2 * (0.8 + R() * 0.5), t, theme, R);
+      }
+    });
+    // churchyard
+    c.fillStyle = t.ground; c.beginPath(); c.moveTo(L - 5, h); for (let x = L - 5; x <= Rr + 12; x += 12) c.lineTo(x, -6 - 5 * Math.sin(x * 0.02) - 3 * Math.sin(x * 0.053)); c.lineTo(Rr + 12, (h - gy) / s + 5); c.lineTo(L - 5, (h - gy) / s + 5); c.fill();
+    c.strokeStyle = theme === 'winter' ? 'rgba(255,255,255,.7)' : 'rgba(255,255,255,.13)'; c.lineWidth = 1.6; c.lineCap = 'round';
+    for (let i = 0; i < 160; i++) { const x = L + R() * (Rr - L), y = 6 + R() * Math.max(20, (h - gy) / s); c.beginPath(); c.moveTo(x, y); c.lineTo(x + 2, y - 5 - R() * 4); c.stroke(); }
+    this.church(c, t, theme, R);
+    if (theme === 'harvest') [-330, -285, 262, 312, 360].forEach((x, i) => this.stook(c, x, 14 + (i % 2) * 12));
+    c.restore();
+    this.crowd = Array.from({ length: 22 }, (_, i) => { const side = i % 2 ? 1 : -1, k = Math.floor(i / 2); return { x: side * (238 + k * 25 + R() * 12), y: 20 + R() * 26, c: ['#7d3f3c', '#3f5d7a', '#4f6b45', '#8a6a35', '#64486e', '#38474d'][Math.floor(R() * 6)], h: 0.85 + R() * 0.35, skin: SKIN[Math.floor(R() * 6)], pop: 0 }; });
+    this.windows.sort(() => R() - 0.5);
+  },
+  cottage(c, x, y, k, t, theme, R) {
+    c.save(); c.translate(x, y); c.scale(k, k);
+    const w = 62 + R() * 26, hh = 34;
+    c.fillStyle = t.wall; c.fillRect(-w / 2, -hh, w, hh + 8);
+    c.fillStyle = 'rgba(20,20,50,.12)'; c.fillRect(0, -hh, w / 2, hh + 8);
+    c.fillStyle = t.roof; c.beginPath(); c.moveTo(-w / 2 - 7, -hh + 2); c.lineTo(-w / 2 + 10, -hh - 28); c.lineTo(w / 2 - 10, -hh - 28); c.lineTo(w / 2 + 7, -hh + 2); c.fill();
+    c.fillStyle = theme === 'winter' ? '#6b7094' : t.shade; c.fillRect(w / 2 - 24, -hh - 42, 9, 18);
+    [-w / 4, w / 4].forEach(wx => { c.fillStyle = 'rgba(35,40,60,.55)'; c.fillRect(wx - 6, -hh + 8, 12, 13); this.windows.push({ x: x + wx * k, y: y + (-hh + 14.5) * k, w: 12 * k, h: 13 * k, on: 0, lit: false }); });
+    c.fillStyle = 'rgba(60,40,35,.7)'; c.fillRect(-5, -18, 10, 24);
+    c.restore();
+  },
+  tree(c, x, y, k, t, theme, R) {
+    c.save(); c.translate(x, y); c.scale(k, k); c.strokeStyle = theme === 'winter' ? '#3b426c' : '#5a4636'; c.lineCap = 'round';
+    const limb = (x0, y0, a, len, lw) => { const x1 = x0 + Math.cos(a) * len, y1 = y0 + Math.sin(a) * len; c.lineWidth = lw; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke(); if (len > 8 && !t.tree) { limb(x1, y1, a - 0.35 - R() * 0.3, len * 0.7, lw * 0.66); limb(x1, y1, a + 0.3 + R() * 0.35, len * 0.7, lw * 0.66); } };
+    limb(0, 4, -Math.PI / 2, 30, 6);
+    if (t.tree) for (let i = 0; i < 9; i++) { c.fillStyle = t.tree[i % 3]; c.globalAlpha = 0.92; c.beginPath(); c.arc((R() - 0.5) * 44, -44 - R() * 34, 13 + R() * 9, 0, 7); c.fill(); }
+    c.restore();
+  },
+  stook(c, x, y) { c.save(); c.translate(x, y); c.strokeStyle = '#e8b95a'; c.lineWidth = 4; c.lineCap = 'round'; for (let i = -4; i <= 4; i++) { c.beginPath(); c.moveTo(i * 5, 0); c.lineTo(-i * 2.4, -42); c.stroke(); } c.strokeStyle = '#8f5a22'; c.lineWidth = 3; c.beginPath(); c.moveTo(-9, -26); c.lineTo(9, -26); c.stroke(); c.restore(); },
+  church(c, t, theme, R) {
+    const { half, top, belfryFloor, roomFloor } = this.T;
+    // nave behind the tower
+    [-1, 1].forEach(sd => {
+      c.save(); c.scale(sd, 1);
+      c.fillStyle = t.shade; c.fillRect(half - 10, -150, 150, 156);
+      c.fillStyle = t.roof; c.beginPath(); c.moveTo(half - 10, -215); c.lineTo(half + 105, -215); c.lineTo(half + 158, -146); c.lineTo(half - 10, -146); c.fill();
+      [0, 1].forEach(i => { const x = half + 38 + i * 56; c.fillStyle = theme === 'winter' || theme === 'november' || theme === 'harvest' ? '#f1b24a' : '#6f8fa8'; c.beginPath(); c.moveTo(x - 12, -40); c.lineTo(x - 12, -92); c.quadraticCurveTo(x - 11, -112, x, -120); c.quadraticCurveTo(x + 11, -112, x + 12, -92); c.lineTo(x + 12, -40); c.fill(); c.strokeStyle = 'rgba(40,35,45,.6)'; c.lineWidth = 2; c.stroke(); c.beginPath(); c.moveTo(x, -40); c.lineTo(x, -118); c.moveTo(x - 12, -70); c.lineTo(x + 12, -70); c.stroke(); });
+      c.restore();
+    });
+    // stonework
+    c.fillStyle = t.stone; c.fillRect(-half - 20, top, (half + 20) * 2, -top + 4);
+    for (let i = 0; i < 300; i++) { const y = top + Math.floor(R() * 32) * 20, x = -half - 20 + Math.floor(R() * 14) * 32 + (Math.round(y / 20) % 2 ? 0 : 16); c.fillStyle = R() < 0.5 ? 'rgba(255,255,255,.09)' : 'rgba(60,45,40,.08)'; c.fillRect(Math.max(-half - 20, x), y, Math.min(31, half + 20 - x), 19); }
+    c.fillStyle = t.shade; c.fillRect(-half - 28, top - 8, (half + 28) * 2, 14);
+    for (let i = 0; i < 9; i++) { c.fillStyle = t.stone; c.fillRect(-half - 24 + i * 52.5, top - 34, 30, 28); c.fillStyle = t.shade; c.fillRect(-half - 24 + i * 52.5, top - 36, 30, 5); if (theme === 'winter') { c.fillStyle = '#eef3ff'; c.fillRect(-half - 25 + i * 52.5, top - 41, 32, 7); } }
+    // flagpole
+    c.strokeStyle = '#6d655c'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, top - 8); c.lineTo(0, top - 92); c.stroke();
+    // belfry
+    let g = c.createLinearGradient(0, top, 0, belfryFloor); g.addColorStop(0, '#2c2230'); g.addColorStop(1, '#4a3430');
+    c.fillStyle = g; rr(c, -half, top + 14, half * 2, belfryFloor - top - 14, 10); c.fill();
+    // louvred openings let the outside light in
+    [-150, 150].forEach(x => { c.fillStyle = t.sky[1]; c.globalAlpha = 0.5; c.fillRect(x - 24, top + 40, 48, 190); c.globalAlpha = 1; c.fillStyle = '#3a2c2c'; for (let i = 0; i < 10; i++) c.fillRect(x - 24, top + 46 + i * 19, 48, 8); });
+    c.fillStyle = '#6b4630'; [-489, -363].forEach(y => c.fillRect(-half, y, half * 2, 9));
+    c.fillStyle = '#54361f'; [-622].forEach(y => c.fillRect(-half, y, half * 2, 9));
+    // ringing room
+    g = c.createRadialGradient(0, -230, 30, 0, -190, 300); g.addColorStop(0, '#f0c583'); g.addColorStop(0.5, '#c48d57'); g.addColorStop(1, '#7c5038');
+    c.fillStyle = g; rr(c, -half, belfryFloor + 14, half * 2, roomFloor - belfryFloor - 14, 8); c.fill();
+    c.fillStyle = 'rgba(80,45,25,.16)'; for (let x = -half + 20; x < half; x += 26) c.fillRect(x, belfryFloor + 14, 2, roomFloor - belfryFloor - 14);
+    // peal boards and a window
+    [[-168, 66], [102, 66]].forEach(([x, w]) => { c.fillStyle = '#4a2c1c'; c.fillRect(x, -318, w, 46); c.fillStyle = '#e4c27a'; for (let i = 0; i < 5; i++) c.fillRect(x + 9 + (i % 2) * 4, -311 + i * 8, w - 18 - (i % 2) * 8, 2.4); });
+    c.fillStyle = t.sky[1]; c.beginPath(); c.moveTo(-24, -262); c.lineTo(-24, -302); c.quadraticCurveTo(-22, -324, 0, -330); c.quadraticCurveTo(22, -324, 24, -302); c.lineTo(24, -262); c.fill();
+    c.strokeStyle = '#5a3a26'; c.lineWidth = 4; c.stroke(); c.lineWidth = 2; c.beginPath(); c.moveTo(0, -262); c.lineTo(0, -328); c.moveTo(-24, -292); c.lineTo(24, -292); c.stroke();
+    c.fillStyle = '#5d3c28'; c.fillRect(-half, roomFloor, half * 2, 30); c.fillStyle = '#7a5236'; c.fillRect(-half, roomFloor, half * 2, 6);
+    c.fillStyle = '#8e3f39'; rr(c, -188, roomFloor - 2, 376, 9, 4); c.fill(); // ringers' carpet
+    c.fillStyle = '#6b4630'; c.fillRect(-half, belfryFloor, half * 2, 14);
+    c.strokeStyle = 'rgba(40,30,35,.35)'; c.lineWidth = 3; rr(c, -half, top + 14, half * 2, belfryFloor - top - 14, 10); c.stroke(); rr(c, -half, belfryFloor + 14, half * 2, roomFloor - belfryFloor - 14, 8); c.stroke();
+  },
+  bell(c, i, angle, glow, hi) {
+    const x = this.T.bellX(i), y = this.T.bellY(i), r = 23 + i * 3.1;
+    c.save(); c.translate(x, y);
+    // wheel
+    c.strokeStyle = '#8a5d3b'; c.lineWidth = 4; c.beginPath(); c.arc(0, 0, r * 1.12, 0, 7); c.stroke();
+    c.rotate(angle); c.lineWidth = 2.5; for (let k = 0; k < 4; k++) { c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.cos(k * 1.571 + 0.78) * r * 1.12, Math.sin(k * 1.571 + 0.78) * r * 1.12); c.stroke(); }
+    c.fillStyle = '#6b452c'; rr(c, -r * 0.62, -7, r * 1.24, 13, 3); c.fill();
+    const g = c.createLinearGradient(-r, 0, r, 0); g.addColorStop(0, '#7b5a2a'); g.addColorStop(0.35, '#f0cb78'); g.addColorStop(0.6, '#c3913f'); g.addColorStop(1, '#6b4a22');
+    c.fillStyle = '#3a2a20'; c.beginPath(); c.arc(0, r * 1.42, 5.5, 0, 7); c.fill();
+    c.fillStyle = g; c.beginPath(); c.moveTo(-r * 0.42, 6); c.quadraticCurveTo(-r * 0.5, r * 0.8, -r * 0.92, r * 1.34); c.lineTo(r * 0.92, r * 1.34); c.quadraticCurveTo(r * 0.5, r * 0.8, r * 0.42, 6); c.closePath(); c.fill();
+    c.strokeStyle = 'rgba(80,50,15,.5)'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(-r * 0.78, r * 1.14); c.lineTo(r * 0.78, r * 1.14); c.moveTo(-r * 0.45, r * 0.3); c.lineTo(r * 0.45, r * 0.3); c.stroke();
+    if (hi) { c.strokeStyle = hi; c.lineWidth = 3; c.beginPath(); c.moveTo(-r * 0.92, r * 1.36); c.lineTo(r * 0.92, r * 1.36); c.stroke(); }
+    c.restore();
+    if (glow > 0.02) { const g2 = c.createRadialGradient(x, y, 0, x, y, r * 3); g2.addColorStop(0, `rgba(255,226,150,${0.5 * glow})`); g2.addColorStop(1, 'rgba(255,226,150,0)'); c.fillStyle = g2; c.fillRect(x - r * 3, y - r * 3, r * 6, r * 6); c.strokeStyle = `rgba(255,236,180,${0.55 * glow})`; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r * (1.3 + (1 - glow) * 1.4), 0, 7); c.stroke(); }
+  },
+  rope(c, i, pull, tied, col) {
+    const x = this.T.bellX(i), top = this.T.bellY(i), handY = -196 + pull * 62;
+    c.strokeStyle = '#d9c7a4'; c.lineWidth = 2.6; c.lineCap = 'round';
+    if (tied) {
+      c.beginPath(); c.moveTo(x, top + 20); c.lineTo(x, -236); c.stroke();
+      c.beginPath(); c.ellipse(x, -212, 9, 24, 0, 0, 7); c.stroke(); c.beginPath(); c.ellipse(x, -212, 4, 22, 0, 0, 7); c.stroke();
+      this.sally(c, x, -262, col);
+      c.fillStyle = '#4f9a5a'; [[-1, 1], [1, 1]].forEach(([a]) => { c.beginPath(); c.ellipse(x + a * 7, -234, 8, 4, a * 0.5, 0, 7); c.fill(); }); c.strokeStyle = '#4f9a5a'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, -233); c.lineTo(x - 7, -212); c.moveTo(x, -233); c.lineTo(x + 7, -210); c.stroke();
+      return handY;
+    }
+    c.beginPath(); c.moveTo(x, top + 20); c.lineTo(x, handY + 20); c.bezierCurveTo(x + 2, handY + 60, x + 16, handY + 70, x + 12, handY + 34); c.stroke();
+    this.sally(c, x, handY - 22, col);
+    return handY;
+  },
+  sally(c, x, y, col) { rr(c, x - 5.5, y - 22, 11, 46, 5); c.save(); c.fillStyle = '#f4ead6'; c.fill(); c.clip(); c.fillStyle = col; for (let k = -3; k < 5; k++) { c.beginPath(); c.moveTo(x - 7, y + k * 14); c.lineTo(x + 7, y + k * 14 - 8); c.lineTo(x + 7, y + k * 14 - 1); c.lineTo(x - 7, y + k * 14 + 7); c.fill(); } c.restore(); },
+  ringer(c, i, handY, opts = {}) {
+    const x = this.T.bellX(i), f = this.T.roomFloor, sc = opts.scale || 1, bend = opts.bend || 0;
+    c.save(); c.translate(x + (opts.dx || 0), f);
+    c.scale(sc, sc);
+    const sh = -74 + bend * 5, head = -98 + bend * 6;
+    c.strokeStyle = '#3a3340'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(-7, -30); c.lineTo(-8, -3); c.moveTo(7, -30); c.lineTo(8, -3); c.stroke();
+    c.fillStyle = COATS[i]; c.beginPath(); c.moveTo(-13, sh - 2); c.quadraticCurveTo(-20, -50, -18, -22); c.lineTo(18, -22); c.quadraticCurveTo(20, -50, 13, sh - 2); c.quadraticCurveTo(0, sh - 9, -13, sh - 2); c.fill();
+    c.fillStyle = 'rgba(20,10,30,.13)'; c.beginPath(); c.moveTo(3, sh - 5); c.quadraticCurveTo(20, -50, 18, -22); c.lineTo(6, -22); c.fill();
+    if (i === 4) { c.fillStyle = '#f1e3c8'; rr(c, -11, sh - 6, 22, 8, 4); c.fill(); } // your scarf
+    c.fillStyle = SKIN[i]; c.beginPath(); c.arc(0, head, 13, 0, 7); c.fill();
+    c.fillStyle = HAIR[i];
+    if (i === 0) { c.fillStyle = '#59606a'; c.beginPath(); c.ellipse(0, head - 7, 15, 7, 0, Math.PI, 0); c.fill(); c.fillRect(-17, head - 8, 30, 3.5); }
+    else if (i === 1) { c.beginPath(); c.arc(0, head - 2, 14, Math.PI * 0.95, Math.PI * 2.05); c.fill(); rr(c, 8, head - 4, 7, 26, 3); c.fill(); }
+    else if (i === 2) { c.beginPath(); c.arc(0, head + 5, 12, 0.1, Math.PI - 0.1); c.fill(); c.beginPath(); c.arc(-11, head - 3, 4, 0, 7); c.arc(11, head - 3, 4, 0, 7); c.fill(); }
+    else if (i === 3) { c.beginPath(); c.arc(0, head - 3, 14.5, Math.PI * 0.9, Math.PI * 2.1); c.fill(); c.beginPath(); c.arc(-12, head + 2, 5, 0, 7); c.arc(12, head + 2, 5, 0, 7); c.fill(); }
+    else if (i === 4) { c.fillStyle = '#c8553d'; c.beginPath(); c.arc(0, head - 4, 14, Math.PI, 0); c.fill(); rr(c, -15, head - 7, 30, 6, 3); c.fill(); c.fillStyle = '#f4ead6'; c.beginPath(); c.arc(0, head - 19, 4.5, 0, 7); c.fill(); }
+    else { c.beginPath(); c.arc(0, head - 2, 14, Math.PI * 0.95, Math.PI * 2.05); c.fill(); c.beginPath(); c.arc(0, head - 17, 7, 0, 7); c.fill(); }
+    if (opts.hat) { c.fillStyle = '#4f9a8f'; c.beginPath(); c.arc(0, head - 5, 15, Math.PI, 0); c.fill(); c.fillStyle = '#f7fbff'; c.fillRect(-15, head - 8, 30, 5); c.beginPath(); c.arc(0, head - 21, 5, 0, 7); c.fill(); }
+    c.strokeStyle = 'rgba(50,30,30,.8)'; c.lineWidth = 1.7; [-5, 5].forEach(e => { c.beginPath(); c.arc(e, head + 1, 2.4, 0.2, Math.PI - 0.2); c.stroke(); });
+    c.beginPath(); c.arc(0, head + 5, 3.4, 0.35, Math.PI - 0.35); c.stroke();
+    if (i === 5) { c.strokeStyle = 'rgba(70,70,80,.8)'; c.lineWidth = 1.2; [-5, 5].forEach(e => { c.beginPath(); c.arc(e, head + 1, 4.4, 0, 7); c.stroke(); }); }
+    c.restore();
+    // arms reach for the rope (or, for both hands, two ropes)
+    const hands = opts.hands || [[x - 1, handY], [x + 2, handY + 9]], bx = x + (opts.dx || 0);
+    c.strokeStyle = COATS[i]; c.lineWidth = 7.5;
+    hands.forEach(([hx, hy], k) => { const sx = bx + (k ? 11 : -11) * sc, sy = f + sh * sc + 3, ex = (sx + hx) / 2 + (k ? 9 : -9), ey = (sy + hy) / 2 + 8; c.beginPath(); c.moveTo(sx, sy); c.quadraticCurveTo(ex, ey, hx, hy); c.stroke(); c.fillStyle = SKIN[i]; c.beginPath(); c.arc(hx, hy, 5, 0, 7); c.fill(); });
+  },
+  person(c, p, bob) {
+    const k = p.h * p.pop; if (k < 0.02) return;
+    c.save(); c.translate(p.x, p.y - bob); c.scale(k, k);
+    c.fillStyle = 'rgba(10,15,30,.18)'; c.beginPath(); c.ellipse(0, 1 + bob, 11, 3, 0, 0, 7); c.fill();
+    c.fillStyle = p.c; c.beginPath(); c.moveTo(-9, 0); c.quadraticCurveTo(-10, -26, 0, -28); c.quadraticCurveTo(10, -26, 9, 0); c.fill();
+    c.fillStyle = p.skin; c.beginPath(); c.arc(0, -34, 7, 0, 7); c.fill(); c.fillStyle = p.c; c.beginPath(); c.arc(0, -36, 7.4, Math.PI, 0); c.fill(); c.restore();
+  }
+};
+</script>
+<script>
+'use strict';
+/* ---------- The game ---------- */
+const $ = id => document.getElementById(id);
+const cv = $('view'), cx2 = cv.getContext('2d');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ease = x => 1 - Math.pow(1 - clamp(x), 3), smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const store = { get(k, d) { try { const v = JSON.parse(localStorage.getItem('sixthrope.' + k)); return v ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('sixthrope.' + k, JSON.stringify(v)); } catch { /* private browsing */ } } };
+const settings = Object.assign({ volume: 0.9, offset: 0, gentle: false, oneButton: false }, store.get('settings', {}));
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SERIF = '"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif';
+
+let W = 0, H = 0, dpr = 1, view, sheet, bg = document.createElement('canvas'), theme = 'winter';
+const G = { mode: 'title', ch: null, piece: null, warmth: 0, bits: [], rings: [], say: null, lit: 0 };
+
+/* ----- layout ----- */
+function layout() {
+  dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const wide = W / H > 1.05, title = G.mode === 'title';
+  if (wide) {
+    const pw = clamp(W * 0.36, 250, 480), m = Math.max(12, W * 0.025), s = Math.min(H / 800, (W - pw - m) / 440);
+    sheet = { x: W - pw - m, y: Math.max(14, H * 0.05), w: pw, h: H - Math.max(28, H * 0.1) };
+    view = { cx: title ? W * 0.7 : (W - pw - m) / 2, gy: H * 0.93, s, sunX: title ? W * 0.42 : W * 0.075 };
+  } else {
+    const gy = H * (title ? 0.95 : 0.485), s = title ? Math.min(H * 0.55 / 745, W / 430) : Math.min(gy * 0.985 / 745, W / 430);
+    sheet = { x: W * 0.04, y: H * 0.53, w: W * 0.92, h: H * 0.455 };
+    view = { cx: W / 2, gy, s, sunX: W * 0.12 };
+  }
+  bg.width = cv.width; bg.height = cv.height;
+  const c = bg.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const lit = Scene.windows.filter(w => w.lit).length, out = Scene.crowd.filter(p => p.in).length;
+  Scene.drawStatic(c, W, H, view, theme);
+  Scene.windows.slice(0, lit).forEach(w => { w.lit = true; w.on = 1; });
+  Scene.crowd.slice(0, out).forEach(p => { p.in = true; p.pop = 1; });
+}
+function setTheme(t) { theme = t; Scene.windows = []; Scene.crowd = []; G.bits = []; G.rings = []; layout(); if (!calm) for (let i = 0; i < WEATHER[t][1] * 0.8; i++) addWeather(Math.random() * H); }
+
+/* ----- a piece of ringing ----- */
+// Rows are read left to right. After every second row there is a one-beat breath, as real bands leave.
+function makePiece({ rows, calls, gap, chords, silent, both = Infinity, byEar = Infinity, muffled, mine = [YOU] }) {
+  const p = { rows, calls, gap, chords, silent, both, byEar, muffled, starts: [], notes: [], mine: [], strikes: Array.from({ length: 6 }, () => []), end: 0 };
+  rows.forEach((row, r) => {
+    const st = r * 6 * gap + Math.floor(r / 2) * gap; p.starts.push(st);
+    row.forEach((bell, i) => {
+      const you = mine.includes(bell) || (bell === silent && r >= both), quiet = bell === silent && r < both;
+      const n = { bell, row: r, i, t: st + i * gap, you, quiet, sent: false, hit: null, err: 0, soft: !!muffled && r % 2 === 1, at: null };
+      n.play = n.t + (you ? 0 : (Math.random() - 0.5) * 0.014);
+      p.notes.push(n); p.strikes[bell - 1].push(n); if (you) p.mine.push(n);
+    });
+  });
+  p.end = p.starts[rows.length - 1] + 6 * gap;
+  return p;
+}
+const songNow = () => Sound.now() - G.t0;
+const heardNow = () => songNow() - Sound.latency();
+
+function startPiece(piece) {
+  G.piece = piece; G.warmth = 0.25; G.sentTo = 0; G.chordTo = 0; G.lit = 0; G.say = null; G.word = null; G.finished = false;
+  Scene.windows.forEach(w => { w.lit = false; w.on = 0; }); Scene.crowd.forEach(p => { p.pop = 0; p.in = false; });
+  G.t0 = Sound.now() + 2.6; G.mode = 'play'; show(null); $('pause').hidden = false; $('hint').hidden = false; layout();
+  $('hint').textContent = hintText(); Sound.pad(0.1, 0.3);
+}
+function hintText(two = G.piece.mineBells > 1) {
+  const touch = matchMedia('(pointer: coarse)').matches;
+  if (two) return settings.oneButton ? (touch ? 'Tap for either rope' : 'Space or click for either rope') : touch ? 'Left side: blue rope · Right side: gold rope' : 'F: blue rope · J: gold rope (or click left / right)';
+  return touch ? 'Tap when the light reaches your number' : 'Press Space or click when the light reaches your number';
+}
+
+function schedule() {
+  if (G.mode !== 'play' || !G.piece) return;
+  const p = G.piece, now = songNow(), ahead = now + 0.16;
+  while (G.sentTo < p.notes.length && p.notes[G.sentTo].play < ahead) {
+    const n = p.notes[G.sentTo++];
+    if (!n.you && !n.quiet) { Sound.bell(n.bell, G.t0 + n.play, { muffled: n.soft }); n.at = n.play; }
+  }
+  while (G.chordTo < p.rows.length && p.starts[G.chordTo] < ahead) {
+    const r = G.chordTo, k = Math.floor(r / 2) % p.chords.length, ch = p.chords[k], when = G.t0 + p.starts[r];
+    if (r % 2 === 0) Sound.chord(ch, when, 13 * p.gap, 0.9);
+    if (G.warmth > 0.5 && !p.muffled) Sound.bow(ch[r % 2 ? 2 : 3] + 12, when, 6 * p.gap, clamp((G.warmth - 0.4) * 1.7));
+    G.chordTo++;
+  }
+  // the hint shows for the first few rows, and again when the second rope is yours
+  const bothAt = p.both < p.rows.length ? p.starts[p.both] : Infinity, second = now > bothAt - 8 && now < bothAt + 12, first = now < p.starts[Math.min(5, p.rows.length - 1)];
+  $('hint').hidden = !first && !second; if (second) $('hint').textContent = hintText(true);
+  // rows you let go by
+  const lim = win().ok, h = heardNow() - settings.offset / 1000;
+  p.mine.forEach(n => { if (!n.hit && h > n.t + lim) { n.hit = 'miss'; n.at = n.t + lim; n.err = null; G.warmth = Math.max(0, G.warmth - 0.12); word('missed', n); } });
+  Sound.pad(!p.muffled ? 0.12 + 0.95 * G.warmth : now > p.starts[Math.min(p.byEar, p.rows.length - 1)] - 1 ? 0 : 0.05 + 0.2 * G.warmth, 1);
+  if (!G.finished && now > p.end + (p.muffled ? 5 : 2.6)) { G.finished = true; finish(); }
+}
+const win = () => { const k = settings.gentle ? 1.6 : 1; return { true: 0.05 * k, good: 0.1 * k, ok: 0.18 * k }; };
+
+function pull(rope) {
+  if (G.mode !== 'play') return;
+  const p = G.piece, t = heardNow() - settings.offset / 1000, w = win();
+  let best = null;
+  p.mine.forEach(n => { if (n.hit || (rope && n.bell !== rope)) return; const e = t - n.t; if (Math.abs(e) <= w.ok && (!best || Math.abs(e) < Math.abs(t - best.t))) best = n; });
+  if (!best) { Sound.thud(); return; }
+  const e = t - best.t, a = Math.abs(e); best.err = e; best.at = t; best.hit = a <= w.true ? 'true' : a <= w.good ? 'good' : 'ok';
+  Sound.bell(best.bell, Sound.now(), { muffled: best.soft, gain: 1.15 });
+  G.warmth = clamp(G.warmth + { true: 0.1, good: 0.06, ok: -0.02 }[best.hit]);
+  word(best.hit === 'true' ? 'true' : best.hit === 'good' ? (e < 0 ? 'a hair early' : 'a hair late') : e < 0 ? 'early' : 'late', best);
+  if (best.hit !== 'ok') lightUp(best);
+}
+function word(text, n) { G.word = { text, n, t: performance.now() }; }
+function lightUp(n) {
+  const share = n.hit === 'true' ? 1.25 : 0.8, p = G.piece; G.lit += share * Scene.windows.length / Math.max(8, p.mine.length * 0.9);
+  Scene.windows.forEach((w, i) => { if (i < G.lit) w.lit = true; });
+  const people = G.lit / Scene.windows.length * Scene.crowd.length; Scene.crowd.forEach((c, i) => { if (i < people) c.in = true; });
+  if (n.hit === 'true' && !calm) { G.rings.push({ x: Scene.T.bellX(n.bell - 1), y: Scene.T.bellY(n.bell - 1), t: performance.now(), c: n.bell === NELL ? '255,205,100' : '190,225,255' }); for (let i = 0; i < 7; i++) G.bits.push({ k: 'mote', x: Scene.T.bellX(n.bell - 1), y: Scene.T.bellY(n.bell - 1), vx: (Math.random() - 0.5) * 120, vy: -30 - Math.random() * 90, life: 1.6, c: n.bell === NELL ? '#ffd27a' : '#cfe7ff' }); }
+}
+
+function score(p) {
+  const hits = p.mine.filter(n => n.err !== null && n.hit !== 'miss'), pts = p.mine.reduce((s, n) => s + ({ true: 1, good: 0.8, ok: 0.45, miss: 0 }[n.hit] || 0), 0);
+  const mean = hits.length ? hits.reduce((s, n) => s + n.err, 0) / hits.length : 0;
+  return { pct: Math.round(100 * pts / Math.max(1, p.mine.length)), trues: hits.filter(n => n.hit === 'true').length, total: p.mine.length, mean, hits: hits.length };
+}
+
+/* ----- bell and rope movement ----- */
+const REST = 3.0;
+function motion(b, t) {
+  const p = G.piece; if (!p || G.mode === 'title') {
+    // On the title page the bells ring silent rounds.
+    const g = 0.42, cyc = 13 * g, tt = performance.now() / 1000, base = Math.floor(tt / cyc), list = []; for (let k = -1; k < 2; k++) for (let h = 0; h < 2; h++) list.push({ at: (base + k) * cyc + h * 6 * g + b * g, row: h });
+    return swing(list.map(n => ({ at: n.at, t: n.at, row: n.row })), tt);
+  }
+  const S = p.strikes[b];
+  if (p.silent === b + 1 && t < p.starts[Math.min(p.both, p.rows.length - 1)] - 0.6) return { angle: 0, pull: 0, glow: 0, still: true };
+  return swing(S.filter(n => !n.quiet), t);
+}
+function swing(S, t) {
+  let last = null, next = null;
+  for (const n of S) { const at = n.at ?? (n.you && !n.hit ? Infinity : n.t); if (at <= t) last = n; else { next = n; break; } }
+  let angle = REST, pullA = 0, glow = 0;
+  const dirOf = n => n.row % 2 ? -1 : 1;
+  if (last) { const dt = t - (last.at ?? last.t), d = dirOf(last); angle = d * (1.75 - 4.75 * ease(dt / 1.05)); pullA = dt < 0.2 ? 0.2 + 0.8 * ease(dt / 0.2) : 1 - smooth((dt - 0.2) / 0.7); glow = last.hit === 'miss' ? 0 : Math.exp(-dt * 2.6); }
+  else if (next) angle = dirOf(next) * REST;
+  if (next) { const u = clamp((t - (next.t - 0.35)) / 0.35); if (u > 0) { angle = dirOf(next) * (REST - 1.25 * u * u); pullA = Math.max(pullA, 0.2 * u); } }
+  return { angle, pull: pullA, glow };
+}
+
+/* ----- the sheet: every number is a bell, every row is one change ----- */
+function drawSheet(c, t) {
+  const p = G.piece, P = sheet, n = p.rows.length, g = p.gap, small = P.h < 330 || P.w < 330;
+  c.save(); c.shadowColor = 'rgba(10,10,30,.35)'; c.shadowBlur = 22; c.shadowOffsetY = 6; c.fillStyle = '#fbf4e2'; rr(c, P.x, P.y, P.w, P.h, 10); c.fill(); c.restore();
+  c.save(); rr(c, P.x, P.y, P.w, P.h, 10); c.clip();
+  const headH = small ? 34 : 52, rh = clamp(P.h / 8.6, 32, 74), cw = (P.w * 0.86) / 6, x0 = P.x + P.w * 0.07, r0 = Math.min(cw, rh) * 0.4;
+  let r = 0; while (r < n - 1 && t >= p.starts[r + 1]) r++;
+  const nextStart = r < n - 1 ? p.starts[r + 1] : p.starts[r] + 6 * g, slide = r < n - 1 ? smooth((t - (nextStart - g * 1.05)) / (g * 1.05)) : 0, pos = r + slide;
+  const yOf = k => P.y + headH + (P.h - headH) * 0.3 + (k - pos) * rh, xOf = i => x0 + (i + 0.5) * cw, vis = k => k >= p.byEar ? 0.05 + 0.95 * clamp((p.starts[p.byEar] - t) / 1.5) : 1;
+  const a = Math.max(0, Math.floor(pos - 4)), b = Math.min(n - 1, Math.ceil(pos + 9));
+  // current row
+  c.fillStyle = 'rgba(201,138,18,.13)'; rr(c, P.x + 8, yOf(pos) - rh / 2 + 1, P.w - 16, rh - 2, 8); c.fill();
+  c.strokeStyle = 'rgba(90,60,30,.12)'; c.lineWidth = 1; for (let k = a; k <= b; k++) if (k % 2 === 1) { c.beginPath(); c.moveTo(P.x + 18, yOf(k) + rh / 2); c.lineTo(P.x + P.w - 18, yOf(k) + rh / 2); c.stroke(); }
+  // the two lines
+  const line = (bell, col, dash) => {
+    c.lineWidth = Math.max(4, r0 * 0.34); c.strokeStyle = col; c.lineJoin = 'round'; c.lineCap = 'round';
+    for (let k = a; k < b; k++) { const quiet = bell === p.silent && k + 1 < p.both + 0 && k < p.both; c.setLineDash(quiet || dash ? [1, 11] : []); c.globalAlpha = Math.min(vis(k + 1), vis(k)) * (quiet ? 0.55 : k < pos - 0.5 ? 0.42 : 0.85); c.beginPath(); c.moveTo(xOf(p.rows[k].indexOf(bell)), yOf(k)); c.lineTo(xOf(p.rows[k + 1].indexOf(bell)), yOf(k + 1)); c.stroke(); }
+    c.setLineDash([]); c.globalAlpha = 1;
+  };
+  const blue = p.blue || YOU, gold = p.gold === undefined ? NELL : p.gold;
+  if (gold) line(gold, GOLD); line(blue, BLUE);
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  for (let k = a; k <= b; k++) p.rows[k].forEach((bell, i) => {
+    const x = xOf(i), y = yOf(k), note = p.notes[k * 6 + i], since = t - (note.at ?? 1e9), pop = since > 0 && since < 0.35 ? 1 + 0.35 * (1 - since / 0.35) : 1, past = t > note.t + 0.2, al = vis(k);
+    c.globalAlpha = al * (past ? 0.5 : 1);
+    if (note.quiet) { c.strokeStyle = GOLD; c.lineWidth = 2; c.setLineDash([4, 5]); c.beginPath(); c.arc(x, y, r0, 0, 7); c.stroke(); c.setLineDash([]); return; }
+    const col = bell === blue ? BLUE : bell === gold ? GOLD : null;
+    if (col) {
+      const solid = note.you;
+      c.fillStyle = solid ? col : '#fbf4e2'; c.beginPath(); c.arc(x, y, r0 * pop, 0, 7); c.fill(); c.lineWidth = 2.5; c.strokeStyle = col; c.stroke();
+      if (note.hit === 'miss') { c.fillStyle = '#fbf4e2'; c.beginPath(); c.arc(x, y, r0 - 2, 0, 7); c.fill(); }
+      if (note.hit === 'true') { c.strokeStyle = '#e8b33c'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r0 + 3.5, 0, 7); c.stroke(); }
+      c.fillStyle = solid && note.hit !== 'miss' ? '#fff' : col;
+    } else c.fillStyle = '#5c4a3c';
+    c.font = `600 ${Math.round(r0 * 1.12 * (col ? 1 : pop))}px ${SERIF}`; c.fillText(bell, x, y + 1);
+  });
+  c.globalAlpha = 1;
+  // closing ring on your next strike
+  if (t < p.starts[Math.min(p.byEar, n - 1)] || p.byEar === Infinity) p.mine.forEach(m => { const d = m.t - t; if (m.hit || d > 1.25 || d < -0.2) return; const x = xOf(m.i), y = yOf(m.row); c.strokeStyle = m.bell === blue ? BLUE : GOLD; c.globalAlpha = clamp(1 - d / 1.25) * 0.9; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r0 * (1.12 + 2 * Math.max(0, d) / 1.25), 0, 7); c.stroke(); c.globalAlpha = 1; });
+  // the light that reads along the row
+  if (t < p.starts[Math.min(p.byEar, n - 1)] || p.byEar === Infinity) {
+    let f = (t - p.starts[r]) / g, lx, ly = yOf(r);
+    if (f <= 5 || r === n - 1) lx = xOf(clamp(f, -0.9, 5.6));
+    else { const u = smooth((t - (p.starts[r] + 5 * g)) / (nextStart - p.starts[r] - 5 * g)); lx = xOf(5 - 5 * u); ly = yOf(r) + (yOf(r + 1) - yOf(r)) * u; }
+    if (t > -1.2) { const gl = c.createRadialGradient(lx, ly, 0, lx, ly, rh * 0.75); gl.addColorStop(0, 'rgba(255,190,60,.75)'); gl.addColorStop(1, 'rgba(255,190,60,0)'); c.fillStyle = gl; c.fillRect(lx - rh, ly - rh, rh * 2, rh * 2); c.fillStyle = '#e39a1c'; c.beginPath(); c.arc(lx, ly - rh * 0.4, Math.max(3.5, rh * 0.075), 0, 7); c.fill(); }
+  }
+  // top strip: conductor's call
+  const gr = c.createLinearGradient(0, P.y + headH, 0, P.y + headH + 26); gr.addColorStop(0, '#fbf4e2'); gr.addColorStop(1, 'rgba(251,244,226,0)'); c.fillStyle = gr; c.fillRect(P.x, P.y + headH, P.w, 26);
+  c.fillStyle = '#6d2f2b'; c.fillRect(P.x, P.y, P.w, headH);
+  let call = ''; p.calls.forEach(k => { const from = k.at === 0 ? -99 : p.starts[Math.max(0, k.at - 1)] - g, to = p.starts[Math.min(n - 1, k.at + 2)] + (k.at === 0 ? -g : 0); if (t >= from && t < to) call = k.text; });
+  if (call) { let fs = small ? 17 : 22; do { c.font = `italic 600 ${fs}px ${SERIF}`; fs--; } while (c.measureText(call).width > P.w - 28 && fs > 10); c.fillStyle = '#ffe9c2'; c.fillText(call, P.x + P.w / 2, P.y + headH / 2 + 1); }
+  else { c.fillStyle = 'rgba(255,233,194,.3)'; const bw = P.w * 0.5; rr(c, P.x + (P.w - bw) / 2, P.y + headH / 2 - 3, bw, 6, 3); c.fill(); c.fillStyle = '#ffd88a'; rr(c, P.x + (P.w - bw) / 2, P.y + headH / 2 - 3, Math.max(6, bw * G.warmth), 6, 3); c.fill(); }
+  // verdict
+  if (G.word) { const age = (performance.now() - G.word.t) / 900, m = G.word.n; if (age < 1) { const fs = small ? 15 : 19; c.globalAlpha = 1 - age * age; c.font = `italic 700 ${fs}px ${SERIF}`; const x = clamp(xOf(m.i), P.x + 52, P.x + P.w - 52), y = yOf(m.row) - r0 - 9 - age * 8, tw = c.measureText(G.word.text).width; c.fillStyle = 'rgba(251,244,226,.92)'; rr(c, x - tw / 2 - 6, y - fs * 0.65, tw + 12, fs * 1.3, 6); c.fill(); c.fillStyle = G.word.text === 'true' ? '#a86d00' : G.word.text === 'missed' ? '#a03a30' : '#5c4a3c'; c.fillText(G.word.text, x, y); c.globalAlpha = 1; } }
+  if (t < 0) { const k = Math.ceil(-t / (g * 2)); if (k <= 3 && k > 0) { c.fillStyle = 'rgba(109,47,43,.9)'; c.font = `700 ${rh * 0.8}px ${SERIF}`; c.fillText(k, P.x + P.w / 2, yOf(0) - rh * 1.15); } }
+  c.restore();
+}
+
+/* ----- weather ----- */
+const WEATHER = { spring: ['petal', 26], summer: ['petal', 12], harvest: ['fluff', 26], november: ['rain', 110], winter: ['snow', 110] };
+function addWeather(y) {
+  const kind = WEATHER[theme][0];
+  G.bits.push({ k: kind, x: Math.random() * W, y: kind === 'fluff' ? H * Math.random() : y, vx: kind === 'rain' ? -60 : (Math.random() - 0.3) * 26, vy: kind === 'rain' ? 620 + Math.random() * 200 : kind === 'fluff' ? -6 - Math.random() * 8 : 28 + Math.random() * 34, life: kind === 'fluff' ? 9 : 40, r: 1 + Math.random() * 2.2, ph: Math.random() * 6 });
+}
+function weather(c, dt) {
+  const [kind, max] = WEATHER[theme], count = G.bits.filter(b => b.k === kind).length, k = view.s;
+  if (!calm && count < max && Math.random() < 0.6) addWeather(-10);
+  const time = performance.now() / 1000;
+  G.bits = G.bits.filter(b => {
+    b.life -= dt; if (b.life <= 0) return false;
+    if (b.k === 'mote' || b.k === 'spark') { b.x += b.vx * dt; b.y += b.vy * dt; b.vy += (b.k === 'spark' ? 70 : 30) * dt; b.vx *= 0.985; c.globalAlpha = clamp(b.life / (b.k === 'spark' ? 1.8 : 1.2)); c.fillStyle = b.c; c.beginPath(); c.arc(view.cx + b.x * k, view.gy + b.y * k, (b.k === 'spark' ? 2.6 : 3) * k, 0, 7); c.fill(); c.globalAlpha = 1; return true; }
+    b.x += (b.vx + Math.sin(time + b.ph) * (b.k === 'rain' ? 0 : 14)) * dt; b.y += b.vy * dt; if (b.y > H + 10) return false;
+    if (b.k === 'rain') { c.strokeStyle = 'rgba(215,228,235,.34)'; c.lineWidth = 1; c.beginPath(); c.moveTo(b.x, b.y); c.lineTo(b.x + 1.6, b.y - 14); c.stroke(); }
+    else { c.fillStyle = b.k === 'snow' ? 'rgba(255,255,255,.85)' : b.k === 'fluff' ? 'rgba(255,225,160,.6)' : 'rgba(255,205,215,.9)'; c.beginPath(); c.ellipse(b.x, b.y, b.r * (b.k === 'petal' ? 1.7 : 1), b.r, time + b.ph, 0, 7); c.fill(); }
+    return true;
+  });
+}
+
+/* ----- one frame ----- */
+let lastT = 0;
+function frame(ts) {
+  const dt = Math.min(0.05, (ts - lastT) / 1000 || 0.016); lastT = ts;
+  const c = cx2, p = G.piece, inRing = p && G.mode !== 'title', t = inRing ? heardNow() : 0;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bg, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.save(); c.translate(view.cx, view.gy); c.scale(view.s, view.s);
+  Scene.windows.forEach(w => { if (w.lit) w.on = Math.min(1, w.on + dt * 1.6); if (w.on > 0) { c.globalAlpha = w.on; c.fillStyle = '#ffd37a'; c.fillRect(w.x - w.w / 2, w.y - w.h / 2, w.w, w.h); const g = THEMES[theme].glow; if (g > 0.5) { c.globalAlpha = w.on * 0.3 * g; c.beginPath(); c.arc(w.x, w.y, w.w * 1.9, 0, 7); c.fill(); } c.globalAlpha = 1; } });
+  const both = !G.child && p && inRing && p.silent && t >= p.starts[Math.min(p.both, p.rows.length - 1)] - 0.7 && p.both < Infinity, M = [];
+  for (let i = 0; i < 6; i++) M.push(motion(i, t));
+  if (G.child) M[5] = { angle: REST, pull: 1, glow: 0 };
+  // upper bells first, so the lower ropes pass in front
+  [0, 2, 4, 1, 3, 5].forEach(i => Scene.bell(c, i, M[i].angle, M[i].glow, null));
+  const yNow = [], waiting = G.emptyFive && G.mode === 'talk', absent = !G.child && ((inRing && p.silent) || G.absent); for (let i = 0; i < 6; i++) yNow.push(Scene.rope(c, i, M[i].pull, absent && i === 5 && !both, i === 4 ? BLUE : i === 5 ? GOLD : COATS[i]));
+  for (let i = 0; i < 6; i++) { if (i === 4 && waiting) continue; if (i === 5 && G.child) { Scene.ringer(c, 1, yNow[5], { scale: 0.66, dx: Scene.T.bellX(5) - Scene.T.bellX(1), hands: [[Scene.T.bellX(5) - 1, yNow[5] + 6], [Scene.T.bellX(5) + 2, yNow[5] + 14]], hat: true }); continue; } if (i === 5 && (absent || both)) continue; Scene.ringer(c, i, yNow[i], { bend: M[i].pull, ...(i === 4 && both ? { dx: 31, hands: [[Scene.T.bellX(4), yNow[4]], [Scene.T.bellX(5), yNow[5]]] } : {}) }); }
+  Scene.crowd.forEach((q, i) => { q.pop = q.in ? Math.min(1, q.pop + dt * 2.2) : q.pop; Scene.person(c, q, calm ? 0 : Math.abs(Math.sin(ts / 420 + i)) * 2.5 * (G.mode === 'play' ? 1 : 0.3)); });
+  G.rings = G.rings.filter(q => { const a = (performance.now() - q.t) / 1500; if (a > 1) return false; c.strokeStyle = `rgba(${q.c},${0.34 * (1 - a)})`; c.lineWidth = 3; c.beginPath(); c.arc(q.x, q.y, 40 + a * 430, 0, 7); c.stroke(); return true; });
+  c.restore();
+  if (theme === 'winter' && !calm && ((inRing && p.both < Infinity && t > p.starts[p.rows.length - 6] && t < p.end + 6) || G.child) && Math.random() < dt * 1.1) burst();
+  weather(c, dt);
+  if (inRing && (G.mode === 'play' || G.mode === 'pause')) drawSheet(c, t);
+  requestAnimationFrame(frame);
+}
+function burst() { const x = (Math.random() < 0.5 ? -1 : 1) * (260 + Math.random() * 160), y = -520 - Math.random() * 120, col = ['#ffd27a', '#a9d4ff', '#ffb4a2', '#c8f0c0'][Math.floor(Math.random() * 4)]; for (let i = 0; i < 34; i++) { const a = i / 34 * 6.283, v = 60 + Math.random() * 60; G.bits.push({ k: 'spark', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1.9, c: col }); } }
+
+/* ----- pages ----- */
+function show(id) { document.querySelectorAll('.page').forEach(e => { e.hidden = e.id !== id; }); if (id) { const b = $(id).querySelector('[data-first]') || $(id).querySelector('button'); if (b) b.focus({ preventScroll: true }); } }
+function title() { G.mode = 'title'; G.piece = null; G.absent = false; G.child = false; $('pause').hidden = true; $('hint').hidden = true; setTheme('winter'); Scene.windows.forEach((w, i) => { if (i % 3) { w.lit = true; w.on = 1; } }); show('title'); const at = store.get('next', 0); $('start').textContent = at > 0 && at < CHAPTERS.length ? 'Carry on: ' + CHAPTERS[at].month : 'Take hold'; }
+let talkLines = [], talkDone = null;
+function talk(lines, done) { talkLines = lines.slice(); talkDone = done; $('skip').hidden = G.mode !== 'talk'; show('talk'); nextLine(); }
+function nextLine() { const l = talkLines.shift(); if (!l) { const d = talkDone; talkDone = null; show(null); if (d) d(); return; } if (G.last && G.mode === 'result' && l[1].startsWith('It’s yours')) G.child = true; G.emptyFive = G.mode === 'talk' && G.ch === 0 && talkLines.length > 1; $('who').textContent = l[0]; $('who').hidden = !l[0]; $('line').textContent = l[1]; const el = $('line'); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+function openChapter(i) {
+  Sound.init(); Sound.resume(); Sound.setVolume(settings.volume); const ch = CHAPTERS[i]; G.ch = i; G.piece = null; G.child = false; G.absent = !!ch.silent; G.mode = 'talk'; $('pause').hidden = true; $('hint').hidden = true; setTheme(ch.theme); Sound.ambience(ch.theme);
+  G.emptyFive = i === 0; $('month').textContent = ch.month; $('chname').textContent = ch.title; show('card');
+  clearTimeout(G.cardTimer); G.cardTimer = setTimeout(() => talk(ch.intro, () => play(i)), 2300);
+}
+function play(i) { const ch = CHAPTERS[i], b = ch.build(); startPiece(makePiece({ ...ch, ...b })); G.ch = i; }
+function finish() {
+  $('pause').hidden = true; $('hint').hidden = true; G.mode = 'result'; Sound.pad(0, 2); const p = G.piece, s = score(p);
+  if (G.ch === null) { result('Practice night', '', 'That’s all. Stand your bells.', s, false); return; }
+  const ch = CHAPTERS[G.ch], best = store.get('best', {}); best[ch.id] = Math.max(best[ch.id] || 0, s.pct); store.set('best', best); store.set('next', Math.max(store.get('next', 0), G.ch + 1) % CHAPTERS.length);
+  if (ch.id === 'midnight') { G.last = p; talk([['', 'Nobody moves until the hum has gone.'], ['', ch.outro[1]], ['You', 'It’s yours. Take hold here. Not too tight.']], keepsake); return; }
+  result(ch.title, ch.outro[0], ch.outro[1], s, ch.id === 'open');
+}
+function result(t, who, line, s, quiet) {
+  $('rtitle').textContent = t; $('rwho').textContent = who; $('rwho').hidden = !who; $('rline').textContent = line; $('rscore').hidden = quiet;
+  $('rpct').textContent = s.pct + '%'; const lean = !s.hits ? '' : Math.abs(s.mean) < 0.012 ? 'and dead centre on average' : `leaning ${Math.round(Math.abs(s.mean) * 1000)} ms ${s.mean < 0 ? 'early' : 'late'}`; $('rdetail').textContent = `${s.trues} of ${s.total} strikes rang true${lean && ', ' + lean}`;
+  $('next').hidden = G.ch === null; show('result');
+}
+function keepsake() {
+  G.mode = 'result'; G.child = true; const p = G.last, s = score(p), k = $('keep'), c = k.getContext('2d'), w = k.width, h = k.height;
+  c.fillStyle = '#fbf4e2'; c.fillRect(0, 0, w, h); c.strokeStyle = '#6d2f2b'; c.lineWidth = 5; c.strokeRect(26, 26, w - 52, h - 52); c.lineWidth = 1.5; c.strokeRect(38, 38, w - 76, h - 76);
+  c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#6d2f2b'; c.font = `600 58px ${SERIF}`; c.fillText('The Sixth Rope', w / 2, 108); c.font = `italic 27px ${SERIF}`; c.fillStyle = '#5c4a3c'; c.fillText('Plain Bob Minor, rung on New Year’s Eve', w / 2, 160);
+  const rows = p.rows, per = Math.ceil(rows.length / 3), ch = (h - 330) / per, cw = 42;
+  for (let col = 0; col < 3; col++) {
+    const x0 = w / 2 + (col - 1) * 300 - cw * 2.5, a = col * per, b = Math.min(rows.length, a + per), X = i => x0 + i * cw, Y = r => 222 + (r - a) * ch;
+    c.font = `19px ${SERIF}`; c.fillStyle = 'rgba(92,74,60,.55)'; for (let r = a; r < b; r++) rows[r].forEach((bl, i) => { if (bl !== YOU && bl !== NELL) c.fillText(bl, X(i), Y(r)); });
+    [[NELL, GOLD], [YOU, BLUE]].forEach(([bell, colr]) => { c.strokeStyle = colr; c.lineWidth = 6; c.lineJoin = c.lineCap = 'round'; for (let r = a; r < b - 1; r++) { c.setLineDash(bell === NELL && r < p.both ? [1, 12] : []); c.beginPath(); c.moveTo(X(rows[r].indexOf(bell)), Y(r)); c.lineTo(X(rows[r + 1].indexOf(bell)), Y(r + 1)); c.stroke(); } c.setLineDash([]); });
+    for (let r = a; r < b; r++) rows[r].forEach((bl, i) => { const n = p.notes[r * 6 + i]; if (n.you) { c.fillStyle = n.hit === 'true' ? '#ffd76e' : n.hit === 'miss' ? '#fbf4e2' : '#fff'; c.strokeStyle = bl === YOU ? BLUE : GOLD; c.lineWidth = 2; c.beginPath(); c.arc(X(i), Y(r), 5, 0, 7); c.fill(); c.stroke(); } });
+  }
+  c.fillStyle = '#5c4a3c'; c.font = `italic 26px ${SERIF}`; c.fillText(`Striking ${s.pct}%. Blue is you. Gold was hers.`, w / 2, h - 74);
+  show('end');
+}
+
+/* ----- wiring ----- */
+function pause(on) {
+  if (on && G.mode === 'play') { G.mode = 'pause'; Sound.suspend(); $('hint').hidden = true; show('paused'); $('pause').hidden = true; }
+  else if (!on && G.mode === 'pause') {
+    show(null); clearTimeout(G.resumeTimer);
+    G.resumeTimer = setTimeout(() => {
+      if (G.mode !== 'pause') return;
+      if (document.hidden) { show('paused'); return; }
+      Sound.resume(); G.mode = 'play'; $('pause').hidden = false;
+    }, 1500);
+  }
+}
+function ropeFromX(x) { const p = G.piece; if (!p || settings.oneButton) return null; const ropes = new Set(p.mine.map(n => n.bell)); if (ropes.size < 2) return null; return x < W / 2 ? (p.blue || YOU) : (p.gold || NELL); }
+cv.addEventListener('pointerdown', e => { e.preventDefault(); if (G.mode === 'play') pull(ropeFromX(e.clientX)); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { if (G.mode === 'play') { pause(true); e.preventDefault(); } else if (G.mode === 'pause' && !$('paused').hidden) pause(false); return; }
+  if (G.mode !== 'play' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase(), left = ['f', 'a', 's', 'd', 'arrowleft'].includes(k), right = ['j', 'k', 'l', 'arrowright'].includes(k), any = [' ', 'enter', 'arrowup', 'arrowdown'].includes(k);
+  if (!left && !right && !any) return; e.preventDefault();
+  const p = G.piece, two = new Set(p.mine.map(n => n.bell)).size > 1; pull(any || !two || settings.oneButton ? null : left ? (p.blue || YOU) : (p.gold || NELL));
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (G.mode === 'play') pause(true); else Sound.suspend(); } else if (G.mode !== 'pause') Sound.resume(); });
+addEventListener('resize', layout);
+$('start').onclick = () => { const at = store.get('next', 0); openChapter(at < CHAPTERS.length ? at : 0); };
+$('chapters').onclick = () => { const box = $('chlist'), best = store.get('best', {}); box.innerHTML = ''; CHAPTERS.forEach((ch, i) => { const b = document.createElement('button'), s = document.createElement('span'); s.textContent = ch.month + (best[ch.id] && ch.id !== 'open' ? ` · ${best[ch.id]}%` : ''); b.append(ch.title, s); b.onclick = () => openChapter(i); box.append(b); }); show('chapterspage'); };
+$('practice').onclick = () => show('practicepage');
+$('settings').onclick = () => { G.back = 'title'; show('settingspage'); };
+$('psettings').onclick = () => { G.back = 'paused'; show('settingspage'); };
+document.querySelectorAll('[data-home]').forEach(b => { b.onclick = () => { Sound.resume(); Sound.ambience(null); Sound.pad(0, 0.2); title(); }; });
+$('sback').onclick = () => { store.set('settings', settings); if (G.back === 'title') title(); else show(G.back); };
+$('talk').onclick = nextLine; $('card').onclick = () => { clearTimeout(G.cardTimer); talk(CHAPTERS[G.ch].intro, () => play(G.ch)); };
+$('skip').onclick = e => { e.stopPropagation(); talkLines = []; nextLine(); };
+$('pause').onclick = () => pause(true); $('resume').onclick = () => pause(false);
+const again = () => { Sound.resume(); if (G.ch === null) startPractice(); else play(G.ch); };
+$('restart').onclick = again; $('again').onclick = again; $('next').onclick = () => openChapter(G.ch + 1);
+$('save').onclick = () => $('keep').toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'the-sixth-rope.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
+$('volume').value = settings.volume; $('volume').oninput = e => { settings.volume = +e.target.value; Sound.setVolume(settings.volume); };
+$('offset').value = settings.offset; const offText = () => { $('offsetv').textContent = settings.offset === 0 ? 'none' : `${Math.abs(settings.offset)} ms ${settings.offset > 0 ? 'later' : 'earlier'}`; }; offText(); $('offset').oninput = e => { settings.offset = +e.target.value; offText(); };
+$('gentle').checked = settings.gentle; $('gentle').onchange = e => { settings.gentle = e.target.checked; }; $('onebutton').checked = settings.oneButton; $('onebutton').onchange = e => { settings.oneButton = e.target.checked; };
+function startPractice() {
+  Sound.init(); Sound.resume(); Sound.setVolume(settings.volume); G.ch = null; G.absent = false; G.child = false;
+  const key = $('pmethod').value, two = $('ptwo').checked, blue = two ? Math.min(5, +$('pbell').value) : +$('pbell').value, gold = two ? blue + 1 : 0, r = Ring.rounds(6), body = key === 'rounds' ? Ring.times(r, 24) : key === 'hunt' ? [...Ring.method('hunt'), ...Ring.method('hunt')] : Ring.method(key);
+  setTheme('harvest'); Sound.ambience('harvest');
+  const p = makePiece({ rows: [...Ring.times(r, 4), ...body, ...Ring.times(r, 2)], calls: [{ at: 0, text: 'Look to! Treble’s going… she’s gone' }, ...(key === 'rounds' ? [] : [{ at: 4, text: 'Go, ' + Ring.METHODS[key].name + '!' }]), { at: 4 + body.length, text: 'That’s all' }], gap: +$('pspeed').value, chords: CHORDS.gold, mine: two ? [blue, gold] : [blue] });
+  p.blue = blue; p.gold = gold; p.mineBells = two ? 2 : 1; startPiece(p);
+}
+$('pstart').onclick = startPractice;
+document.querySelectorAll('#settingspage input').forEach(i => i.addEventListener('change', () => store.set('settings', settings)));
+setInterval(schedule, 20);
+title(); requestAnimationFrame(frame);
+</script>
+
+</body>
+</html>
