@@ -39,7 +39,7 @@ var api={TAX:TAX,incomeTax:incomeTax,result:result,takingsFor:takingsFor,plan:pl
 /* k: kit id, n: kit name, c: cover, form: matching free page. costs: [label, amount, period], jobs: [name, minutes, products £, at once].
    Every number is an example for the visitor to change, not an average. */
 var T={
-cleaner:{l:"Cleaner",at:0,k:"x2NuK",n:"UK Cleaning Business Kit",c:"o_1kaiuenn4u6vt0m1e6e1rm3165c1f",form:["cleaning-checklist-template.html","Cleaning checklists"],hours:35,unpaid:8,days:5,
+cleaner:{l:"Cleaner",at:0,k:"x2NuK",n:"UK Cleaning Business Kit",c:"o_1kaj7u0hau601v1s4umu18vs1a",form:["cleaning-checklist-template.html","Cleaning checklists"],hours:35,unpaid:8,days:5,
  tip:"Travel between clients is the big one. Three homes a day with 20 minutes between them is over 3 hours a week.",
  costs:[["Insurance",120,"y"],["Products, cloths and vacuum bags",25,"m"],["Car or travel",35,"w"],["Phone, software and adverts",30,"m"]],
  jobs:[["Regular clean, 2 hours",120,0],["Regular clean, 3 hours",180,0],["Deep clean, half a day",240,8],["End of tenancy clean, 1 bed flat",360,15]]},
