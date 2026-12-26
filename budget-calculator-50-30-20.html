@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>50/30/20 Budget Calculator UK: Weekly, Biweekly or Monthly Pay</title>
-<meta name="description" content="Free UK 50/30/20 budget calculator for weekly, biweekly or monthly pay, with examples for £20,000 to £50,000 salaries. See your needs, wants and savings split.">
+<title>50/30/20 Budget Calculator UK: Biweekly, Weekly or Monthly Pay</title>
+<meta name="description" content="Free UK 50/30/20 budget calculator for biweekly (fortnightly), weekly, 4-weekly or monthly pay. See how much of each pay packet goes to needs, wants and savings.">
 <link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/budget-calculator-50-30-20.html">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
@@ -14,7 +14,7 @@
 <div class="wrap">
 <header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="money-leak-finder.html">Money</a><a href="self-assessment-calculator.html">Tax</a><a href="daily-plan-maker.html">Daily plan</a></nav></header>
 <h1>50/30/20 budget calculator (UK)</h1>
-<p class="lede">The 50/30/20 rule (sometimes written 20/30/50) splits your take-home pay three ways: half for needs, 30% for wants and 20% for savings or paying off debt. Type in your pay, weekly, fortnightly, 4-weekly or monthly, to see your numbers. Nothing you type leaves your device.</p>
+<p class="lede">The 50/30/20 rule (sometimes written 20/30/50) splits your take-home pay three ways: half for needs, 30% for wants and 20% for savings or paying off debt. Type in your pay, whether you get it weekly, every two weeks (biweekly), every 4 weeks or monthly, to see your numbers. Nothing you type leaves your device.</p>
 
 <div class="card">
   <h2>1. Your take-home pay</h2>
@@ -46,6 +46,16 @@
     <div><label for="cs">Saving or overpaying debt now (£ a month)</label><input id="cs" type="number" inputmode="decimal" min="0" placeholder="e.g. 100"></div>
   </div>
   <div id="cmp" style="margin-top:14px"></div>
+</div>
+
+<div class="card" id="biweekly">
+  <h2>50/30/20 on biweekly pay (fortnightly, every two weeks)</h2>
+  <p>Split each pay packet the same way as a monthly one: half for needs, 30% for wants, 20% for savings or debt. This works for any take-home amount, whether it lands weekly, every two weeks or every 4 weeks.</p>
+  <div tabindex="0" role="region" aria-label="50/30/20 split for each pay packet" style="overflow-x:auto;border:1px solid var(--line);border-radius:10px"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th style="text-align:left;padding:6px 4px">Each pay packet</th><th style="text-align:left;padding:6px 4px">Needs (50%)</th><th style="text-align:left;padding:6px 4px">Wants (30%)</th><th style="text-align:left;padding:6px 4px">Savings (20%)</th></tr></thead><tbody><tr><td style="padding:6px 4px;border-top:1px solid var(--line)">£600</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£300</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£180</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£120</td></tr><tr><td style="padding:6px 4px;border-top:1px solid var(--line)">£700</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£350</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£210</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£140</td></tr><tr><td style="padding:6px 4px;border-top:1px solid var(--line)">£800</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£400</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£240</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£160</td></tr><tr><td style="padding:6px 4px;border-top:1px solid var(--line)">£925</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£462.50</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£277.50</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£185</td></tr><tr><td style="padding:6px 4px;border-top:1px solid var(--line)">£1,000</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£500</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£300</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£200</td></tr><tr><td style="padding:6px 4px;border-top:1px solid var(--line)">£1,200</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£600</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£360</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£240</td></tr><tr><td style="padding:6px 4px;border-top:1px solid var(--line)">£1,500</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£750</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£450</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£300</td></tr><tr><td style="padding:6px 4px;border-top:1px solid var(--line)">£1,850</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£925</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£555</td><td style="padding:6px 4px;border-top:1px solid var(--line)">£370</td></tr></tbody></table></div>
+  <p style="margin-top:12px"><b>Example, paid every two weeks:</b> you take home £925 each time. Put £462.50 towards needs, £277.50 towards wants and £185 into savings or debt. Over 26 pay days that's £24,050 a year, or about £2,004 a month.</p>
+  <p><b>Example, paid every 4 weeks:</b> you take home £1,850 each time, so it's £925, £555 and £370. Over 13 pay days that's the same £24,050 a year.</p>
+  <p><b>Bills go out monthly, but you're paid every two weeks?</b> Put half a month's bills into a separate bills account every pay day (a full month's if you're paid every 4 weeks). It works best if the account starts with a month's bills already in it. Nothing spare to start with? Use each pay packet for the bills due before the next one, and put what you can from the extra pay days into the bills account until it holds a month's bills.</p>
+  <p><b>Which months have three pay days in 2027?</b> If you're paid every other Friday and your first pay day of the year is 8 January, it's April and October. If it's 15 January, because New Year's Day pay came early, it's July and December. If you're paid on 1 January itself, January has three as well, and you get 27 pay days instead of 26.</p>
 </div>
 
 <div class="card">
@@ -85,7 +95,7 @@
 </div>
 <div class="card noprint" style="margin-top:14px">
   <h3>Prefer a spreadsheet? UK Budget Spreadsheet 2027</h3>
-  <p>For Excel, Google Sheets and LibreOffice. Each month runs from pay day to pay day, with UK bills like Council Tax and the TV Licence ready to go, a bills tracker, sinking funds, debt payoff by snowball or avalanche with your debt-free date, and a net worth tracker. £8, instant download.</p>
+  <p>For Excel, Google Sheets and LibreOffice. Each month runs from pay day to pay day, with UK bills like Council Tax and the TV Licence ready to go, a bills tracker, sinking funds, debt payoff by snowball or avalanche with your debt-free date, and a net worth tracker. Paid weekly, every two weeks or every 4 weeks? Use its calendar months and log each wage as it lands. £8, instant download.</p>
   <a class="btn" href="https://payhip.com/b/j1lyx">See the Budget Spreadsheet</a>
   <p style="margin:10px 0 0;font-size:14px">Want the printables too? The <a href="https://payhip.com/b/j2Xg1">New Year Money Bundle</a> has the Budget Spreadsheet, the Money Reset Kit and the Habit &amp; Goal Tracker 2027: £12 for all three. Separately they're £16 in the New Year sale, or £18 at normal prices.</p>
 </div>
@@ -96,6 +106,7 @@
 (function(){
   function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0}
   function gbp(n){return "£"+Math.round(n).toLocaleString("en-GB")}
+  function pc(n){return Math.abs(n-Math.round(n))<.005?gbp(n):"£"+n.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})}
   function line(name,now,target,isSave){
     var d=now-target;
     if(isSave){return "<p>"+name+": "+gbp(now)+" vs "+gbp(target)+". "+(d>=0?'<span class="ok">On track.</span>':'<span class="over">'+gbp(-d)+' a month short.</span>')+"</p>"}
@@ -104,7 +115,7 @@
   function draw(){
     var fq=+document.getElementById("freq").value,t=v("pay")*fq/12+v("other"),n=t*.5,w=t*.3,s=t*.2;
     var pp=v("pay"),nm={13:"4-weekly",26:"fortnightly",52:"weekly"}[fq];
-    document.getElementById("perpay").innerHTML=nm?"From each "+nm+" pay day: <b>"+gbp(pp*.5)+"</b> needs, <b>"+gbp(pp*.3)+"</b> wants and <b>"+gbp(pp*.2)+"</b> savings or debt.":"";
+    document.getElementById("perpay").innerHTML=nm?"From each "+nm+" pay day: <b>"+pc(pp*.5)+"</b> needs, <b>"+pc(pp*.3)+"</b> wants and <b>"+pc(pp*.2)+"</b> savings or debt.":"";
     var nt={13:"Paid every 4 weeks? You get 13 pay days a year, so one month in the year has two.",26:"Paid fortnightly? You get 26 pay days a year, so two months in the year have three.",52:"Paid weekly? You get 52 pay days a year, so four months in the year have five."}[fq];
     document.getElementById("note13").style.display=nt?"":"none";if(nt)document.getElementById("n13").textContent=nt;
     document.getElementById("wkline").style.display=fq===52?"none":"";
