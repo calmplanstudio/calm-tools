@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Payments on Account Calculator UK: What You Pay in January and July</title>
-<meta name="description" content="Free UK payments on account calculator. Enter your 2025-26 Self Assessment bill and see what's due on 31 January 2027 and 31 July 2027, including your first year of payments on account.">
+<title>Payments on Account Calculator 2025-26: Your January 2027 Bill</title>
+<meta name="description" content="Free UK payments on account calculator. Enter your 2025-26 Self Assessment bill and see what's due on 31 January 2027 and 31 July 2027, with first-year examples from £15,000 to £50,000 profit.">
 <link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/payments-on-account-calculator.html">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -20,6 +20,11 @@ table.sum tr.total td{border-bottom:0;font-size:17px}
 details{border-top:1px solid var(--line);padding:12px 0}
 details summary{font-weight:600;cursor:pointer}
 details p{margin:8px 0 0}
+.scr{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:0 0 12px}
+table.tt{width:100%;border-collapse:collapse;font-size:14px}
+table.tt th,table.tt td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+table.tt thead th{border-top:0;background:var(--tint)}
+@media (max-width:560px){table.tt{font-size:13px}table.tt th,table.tt td{padding:7px 6px}}
 </style>
 </head>
 <body>
@@ -30,7 +35,7 @@ details p{margin:8px 0 0}
 
 <div class="card">
 <div class="field"><label for="bill">Tax still to pay through Self Assessment for 2025-26 (income tax and Class 4 NI, after PAYE, before payments on account)</label><div class="money"><input id="bill" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
-<div class="field"><label for="paye">Income tax already taken at source for 2025-26 (PAYE, for example)</label><div class="money"><input id="paye" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+<div class="field"><label for="paye">Income tax already taken at source for 2025-26 (PAYE or CIS, for example)</label><div class="money"><input id="paye" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
 <div class="field"><label for="paid">Payments on account you already made for 2025-26 (0 if this is your first year)</label><div class="money"><input id="paid" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
 <p style="font-size:14px;color:var(--soft)">Don't know your bill yet? <a href="self-assessment-calculator.html">Estimate it with the free tax calculator</a>.</p>
 </div>
@@ -47,17 +52,27 @@ details p{margin:8px 0 0}
 </div>
 
 <div class="card">
-<h2>Payments on account examples: your first year</h2>
+<h2>First year self-employed: your January bill by profit</h2>
+<p>What a first-year sole trader owes for 2025-26 if self-employment is their only income. England, Wales and Northern Ireland, before any student loan.</p>
+<div class="scr" tabindex="0" role="region" aria-label="January 2027 bill by profit"><table class="tt"><thead><tr><th>2025-26 profit</th><th>Tax and Class 4 NI</th><th>Due 31 Jan 2027</th><th>Due 31 Jul 2027</th></tr></thead><tbody><tr><td><b>£15,000</b></td><td>£631.80</td><td>£631.80</td><td>£0.00</td></tr><tr><td><b>£16,000</b></td><td>£891.80</td><td>£891.80</td><td>£0.00</td></tr><tr><td><b>£18,000</b></td><td>£1,411.80</td><td>£2,117.70</td><td>£705.90</td></tr><tr><td><b>£20,000</b></td><td>£1,931.80</td><td>£2,897.70</td><td>£965.90</td></tr><tr><td><b>£25,000</b></td><td>£3,231.80</td><td>£4,847.70</td><td>£1,615.90</td></tr><tr><td><b>£30,000</b></td><td>£4,531.80</td><td>£6,797.70</td><td>£2,265.90</td></tr><tr><td><b>£40,000</b></td><td>£7,131.80</td><td>£10,697.70</td><td>£3,565.90</td></tr><tr><td><b>£50,000</b></td><td>£9,731.80</td><td>£14,597.70</td><td>£4,865.90</td></tr></tbody></table></div>
+<p class="hint" style="margin:0">Example: on £20,000 profit you pay 20% Income Tax and 6% Class 4 National Insurance on the £7,430 above £12,570. That's £1,931.80. Half again (£965.90) is your first payment on account, so £2,897.70 is due on 31 January 2027. At £15,000 and £16,000 the bill is under £1,000, so there's nothing extra to pay.</p>
+</div>
+
+<div class="card">
+<h2>Payments on account examples by bill size</h2>
 <p>If 2025-26 is your first Self Assessment bill of £1,000 or more, here's what you'd pay, assuming the bill is all income tax and Class 4 National Insurance, and none of your tax is taken through PAYE.</p>
 <div tabindex="0" role="region" aria-label="Payments on account examples for a first year" style="overflow-x:auto;border:1px solid var(--line);border-radius:10px"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th style="text-align:left;padding:6px">2025-26 bill</th><th style="text-align:left;padding:6px">Due 31 Jan 2027</th><th style="text-align:left;padding:6px">Due 31 Jul 2027</th><th style="text-align:left;padding:6px">Total in 2027</th></tr></thead><tbody><tr><td style="padding:6px;border-top:1px solid var(--line)">£1,500</td><td style="padding:6px;border-top:1px solid var(--line)">£2,250</td><td style="padding:6px;border-top:1px solid var(--line)">£750</td><td style="padding:6px;border-top:1px solid var(--line)">£3,000</td></tr><tr><td style="padding:6px;border-top:1px solid var(--line)">£3,000</td><td style="padding:6px;border-top:1px solid var(--line)">£4,500</td><td style="padding:6px;border-top:1px solid var(--line)">£1,500</td><td style="padding:6px;border-top:1px solid var(--line)">£6,000</td></tr><tr><td style="padding:6px;border-top:1px solid var(--line)">£5,000</td><td style="padding:6px;border-top:1px solid var(--line)">£7,500</td><td style="padding:6px;border-top:1px solid var(--line)">£2,500</td><td style="padding:6px;border-top:1px solid var(--line)">£10,000</td></tr><tr><td style="padding:6px;border-top:1px solid var(--line)">£10,000</td><td style="padding:6px;border-top:1px solid var(--line)">£15,000</td><td style="padding:6px;border-top:1px solid var(--line)">£5,000</td><td style="padding:6px;border-top:1px solid var(--line)">£20,000</td></tr></tbody></table></div>
-<p class="hint" style="margin-top:10px">Example: a £3,000 bill means £4,500 on 31 January 2027 (the £3,000 plus a £1,500 first payment on account for 2026-27) and £1,500 on 31 July 2027. If your 2026-27 bill turns out to be £3,000 too, you'll have nothing more to pay for it in January 2028, just your next payment on account. 31 January 2027 is a Sunday and 31 July 2027 a Saturday: unless you use Faster Payments or a debit or credit card, the money must reach HMRC by Friday 29 January and Friday 30 July.</p>
+<p class="hint" style="margin-top:10px">Example: a £3,000 bill means £4,500 on 31 January 2027 (the £3,000 plus a £1,500 first payment on account for 2026-27) and £1,500 on 31 July 2027. If your 2026-27 bill turns out to be £3,000 too, you'll have nothing more to pay for it in January 2028, just your next payment on account. 31 January 2027 is a Sunday and 31 July 2027 a Saturday: unless you use Faster Payments or a debit or corporate credit card, the money must reach HMRC by Friday 29 January and Friday 30 July. HMRC doesn't accept personal credit cards.</p>
 </div>
 <div class="card">
 <h2>How payments on account work</h2>
-<details open><summary>Who has to make them</summary><p>You make payments on account if your last Self Assessment bill was £1,000 or more, unless more than 80% of all the tax you owed was already taken at source, for example through PAYE.</p></details>
+<details open><summary>Who has to make them</summary><p>You make payments on account if your last Self Assessment bill was £1,000 or more, unless more than 80% of all the tax you owed was already taken at source, for example through PAYE or CIS.</p></details>
 <details><summary>How much they are</summary><p>Each payment is half of your last tax bill (income tax and Class 4 National Insurance). The first is due on 31 January, the second on 31 July. Class 2 National Insurance, capital gains tax and student loan repayments are never included.</p></details>
 <details><summary>Why the first year hurts</summary><p>In your first year you pay the whole of last year's bill plus half of it again as your first payment on account, all on 31 January. That's 150% of your bill in one go.</p></details>
 <details><summary>If you'll earn less next year</summary><p>You can ask HMRC to reduce your payments on account, online or with form SA303. If you reduce them too far you'll pay interest on the shortfall.</p></details>
+<details><summary>Are payments on account compulsory?</summary><p>Yes, if your last bill was £1,000 or more and 80% or less of your tax was taken at source. You can only reduce them if you expect to owe less for 2026-27 than you did for 2025-26.</p></details>
+<details><summary>What if I can't afford the January payment?</summary><p>File your return on time anyway: the £100 late filing penalty is separate from the tax. HMRC may let you pay in instalments with a payment plan. See <a href="https://www.gov.uk/difficulties-paying-hmrc" rel="noopener">GOV.UK: if you cannot pay your tax bill on time</a>. Interest is charged on tax paid late, and there's a penalty of 5% of any tax still unpaid 30 days after the deadline, and again at 6 and 12 months. So contact HMRC before then. See what you could owe with the <a href="self-assessment-late-penalty-calculator.html">late penalty calculator</a>.</p></details>
+<details><summary>Do payments on account go on my tax return?</summary><p>No, you don't add them to your expenses or your income. HMRC takes them off your next bill.</p></details>
 </div>
 
 <div class="card noprint">

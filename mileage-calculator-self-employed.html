@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mileage Calculator for Self-Employed UK (45p 2025-26, 55p 2026-27)</title>
-<meta name="description" content="Free UK mileage calculator for sole traders. Log business journeys by car, van or motorbike and see your simplified expenses mileage claim for 2025-26 or 2026-27.">
+<meta name="description" content="Free UK mileage calculator for sole traders. Log business journeys by car, van or motorbike and see your claim for 2025-26 or 2026-27, with a table from 1,000 to 20,000 miles.">
 <link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/mileage-calculator-self-employed.html">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -18,6 +18,14 @@ table.sum tr.total td{border-bottom:0;font-size:17px}
 .note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
 @media (max-width:560px){.trip{grid-template-columns:1fr 80px 30px}.trip .d{grid-column:1/-1}}
 @media print{.noprint{display:none}}
+.scr{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:0 0 12px}
+table.tt{width:100%;border-collapse:collapse;font-size:14px}
+table.tt th,table.tt td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+table.tt thead th{border-top:0;background:var(--tint)}
+@media (max-width:560px){table.tt{font-size:13px}table.tt th,table.tt td{padding:7px 6px}}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{font-weight:600;cursor:pointer}
+details p{margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -28,7 +36,7 @@ table.sum tr.total td{border-bottom:0;font-size:17px}
 
 <div class="card">
 <div class="field"><label for="yr">Tax year</label>
-<select id="yr"><option value="2025">2025-26 (6 Apr 2025 to 5 Apr 2026)</option><option value="2026">2026-27 (from 6 Apr 2026)</option></select></div>
+<select id="yr"><option value="2025">2025-26 (to April 2026)</option><option value="2026">2026-27 (from April 2026)</option></select></div>
 <div class="field"><label for="veh">Vehicle</label>
 <select id="veh"><option value="car">Car or van</option><option value="moto">Motorcycle</option></select></div>
 <div class="field" id="priorWrap"><label for="prior">Business miles already logged this tax year (cars and vans)</label><input id="prior" type="number" min="0" inputmode="decimal" placeholder="0"></div>
@@ -53,6 +61,21 @@ table.sum tr.total td{border-bottom:0;font-size:17px}
 <div class="card">
 <h2>Before you claim</h2>
 <p>Only business journeys count: driving to see a client, to a job, or to buy supplies. Your normal trip between home and a permanent workplace doesn't. You can't use the mileage rate for a vehicle you've claimed capital allowances on, or whose costs you've already claimed as a business expense. Cars built for commercial use, such as black cabs or dual-control driving school cars, can't use it. Once you use it for a vehicle you keep using it for as long as you have that vehicle.</p>
+</div>
+
+<div class="card noprint">
+<h2>How much can I claim for my miles?</h2>
+<p>Car or van, self-employed. Use the 2025-26 column for the tax return due on 31 January 2027.</p>
+<div class="scr" tabindex="0" role="region" aria-label="Mileage claim by number of miles"><table class="tt"><thead><tr><th>Business miles</th><th>2025-26 claim (45p)</th><th>2025-26 tax saved*</th><th>2026-27 claim (55p)</th></tr></thead><tbody><tr><td><b>1,000</b></td><td>£450</td><td>£117.00</td><td>£550</td></tr><tr><td><b>2,000</b></td><td>£900</td><td>£234.00</td><td>£1,100</td></tr><tr><td><b>3,000</b></td><td>£1,350</td><td>£351.00</td><td>£1,650</td></tr><tr><td><b>5,000</b></td><td>£2,250</td><td>£585.00</td><td>£2,750</td></tr><tr><td><b>8,000</b></td><td>£3,600</td><td>£936.00</td><td>£4,400</td></tr><tr><td><b>10,000</b></td><td>£4,500</td><td>£1,170.00</td><td>£5,500</td></tr><tr><td><b>12,000</b></td><td>£5,000</td><td>£1,300.00</td><td>£6,000</td></tr><tr><td><b>15,000</b></td><td>£5,750</td><td>£1,495.00</td><td>£6,750</td></tr><tr><td><b>20,000</b></td><td>£7,000</td><td>£1,820.00</td><td>£8,000</td></tr></tbody></table></div>
+<p class="hint" style="margin:0">After 10,000 miles in a tax year the rate is 25p in both years. *About 26p for each £1 claimed (20% Income Tax plus 6% Class 4 National Insurance), if all of that profit is in the basic-rate band. It's less if your income is close to or below £12,570, and more for higher-rate taxpayers. Scottish rates differ.</p>
+</div>
+
+<div class="card noprint">
+<h2>Common questions</h2>
+<details open><summary>Is it 45p or 55p on the tax return due in January 2027?</summary><p>45p. That return covers 6 April 2025 to 5 April 2026, before the rate went up. Use 55p only for journeys from 6 April 2026, which go on the return due by 31 January 2028.</p></details>
+<details><summary>Which box does mileage go in on my tax return?</summary><p>Box 12 on the short self-employment pages (SA103S) or box 20 on the full pages (SA103F). See <a href="sa103s-boxes-explained.html">which box every other expense goes in</a>.</p></details>
+<details><summary>Can I claim fuel as well as mileage?</summary><p>Not for the same vehicle. The rate per mile already covers fuel, insurance, servicing, repairs and road tax. You can add parking, tolls and train fares for business trips.</p></details>
+<details><summary>What records do I need?</summary><p>Keep a log of each business journey: the date, where you went, why, and the miles. You don't send it with your return, but HMRC can ask to see it. Use the calculator above or the <a href="mileage-log-template-uk.html">free mileage log template</a>.</p></details>
 </div>
 
 <div class="card noprint">
