@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Self Assessment Late Penalty Calculator UK 2025-26: Filing &amp; Payment</title>
-<meta name="description" content="Free calculator for HMRC Self Assessment late filing and late payment penalties on your 2025-26 return, due 31 January 2027. See what you'd owe and when it goes up.">
+<title>Late Tax Return Penalty Calculator UK: Fines for 2025-26 by Date</title>
+<meta name="description" content="File your 2025-26 tax return one day late and it's a £100 fine, even if you owe nothing. From 1 May 2027 it's £10 a day more. See your total.">
 <link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/self-assessment-late-penalty-calculator.html">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -19,6 +19,13 @@ table.sum td{padding:8px 0;border-bottom:1px solid var(--line)}
 table.sum td:last-child{text-align:right;font-weight:600;white-space:nowrap}
 table.sum tr.total td{border-bottom:0;font-size:17px}
 .note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
+.scr{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+table.tt{width:100%;border-collapse:collapse;font-size:14px}
+table.tt th,table.tt td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+table.tt thead th{border-top:0;background:var(--tint)}
+.sm{color:var(--soft);font-size:13px}
+@media (max-width:560px){table.tt{font-size:13px}table.tt th,table.tt td{padding:7px 6px}}
+@media (max-width:380px){table.tt{font-size:12px}table.tt th,table.tt td{padding:7px 3px}}
 details{border-top:1px solid var(--line);padding:12px 0}
 details summary{font-weight:600;cursor:pointer}
 details p{margin:8px 0 0}
@@ -27,14 +34,15 @@ details p{margin:8px 0 0}
 <body>
 <div class="wrap">
 <header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="self-assessment-calculator.html">Tax</a><a href="self-employed-expenses-checklist.html">Expenses</a><a href="index.html#shop">Shop</a></nav></header>
-<h1>Self Assessment late penalty calculator</h1>
+<h1>Late tax return penalty calculator</h1>
 <p style="margin:-6px 0 10px;color:var(--soft);font-size:14px">For the 2025-26 tax return, due online by 31 January 2027.</p>
-<p class="lede">Missed the 31 January deadline, or worried you might? Enter your tax bill and when you filed and paid, and see the penalties HMRC would charge, and when they go up.</p>
+<p class="lede">File your Self Assessment return even one day late and the fine is £100, even if you owe no tax. From 1 May 2027 it grows by £10 a day, up to £900 more. Paying late costs extra. Enter your bill and dates to see your total.</p>
 
 <div class="card">
-<div class="field"><label for="tax">Tax due on your 2025-26 return (what you owe through Self Assessment, not counting payments on account for 2026-27)</label><div class="money"><input id="tax" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+<div class="field"><label for="tax">Your whole Self Assessment bill for 2025-26 (before taking off anything you've already paid, and not counting payments on account for 2026-27)</label><div class="money"><input id="tax" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
+<div class="field"><label for="early">How much of that did you pay by 31 January 2027? Include payments on account for 2025-26. Leave blank if none.</label><div class="money"><input id="early" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div></div>
 <div class="field"><label for="filed">Date you filed (or will file) your return online</label><input id="filed" type="date"></div>
-<div class="field"><label for="paid">Date you paid (or will pay) the tax in full</label><input id="paid" type="date"></div>
+<div class="field"><label for="paid">Date you paid (or will pay) the rest in full</label><input id="paid" type="date"></div>
 <p style="font-size:14px;color:var(--soft);margin-top:0">Leave a date blank and we'll use today's date.</p>
 </div>
 
@@ -46,17 +54,40 @@ details p{margin:8px 0 0}
 <tr><td>Late filing: 6 months late (5% of tax or £300)</td><td id="f3">£0.00</td></tr>
 <tr><td>Late filing: 12 months late (5% of tax or £300)</td><td id="f4">£0.00</td></tr>
 <tr><td>Late payment: 5% at each of 30 days, 6 and 12 months</td><td id="p1">£0.00</td></tr>
-<tr class="total"><td>Total penalties</td><td id="tot">£0.00</td></tr>
+<tr><td>Interest on tax paid late, at 8% a year</td><td id="int">£0.00</td></tr>
+<tr class="total"><td>Total</td><td id="tot">£0.00</td></tr>
 </table>
 <div class="note" id="why">Enter your figures to see your penalties.</div>
 </div>
 
 <div class="card">
+<h2>Tax return one day late, or months late: the fine if you owe no tax</h2>
+<p>You still pay for a late return, even with a bill of £0. If you've been asked to file for 2025-26 and haven't by 31 January 2027, this is the total:</p>
+<div class="scr" tabindex="0" role="region" aria-label="Late tax return fines if you owe no tax"><table class="tt"><thead><tr><th>You file on</th><th>Total fine</th></tr></thead><tbody><tr><td><b>1 February 2027<br><span class="sm">1 day late</span></b></td><td>£100</td></tr><tr><td><b>3 March 2027<br><span class="sm">31 days late</span></b></td><td>£100</td></tr><tr><td><b>1 May 2027<br><span class="sm">3 months late</span></b></td><td>£110</td></tr><tr><td><b>1 June 2027<br><span class="sm">4 months late</span></b></td><td>£420</td></tr><tr><td><b>3 August 2027<br><span class="sm">6 months late</span></b></td><td>£1,300</td></tr><tr><td><b>3 February 2028<br><span class="sm">12 months late</span></b></td><td>£1,600</td></tr></tbody></table></div>
+<p class="sm">If you didn't need to send a return at all, <a href="https://www.gov.uk/check-if-you-need-tax-return" rel="noopener">check on GOV.UK</a> and tell HMRC. If they agree, they cancel the penalty.</p>
+</div>
+
+<div class="card">
+<h2>Late tax return and late payment: the total by what you owe</h2>
+<p>This is what you'd pay on top of the tax itself if you file and pay everything on the same late day. It includes fines and interest, to the nearest pound, and assumes you'd paid nothing towards the bill before the deadline.</p>
+<div class="scr" tabindex="0" role="region" aria-label="Total penalties and interest by tax owed"><table class="tt"><thead><tr><th>You file and pay on</th><th>Owe £1,000</th><th>Owe £3,000</th><th>Owe £5,000</th><th>Owe £10,000</th></tr></thead><tbody><tr><td><b>1 Feb 2027</b></td><td>£100</td><td>£101</td><td>£101</td><td>£102</td></tr><tr><td><b>3 Mar 2027</b></td><td>£157</td><td>£270</td><td>£384</td><td>£668</td></tr><tr><td><b>1 May 2027</b></td><td>£180</td><td>£319</td><td>£459</td><td>£807</td></tr><tr><td><b>1 Jun 2027</b></td><td>£497</td><td>£650</td><td>£803</td><td>£1,185</td></tr><tr><td><b>3 Aug 2027</b></td><td>£1,440</td><td>£1,721</td><td>£2,002</td><td>£2,903</td></tr><tr><td><b>3 Feb 2028</b></td><td>£1,831</td><td>£2,292</td><td>£2,753</td><td>£4,307</td></tr></tbody></table></div>
+</div>
+
+<div class="card">
+<h2>Filed on time but paid late?</h2>
+<p>There's no £100 fine. You pay interest from 1 February, and a 5% penalty on any tax still unpaid after 2 March 2027. For each £1,000 you owe:</p>
+<div class="scr" tabindex="0" role="region" aria-label="Filed on time but paid late"><table class="tt"><thead><tr><th>You pay on</th><th>Penalty</th><th>Interest</th><th>Total</th></tr></thead><tbody><tr><td><b>7 Feb 2027</b></td><td>£0</td><td>£1.53</td><td>£1.53</td></tr><tr><td><b>2 Mar 2027</b></td><td>£0</td><td>£6.58</td><td>£6.58</td></tr><tr><td><b>3 Mar 2027</b></td><td>£50</td><td>£6.79</td><td>£56.79</td></tr><tr><td><b>3 Aug 2027</b></td><td>£100</td><td>£40.33</td><td>£140.33</td></tr><tr><td><b>3 Feb 2028</b></td><td>£150</td><td>£80.66</td><td>£230.66</td></tr></tbody></table></div>
+<p class="sm">Interest is worked out at 8% a year, HMRC's rate since 24 November 2026. It can change when the Bank of England changes its rate.</p>
+</div>
+
+<div class="card">
 <h2>How the penalties work</h2>
-<details open><summary>Filing late</summary><p>If your online return arrives after 31 January 2027 you get a £100 penalty straight away, even if you owe no tax or pay on time. After 3 months HMRC adds £10 a day, up to £900. After 6 months there's a further 5% of the tax due or £300, whichever is more, and the same again after 12 months.</p></details>
-<details><summary>Paying late</summary><p>On top of any filing penalties, you're charged 5% of the tax still unpaid 30 days after the deadline, again at 6 months and again at 12 months. HMRC also charges interest on tax paid late, from the day after it was due. This calculator doesn't include interest because the rate changes.</p></details>
-<details><summary>If you have a reasonable excuse</summary><p>You can appeal a penalty if you had a reasonable excuse, such as a serious illness or a bereavement, and filed or paid as soon as you could. If you can't pay in full, you may be able to set up a payment plan with HMRC, which can stop late payment penalties building up.</p></details>
-<details><summary>Making Tax Digital</summary><p>Even if you've joined Making Tax Digital for Income Tax, the penalties on this page still apply to your 2025-26 return. HMRC's new points-based late filing penalties and new late payment penalties start with the 2026-27 tax year (return due 31 January 2028).</p></details>
+<details open><summary>Filing late</summary><p>If your online return arrives after 31 January 2027 you get a £100 penalty straight away, even if you owe no tax or pay on time. After 3 months HMRC adds £10 a day, up to £900. After 6 months there's a further 5% of the tax due or £300, whichever is more, and the same again after 12 months. That 5% is based on your whole bill for the year, even if you've already paid some or all of it. The 12-month penalty can be higher if HMRC decides you held back information on purpose.</p></details>
+<details><summary>Paying late</summary><p>On top of any filing penalties, you're charged 5% of the tax still unpaid 30 days after the deadline, again at 6 months and again at 12 months. HMRC also charges interest on tax paid late, from the day after it was due. 31 January 2027 is a Sunday, so pay by Faster Payments or debit card if you're leaving it to that weekend. The rate is 8% a year (checked 28 December 2026), and we've used it for the whole time.</p></details>
+<details><summary>If you have a reasonable excuse</summary><p>You can appeal a penalty if you had a reasonable excuse, such as a serious illness or a bereavement, and filed or paid as soon as you could. You usually have 30 days from the date on the penalty notice. Send the late return first, because HMRC won't look at an appeal against a late filing penalty until it has the return.</p></details>
+<details><summary>If you can't pay the bill</summary><p>File the return anyway: that stops the filing fines, which are separate from the tax. Then ask HMRC for a <a href="https://www.gov.uk/difficulties-paying-hmrc/pay-in-instalments" rel="noopener">payment plan</a> before 3 March 2027. If it's agreed by then and you keep to it, you don't get the 5% late payment penalties. You still pay interest.</p></details>
+<details><summary>Does the first payment on account count?</summary><p>If you also owe a payment on account for 2026-27 on 31 January 2027, paying that part late adds interest straight away, but not the 5% penalty in March. So leave it out of the calculator. <a href="payments-on-account-calculator.html">See what's due when</a>.</p></details>
+<details><summary>Making Tax Digital</summary><p>If you joined Making Tax Digital for Income Tax from 6 April 2026, the penalties on this page still apply to your 2025-26 return. HMRC's new points-based late filing penalties and new late payment penalties start with your 2026-27 return, due 31 January 2028. If you signed up earlier as a volunteer, you may already be on the new penalties, so don't rely on this calculator. Check your letter from HMRC and <a href="https://www.gov.uk/guidance/penalties-for-income-tax-self-assessment-volunteers" rel="noopener">GOV.UK's page for volunteers</a>.</p></details>
 </div>
 
 <div class="card noprint">
@@ -75,24 +106,24 @@ const D=s=>new Date(s+'T12:00:00Z');const day=864e5;
 const DUE=D('2027-01-31'),D3=D('2027-04-30'),D6=D('2027-07-31'),D12=D('2028-01-31'),P30=D('2027-03-02'),PAY6=D('2027-08-02'),PAY12=D('2028-02-02');
 const today=()=>{const t=new Date();return D(t.toISOString().slice(0,10))};
 const K='cpsPen';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
-['tax','filed','paid'].forEach(id=>{const e=document.getElementById(id);if(S[id])e.value=S[id];e.addEventListener('input',calc)});
+['tax','early','filed','paid'].forEach(id=>{const e=document.getElementById(id);if(S[id])e.value=S[id];e.addEventListener('input',calc)});
 function calc(){
  const v=id=>document.getElementById(id).value;
- try{localStorage.setItem(K,JSON.stringify({tax:v('tax'),filed:v('filed'),paid:v('paid')}))}catch(e){}
- const tax=Math.max(0,+v('tax')||0),fd=v('filed')?D(v('filed')):today(),pd=v('paid')?D(v('paid')):today();
+ try{localStorage.setItem(K,JSON.stringify({tax:v('tax'),early:v('early'),filed:v('filed'),paid:v('paid')}))}catch(e){}
+ const tax=Math.max(0,+v('tax')||0),owed=Math.max(0,tax-Math.max(0,+v('early')||0)),fd=v('filed')?D(v('filed')):today(),pd=v('paid')?D(v('paid')):today();
  const f1=fd>DUE?100:0;
  const f2=fd>D3?Math.min(90,Math.round((fd-D3)/day))*10:0;
  const big=Math.max(0.05*tax,300);
  const f3=fd>D6?big:0,f4=fd>D12?big:0;
- let n=0;if(tax>0){if(pd>P30)n++;if(pd>PAY6)n++;if(pd>PAY12)n++}
- const p1=n*0.05*tax;
+ let n=0;if(owed>0){if(pd>P30)n++;if(pd>PAY6)n++;if(pd>PAY12)n++}
+ const p1=n*0.05*owed;const int=pd>DUE?owed*0.08*Math.round((pd-DUE)/day)/365:0;
  const set=(id,x)=>document.getElementById(id).textContent=f(x);
- set('f1',f1);set('f2',f2);set('f3',f3);set('f4',f4);set('p1',p1);set('tot',f1+f2+f3+f4+p1);
+ set('f1',f1);set('f2',f2);set('f3',f3);set('f4',f4);set('p1',p1);set('int',int);set('tot',f1+f2+f3+f4+p1+int);
  const w=document.getElementById('why');const tot=f1+f2+f3+f4+p1;
- if(!tot){w.textContent=fd<=DUE&&pd<=DUE?'Filed and paid by 31 January 2027: no penalties.':'No penalties on these dates. Interest may still apply to any tax paid after 31 January 2027.';return}
+ if(!tot){w.textContent=fd<=DUE&&pd<=DUE?'Filed and paid by 31 January 2027: no penalties.':int?`No penalties on these dates, but about ${f(int)} in interest because the tax was paid after 31 January 2027.`:'No penalties on these dates.';return}
  let next='';
  if(fd>DUE&&fd<=D3)next=' File before 1 May 2027 to avoid the £10 daily penalties.';else if(fd>D3&&fd<=D6)next=' File by 31 July 2027 to avoid the 6-month penalty.';
- w.textContent=`On these dates, HMRC's penalties would come to about ${f(tot)}, plus interest on any tax paid after 31 January 2027.`+next+(n?` The late payment penalty is 5% of the tax unpaid at each point; this assumes the whole ${f(tax)} was unpaid until you paid.`:'');
+ w.textContent=`On these dates, HMRC's penalties would come to about ${f(tot)}`+(int?`, plus about ${f(int)} in interest.`:'.')+next+(n?` The late payment penalty is 5% of the tax unpaid at each point; this assumes ${f(owed)} was unpaid until you paid.`:'');
 }
 calc();
 </script>
