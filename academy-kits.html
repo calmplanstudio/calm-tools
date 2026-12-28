@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client Paperwork With Your Academy's Logo | Calm Plan Studio</title>
+<meta name="description" content="A UK business paperwork kit for training academies to give their students, with your own logo and welcome page. £35 for a year, for all your students.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two canvas{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tabs button{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500;padding:7px 13px;border-radius:20px;font-size:14px}
+.tabs button[aria-pressed="true"]{border-color:var(--accent);background:var(--tint);color:var(--accent);font-weight:600}
+.buy{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px}
+.f{margin:0 0 14px}.f label{display:block;font-weight:600;margin:0 0 4px}
+.f input,.f textarea{width:100%;box-sizing:border-box;font:inherit;padding:9px 11px;border:1px solid #8d8a97;border-radius:8px;background:#fff;color:inherit}
+.f input[type=color]{width:76px;height:42px;padding:4px}
+#msg{min-height:1.5em;margin:10px 0 0;font-weight:600}
+dt{font-weight:600;margin-top:12px}dd{margin:4px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="#own">Add your logo</a></nav></header>
+<h1 id="h">Client paperwork for your students, with your logo on it</h1>
+<p class="lede" id="lede"></p>
+
+<div class="card">
+<div class="tabs" id="tabs" role="group" aria-label="Choose a kit"></div>
+<div class="two"><canvas id="c1" role="img" aria-label="Kit cover with your academy's name"></canvas><canvas id="c2" role="img" aria-label="Your welcome page"></canvas></div>
+<p class="hint" style="margin:10px 0 0">A preview of the cover and your welcome page. Add your logo, colour and words below and it updates as you type.</p>
+</div>
+
+<div class="card">
+<h2>What each student gets</h2>
+<ul class="list">
+<li id="forms"></li>
+<li>An Excel and Google Sheets workbook for prices, quotes, invoices and who still owes them money.</li>
+<li>Pages they can type into or print, in A4, US Letter and an ink-saver version.</li>
+</ul>
+<h2 style="margin-top:16px">What you get</h2>
+<ul class="list">
+<li>Your logo on the cover, a welcome page in your colour, and your name at the foot of every form page.</li>
+<li>One price for a year, for all your own students. They keep their copy.</li>
+</ul>
+<p style="margin:16px 0 8px"><b style="font-size:26px">£35</b> for 12 months, one kit</p>
+<a class="buy" id="buy" href="https://payhip.com/calmplanstudiouk">See the full kit and buy</a>
+<p class="hint" style="margin:10px 0 0">You download the kit straight away, then add your logo here.</p>
+</div>
+
+<div class="card" id="own">
+<h2>Add your logo</h2>
+<p style="margin:0 0 14px">Try it now to see the preview. Once you have the kit, choose its Forms PDF at step 5 to make your own copy. Your logo and files stay on this device.</p>
+<div class="f"><label for="name">1. Academy name</label><input id="name" maxlength="70" autocomplete="organization"></div>
+<div class="f"><label for="logo">2. Logo (PNG or JPG)</label><input type="file" id="logo" accept="image/png,image/jpeg"></div>
+<div class="f"><label for="col">3. Your colour</label><input type="color" id="col"></div>
+<div class="f"><label for="text">4. Welcome message</label><textarea id="text" rows="4" maxlength="420"></textarea></div>
+<div class="f"><label for="con">Website, phone or email</label><input id="con" maxlength="90"></div>
+<div class="f"><label for="pdf">5. The kit's Forms PDF</label><input type="file" id="pdf" accept="application/pdf"></div>
+<button type="button" id="go">Make our copy</button>
+<p id="msg" role="status"></p>
+<p class="hint" style="margin:0">Do this once for each PDF you want to share: A4, US Letter or ink-saver. The workbook stays as it is.</p>
+</div>
+
+<div class="card">
+<h2>Questions</h2>
+<dl style="margin:0">
+<dt>How do we share it?</dt><dd>In your course pack, by email, or in a student area with a login. Please don't sell it on its own or put it where the public can download it.</dd>
+<dt>We're an insurer, shop or membership body. Can we use it?</dt><dd>This price is for training academies and their own students. For customers or members, see <a href="branded-business-kits.html">branded business kits</a>.</dd>
+<dt>Is it legal advice?</dt><dd>No. The forms are templates for students to adapt. They should follow their insurer's and trade body's rules too.</dd>
+<dt>Can we ask something first?</dt><dd>Yes. Email Giuseppe at <a href="mailto:calmplanstudio.help@gmail.com">calmplanstudio.help@gmail.com</a>.</dd>
+</dl>
+</div>
+<footer><p>Made by Calm Plan Studio. <a href="index.html">Free tools</a></p></footer>
+</div>
+<script>
+(function(){
+'use strict';
+var K={
+nail:{n:'Nail tech',t:['UK Nail Tech','Business Kit'],b:'L1VdK',c:['#B5506F','#F8EAF0','#FBF1E2','#E5F2F0'],s:'nail tech students',p:16,f:'Client consultation with patch test record, treatment consent, client record card, aftercare cards, price list, salon policies, invoice, receipts, incident report and more'},
+lash:{n:'Lash tech',t:['UK Lash Tech','Business Kit'],b:'xTNjM',c:['#8A4F9E','#F1E8F5','#F8ECE5','#E4F0F0'],s:'lash students',p:17,f:'Client consultation, treatment consent, patch test record, lash map and record card, aftercare cards, price list, salon policies, invoice, receipts, incident report and more'},
+hair:{n:'Hairdresser',t:['UK Hairdresser','Business Kit'],b:'jXTq7',c:['#7A5AA6','#F1ECF7','#FBF0E4','#E4F1F3'],s:'hairdressing students',p:16,f:'Client consultation, service consent, colour record card, aftercare cards, price list, salon policies, invoice, receipts, incident report and more'},
+groom:{n:'Dog groomer',t:['UK Dog Grooming','Business Kit'],b:'9jN1r',c:['#7A5AA6','#F1ECF7','#FCEEE7','#E5F2F0'],s:'dog grooming students',p:16,f:'Client and dog registration, grooming consent and agreement, groom record card, report cards for owners, price list, salon policies, quote, invoice, receipts, incident report and more'},
+pt:{n:'Personal trainer',t:['UK Personal Trainer','Business Kit'],b:'FXb9h',c:['#C2415A','#FBE6EA','#E2F1F3','#FBF0DC'],s:'personal training students',p:18,f:'Client details and goals, health questionnaire, training agreement, fitness assessment, programme planner, session log, price list, policies, invoice, receipts, accident report and more'}};
+var $=function(i){return document.getElementById(i)},q=new URLSearchParams(location.search),k=Object.keys(K).indexOf(q.get('k'))>=0?q.get('k'):'nail',logo=null,pale=false,own=false;
+var SERIF='Georgia,"Times New Roman",serif',SANS='"Helvetica Neue",Helvetica,Arial,sans-serif',W=595,H=842,Z=2.5;
+$('name').value=(q.get('a')||'').replace(/[<>]/g,'').slice(0,70);
+$('text').value="Well done on finishing your training. This kit has the paperwork you need for your first clients. If you get stuck, we're only a message away.";
+function nm(){return $('name').value.trim()||'Your Academy'}
+function ctx(cv,w,h){cv.width=Math.round(w*Z);cv.height=Math.round(h*Z);var x=cv.getContext('2d');x.scale(Z,Z);x.textBaseline='alphabetic';return x}
+function fit(x,t,w,s,min,f){do{x.font=f.replace('$',s);if(x.measureText(t).width<=w)break;s-=.5}while(s>min);return s}
+function wrap(x,t,w){var out=[];t.split('\n').forEach(function(p){var l='';p.split(/\s+/).forEach(function(o){var n=l?l+' '+o:o;if(l&&x.measureText(n).width>w){out.push(l);l=o}else l=n});out.push(l)});return out}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function pic(x,a,b,w,h){var s=Math.min(w/logo.width,h/logo.height),lw=logo.width*s,lh=logo.height*s;x.drawImage(logo,a+(w-lw)/2,b+(h-lh)/2,lw,lh)}
+function dark(c){var n=parseInt(c.slice(1),16);return (.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))<150}
+/* true when a logo is mostly white or very pale, so it needs a dark box behind it */
+function isPale(i){var c=document.createElement('canvas');c.width=c.height=48;var x=c.getContext('2d'),s=0,n=0,d,a;x.drawImage(i,0,0,48,48);d=x.getImageData(0,0,48,48).data;for(var j=0;j<d.length;j+=4){a=d[j+3]/255;n+=a;s+=a*(.299*d[j]+.587*d[j+1]+.114*d[j+2])}return n>0&&n<2100&&s/n>205}
+function box(){var P=$('col').value;return dark(P)?P:'#2b2733'}
+/* the white panel that goes on the cover: 260 x 118 */
+function panel(x){var P=$('col').value;x.fillStyle='#fff';rr(x,1,1,258,116,12);x.fill();x.strokeStyle=P;x.lineWidth=1.2;x.stroke();x.textAlign='center';
+ if(logo){if(pale){x.fillStyle=box();rr(x,14,8,232,82,8);x.fill()}pic(x,20,12,220,74);x.fillStyle='#4b4752';fit(x,'From '+nm(),236,10.5,6,'$px '+SANS);x.fillText('From '+nm(),130,104)}
+ else{x.fillStyle='#6b6772';x.font='10px '+SANS;x.fillText('FROM',130,42);x.fillStyle=dark(P)?P:'#2b2733';fit(x,nm(),232,21,9,'bold $px '+SERIF);x.fillText(nm(),130,72)}}
+function welcome(x,w,h){var P=$('col').value,ink=dark(P)?'#fff':'#22202a',m=48,y;x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle=P;x.fillRect(0,0,w,190);
+ var left=m;if(logo){x.fillStyle=pale?'#2b2733':'#fff';rr(x,m,45,150,100,12);x.fill();pic(x,m+10,55,130,80);left=m+172}
+ x.textAlign='left';x.fillStyle=ink;x.font='12px '+SANS;x.fillText('Welcome from',left,86);fit(x,nm(),w-left-m,27,6,'bold $px '+SERIF);x.fillText(nm(),left,118);
+ x.fillStyle='#2b2733';x.font='14px '+SANS;y=236;wrap(x,$('text').value.trim(),w-2*m).slice(0,14).forEach(function(l){x.fillText(l,m,y);y+=22});
+ var c=$('con').value.trim();if(c){y+=8;x.font='bold 12px '+SANS;x.fillStyle=dark(P)?P:'#2b2733';x.fillText('Get in touch',m,y);y+=20;x.fillStyle='#2b2733';fit(x,c,w-2*m,14,8,'$px '+SANS);x.fillText(c,m,y);y+=22}
+ y=Math.max(y+22,470);x.fillStyle='#f5f3f7';rr(x,m,y,w-2*m,166,12);x.fill();x.fillStyle='#2b2733';x.font='bold 16px '+SERIF;x.fillText('Start here',m+20,y+32);x.font='12.5px '+SANS;
+ ['Save a blank copy of these forms, then fill in a fresh one for each client.','Open the workbook, read Start Here, then add your details and prices.','Print the forms you use most and keep a few spare copies to hand.'].forEach(function(s,i){var b=y+62+i*34;x.fillStyle=P;x.beginPath();x.arc(m+30,b-4,10,0,7);x.fill();x.fillStyle=ink;x.textAlign='center';x.font='bold 11px '+SANS;x.fillText(i+1,m+30,b);x.textAlign='left';x.fillStyle='#2b2733';x.font='12.5px '+SANS;x.fillText(s,m+50,b)});
+ x.fillStyle='#6b6772';x.font='8.5px '+SANS;x.fillText('Kit made by Calm Plan Studio. For use in your own business.',m,h-30)}
+function cover(x){var d=K[k],c=d.c;x.fillStyle=c[1];x.fillRect(0,0,W,H);x.fillStyle=c[3];x.beginPath();x.arc(W-10,80,190,0,7);x.fill();x.fillStyle=c[2];x.beginPath();x.arc(-40,730,190,0,7);x.fill();
+ x.textAlign='center';x.fillStyle=c[0];x.font='bold 11px '+SANS;x.fillText('FORMS  ·  RECORDS  ·  INVOICES',W/2,255);x.fillStyle='#2b2733';x.font='bold 46px '+SERIF;x.fillText(d.t[0],W/2,322,W-60);x.fillText(d.t[1],W/2,376);
+ x.fillStyle='#6b6772';x.font='14px '+SANS;x.fillText('Type on screen or print.',W/2,420);x.save();x.translate((W-260)/2,552);panel(x);x.restore()}
+function draw(){cover(ctx($('c1'),W,H));welcome(ctx($('c2'),W,H),W,H)}
+function pick(n){k=n;var d=K[k];[].forEach.call($('tabs').children,function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});
+ $('h').textContent='Client paperwork for your '+d.s+', with your logo on it';
+ $('lede').textContent='A ready-made UK kit to give each student, so they leave with the forms they need for their first clients.';
+ $('forms').textContent=d.p+' pages of forms: '+d.f.charAt(0).toLowerCase()+d.f.slice(1)+'.';
+ $('buy').href='https://payhip.com/b/'+d.b;if(!own)$('col').value=d.c[0];draw()}
+Object.keys(K).forEach(function(n){var b=document.createElement('button');b.type='button';b.dataset.k=n;b.textContent=K[n].n;b.onclick=function(){pick(n)};$('tabs').appendChild(b)});
+$('col').oninput=function(){own=true;draw()};['name','text','con'].forEach(function(i){$(i).oninput=draw});
+function say(t){$('msg').textContent=t}
+$('logo').onchange=function(){var f=this.files[0];if(!f){logo=null;draw();return}var u=URL.createObjectURL(f),i=new Image();i.onload=function(){logo=i;pale=isPale(i);say('');draw()};i.onerror=function(){say("That picture didn't open. Please try a PNG or JPG.")};i.src=u};
+function lib(){return window.PDFLib?Promise.resolve():new Promise(function(ok,no){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';s.integrity='sha384-weMABwrltA6jWR8DDe9Jp5blk+tZQh7ugpCsF3JwSA53WZM9/14PjS5LAJNHNjAI';s.crossOrigin='anonymous';s.onload=ok;s.onerror=function(){no(new Error('net'))};document.head.appendChild(s)})}
+function png(w,h,f){var c=document.createElement('canvas'),x=ctx(c,w,h);f(x,w,h);return c.toDataURL('image/png')}
+$('go').onclick=function(){var f=$('pdf').files[0],b=this;if(!$('name').value.trim()){say('Please add your academy name first.');$('name').focus();return}if(!f){say("Please choose the kit's Forms PDF at step 5.");$('pdf').focus();return}
+ b.disabled=true;say('Making your copy...');
+ lib().then(function(){return f.arrayBuffer()}).then(function(a){return PDFLib.PDFDocument.load(a)}).then(function(d){
+  var pg=d.getPages(),w=pg[0].getWidth(),h=pg[0].getHeight(),line='Given to you by '+nm();
+  if(pg.length<10||!/Business Kit/.test((d.getTitle()||'')+f.name)&&!/Forms/i.test(f.name))throw new Error('kit');
+  if(/academy copy/.test(d.getKeywords()||''))throw new Error('done');d.setKeywords(['academy copy']);
+  return Promise.all([d.embedPng(png(260,118,panel)),d.embedPng(png(w,h,welcome)),d.embedPng(png(200,12,function(x){x.fillStyle='#6b6772';x.textAlign='center';fit(x,line,196,7,4,'$px '+SANS);x.fillText(line,100,8.5)}))]).then(function(im){
+   pg[0].drawImage(im[0],{x:(w-260)/2,y:h*.2,width:260,height:118});
+   pg.slice(1).forEach(function(p){p.drawImage(im[2],{x:(p.getWidth()-200)/2,y:17,width:200,height:12})});
+   d.insertPage(1,[w,h]).drawImage(im[1],{x:0,y:0,width:w,height:h});
+   return d.save({updateFieldAppearances:false})})
+ }).then(function(o){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([o],{type:'application/pdf'}));a.download=f.name.replace(/\.pdf$/i,'')+'-'+(nm().replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'Academy')+'.pdf';document.body.appendChild(a);a.click();a.remove();say('Done. Your copy is in your downloads. Open it and check each page before you share it.')
+ }).catch(function(e){say(e.message==='net'?'This step needs the internet. Please check your connection and try again.':e.message==='done'?'That PDF already has a logo on it. Please choose the original Forms PDF from your kit download.':"That file didn't work. Please choose the Forms PDF from your kit download.")}).then(function(){b.disabled=false})};
+pick(k);
+})();
+</script>
+</body>
+</html>
