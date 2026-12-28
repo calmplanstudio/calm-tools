@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1p Savings Challenge 2027: Monthly Amounts &amp; Free Printable</title>
+<meta name="description" content="Save 1p on day one, 2p on day two, and finish 2027 with £667.95. See today's amount, how much to save each month, and print the A4 tracker. Free, no sign-up.">
+<link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/penny-savings-challenge-2027.html">
+<meta property="og:title" content="1p Savings Challenge 2027: Monthly Amounts &amp; Free Printable">
+<meta property="og:description" content="Today's amount, how much to save each month, and an A4 tracker to colour in. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://calmplanstudio.github.io/calm-tools/penny-savings-challenge-2027.html">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="printable.css">
+<script src="config.js"></script>
+<style>
+.sheet .grid365{display:grid;grid-template-columns:repeat(15,1fr);grid-auto-rows:1fr;gap:3px;flex:1}
+.sheet .grid365 div{border:1.2px solid var(--line);border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;min-height:22px}
+.sheet .grid365 div.e{border:0}
+.mt{width:100%;border-collapse:collapse;margin-top:6px}
+.mt th,.mt td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-size:15px}
+.mt th{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--soft)}
+.mt td.n,.mt th.n{text-align:right;font-variant-numeric:tabular-nums}
+.today{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-top:10px}
+.today input{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px}
+@media (max-width:640px){.sheet .grid365{gap:2px}.sheet .grid365 div{font-size:7px;min-height:14px;border-radius:3px}.mt th,.mt td{font-size:12px;padding:5px 2px}.mt th{font-size:10px;letter-spacing:0;text-transform:none}}
+@media (max-width:360px){.sheet .grid365{gap:1px}.sheet .grid365 div{min-width:0;font-size:6.5px;border-width:1px}.mt th,.mt td{padding:5px 0 5px 4px;font-size:10px}.mt th{font-size:9px}}
+@media print{.sheet .grid365 div{font-size:10.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="index.html">Calm Tools</a><nav><a href="budget-calculator-50-30-20.html">Budget</a><a href="self-assessment-calculator.html">Tax</a><a href="year-planner-2027-uk.html">Planner</a><a href="index.html#shop">Shop</a></nav></header>
+<h1>1p savings challenge 2027</h1>
+<p class="lede">Save 1p on the first day, 2p on the second, and so on up to £3.65 on day 365. By the end of 2027 you've saved £667.95 without ever saving more than £3.65 in a day. Pick your version, check today's amount, then print the grid and colour in each box as you go. Free, in pounds, and nothing to sign up for.</p>
+
+<div class="card noprint">
+  <h2>1. Choose your version</h2>
+  <div class="chips" id="pick">
+    <label><input type="radio" name="v" value="up" checked>Classic: 1p up to £3.65</label>
+    <label><input type="radio" name="v" value="down">Reverse: £3.65 down to 1p</label>
+    <label><input type="radio" name="v" value="any">Pick any box each day</label>
+  </div>
+  <div class="stats" style="margin-top:16px">
+    <div class="stat"><span>Saved by 31 December 2027</span><b>£667.95</b></div>
+    <div class="stat"><span>Saved by 30 June (day 181)</span><b id="half">£164.71</b></div>
+    <div class="stat"><span>Most in one day</span><b>£3.65</b></div>
+  </div>
+  <p class="hint" id="tip" style="margin-top:12px"></p>
+</div>
+
+<div class="card noprint" id="todaycard">
+  <h2>2. How much do I save today?</h2>
+  <div class="today">
+    <label>Date<br><input type="date" id="d" min="2027-01-01" max="2027-12-31" value="2027-01-01"></label>
+    <div class="stat"><span>Day of the challenge</span><b id="dn">1</b></div>
+    <div class="stat"><span>Save today</span><b id="amt">1p</b></div>
+    <div class="stat"><span>Next 7 days, in one go</span><b id="wk">28p</b></div>
+    <div class="stat"><span>Saved by the end of that day</span><b id="sofar">1p</b></div>
+  </div>
+  <p class="hint" id="anyhint" style="margin-top:10px;display:none">In the pick-any-box version, choose any uncoloured number that fits today's budget: 1p on a tight day, £3.65 on payday. Finish all 365 boxes by 31 December.</p>
+</div>
+
+<div class="card noprint">
+  <h2>3. 1p challenge: how much to save each month in 2027</h2>
+  <table class="mt"><thead><tr><th>Month</th><th class="n">Classic</th><th class="n">Total so far</th><th class="n">Reverse</th><th class="n">Total so far</th></tr></thead><tbody>
+<tr><td>January</td><td class="n">£4.96</td><td class="n">£4.96</td><td class="n">£108.50</td><td class="n">£108.50</td></tr>
+<tr><td>February</td><td class="n">£12.74</td><td class="n">£17.70</td><td class="n">£89.74</td><td class="n">£198.24</td></tr>
+<tr><td>March</td><td class="n">£23.25</td><td class="n">£40.95</td><td class="n">£90.21</td><td class="n">£288.45</td></tr>
+<tr><td>April</td><td class="n">£31.65</td><td class="n">£72.60</td><td class="n">£78.15</td><td class="n">£366.60</td></tr>
+<tr><td>May</td><td class="n">£42.16</td><td class="n">£114.76</td><td class="n">£71.30</td><td class="n">£437.90</td></tr>
+<tr><td>June</td><td class="n">£49.95</td><td class="n">£164.71</td><td class="n">£59.85</td><td class="n">£497.75</td></tr>
+<tr><td>July</td><td class="n">£61.07</td><td class="n">£225.78</td><td class="n">£52.39</td><td class="n">£550.14</td></tr>
+<tr><td>August</td><td class="n">£70.68</td><td class="n">£296.46</td><td class="n">£42.78</td><td class="n">£592.92</td></tr>
+<tr><td>September</td><td class="n">£77.55</td><td class="n">£374.01</td><td class="n">£32.25</td><td class="n">£625.17</td></tr>
+<tr><td>October</td><td class="n">£89.59</td><td class="n">£463.60</td><td class="n">£23.87</td><td class="n">£649.04</td></tr>
+<tr><td>November</td><td class="n">£95.85</td><td class="n">£559.45</td><td class="n">£13.95</td><td class="n">£662.99</td></tr>
+<tr><td>December</td><td class="n">£108.50</td><td class="n">£667.95</td><td class="n">£4.96</td><td class="n">£667.95</td></tr>
+</tbody></table>
+  <p class="hint" style="margin-top:10px">Prefer one payment a month? Move the amount in the table on payday. Prefer the same amount every month? £55.67 a month gets you to £668.04 by the end of the year.</p>
+</div>
+
+<div class="toolbar noprint"><button type="button" onclick="window.print()">Print or save as PDF</button></div>
+
+<div class="sheet">
+  <h2>1p Savings Challenge 2027</h2><p class="sub" id="subt">Each number is pence: 1 = 1p, 100 = £1, 365 = £3.65. Colour in a box when that amount is in your savings.</p>
+  <div class="grid365" id="grid"></div>
+  <div class="boxes" style="grid-template-columns:1fr 1fr 2fr;margin-top:10px"><div><span>Goal</span><b>£667.95</b></div><div><span>Saved so far</span>£</div><div><span>I'm saving for</span></div></div>
+  <div class="foot"><span>Calm Plan Studio</span><span>calmplanstudio.github.io/calm-tools</span></div>
+</div>
+
+<div class="card noprint">
+  <h2>Tips that make it stick</h2>
+  <ul class="list">
+  <li><b>December is the hard part.</b> In the classic version the December days are £3.35 to £3.65, about £108 for the month, right when Christmas costs land. The reverse version puts the biggest days in January instead.</li>
+  <li><b>Use a savings pot, not a jar.</b> A year of coins gets heavy and is easy to dip into. A separate savings account or app savings pot keeps the money out of sight.</li>
+  <li><b>Batch it.</b> One transfer a week is far easier to keep up than 365 tiny ones. The box above adds up the next 7 days for you.</li>
+  <li><b>Missed some days?</b> Catch up on payday, or switch to the pick-any-box version and colour in what you've already saved. Every box still counts.</li>
+  <li><b>Want a bigger pot?</b> The <a href="52-week-savings-challenge.html">52-week savings challenge</a> finishes with £1,378, and the <a href="savings-goal-calculator.html">savings goal calculator</a> works out a monthly amount for any target. Or double every amount in the 1p challenge and finish with £1,335.90.</li>
+  </ul>
+</div>
+
+<div class="card noprint">
+  <h2>Questions people ask</h2>
+  <details><summary>How much do you save with the 1p challenge?</summary><p>£667.95 over 365 days. You save 1p on day 1, 2p on day 2 and so on, up to £3.65 on day 365. Classic, reverse and pick-any-box all finish on the same total.</p></details>
+  <details><summary>Can I start after 1 January?</summary><p>Yes. Start with 1p on any day and keep going for 365 days. The total is the same, but the monthly amounts in the table only fit a 1 January start. To catch up with the calendar instead, choose today's date above and put in the "Saved by the end of that day" amount.</p></details>
+  <details><summary>Is the reverse 1p challenge better?</summary><p>It's kinder at Christmas. Reverse asks for £108.50 in January and only £4.96 in December. Classic is the other way round: £4.96 in January and £108.50 in December.</p></details>
+  <details><summary>Where should I keep the money?</summary><p>Somewhere separate from your spending money, such as an easy-access savings account or a savings pot in your banking app. Compare interest rates, and check the account is covered by the <a href="https://www.fscs.org.uk" rel="noopener">FSCS</a>. If you have credit card debt, paying that off first usually saves you more than savings interest would earn.</p></details>
+</div>
+
+<div class="cta" style="margin-top:8px">
+  <img src="https://payhip.com/cdn-cgi/image/format=auto/https://pe56d.s3.amazonaws.com/o_1ka37u9scnn2cdqbusth8r8r1f.png" alt="UK Savings Challenges and Cash Stuffing Inserts cover">
+  <div>
+    <h3>Savings challenges in pounds: UK Savings Challenges &amp; Cash Stuffing Inserts</h3>
+    <p>54 A6 binder inserts made for the UK, including the 1p a day challenge in four parts, the 52-week and reverse challenges, 100 and 50 envelope challenges, coin jars and sinking funds for Christmas, the MOT and energy bills. A4 and US Letter print sheets with cut lines. £4, instant download.</p>
+    <a class="btn" href="https://payhip.com/b/8BhMq">See the savings challenge inserts</a>
+  </div>
+</div>
+<p class="noprint" style="font-size:15px">More ways to save: <a href="52-week-savings-challenge.html">52-week savings challenge</a> · <a href="savings-goal-calculator.html">Savings goal calculator</a> · <a href="cash-stuffing-calculator-uk.html">Cash stuffing calculator</a> · <a href="no-spend-january.html">No-spend January tracker</a></p>
+<footer>Free for personal use. Please share a link to this page rather than the file itself. Not financial advice: for free, impartial help try <a href="https://www.moneyhelper.org.uk" rel="noopener">MoneyHelper</a>.</footer>
+</div>
+<script>
+(function(){
+  var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var ML=[31,28,31,30,31,30,31,31,30,31,30,31];
+  var TIP={up:"Tiny to start: under £1 a day until 9 April. The December days are the biggest, £3.35 to £3.65.",down:"Biggest days first, while New Year motivation is high: £3.65 on 1 January, down to 1p on 31 December.",any:"Pick any number each day. Save the big ones on payday and the small ones when money's tight."};
+  function gbp(p){return p<100?p+"p":"£"+(p/100).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function amount(v,day){return v==="down"?366-day:day}
+  function mode(){return document.querySelector('input[name=v]:checked').value}
+  function half(){
+    var v=mode(),h=0;for(var d=1;d<=181;d++)h+=amount(v,d);
+    document.getElementById("half").textContent=v==="any"?"Up to you":gbp(h);
+  }
+  function today(){
+    var v=mode(),val=document.getElementById("d").value,dn=1;
+    if(val){var p=val.split("-"),t=Date.UTC(+p[0],+p[1]-1,+p[2]),s=Date.UTC(2027,0,1);dn=Math.round((t-s)/864e5)+1}
+    if(dn<1)dn=1;if(dn>365)dn=365;
+    var so=0;for(var i=1;i<=dn;i++)so+=amount(v,i);
+    document.getElementById("dn").textContent=dn;
+    document.getElementById("amt").textContent=v==="any"?"Any box":gbp(amount(v,dn));
+    document.getElementById("sofar").textContent=v==="any"?"Up to you":gbp(so);
+    var wk=0;for(var k=dn;k<dn+7&&k<=365;k++)wk+=amount(v,k);
+    document.getElementById("wk").textContent=v==="any"?"Up to you":gbp(wk);
+    document.getElementById("anyhint").style.display=v==="any"?"block":"none";
+  }
+  function grid(){
+    var v=mode(),html="";
+    for(var i=1;i<=365;i++){html+="<div>"+(v==="down"?366-i:i)+"</div>"}
+    for(var j=0;j<10;j++)html+="<div class='e'></div>";
+    document.getElementById("grid").innerHTML=html;
+    document.getElementById("tip").textContent=TIP[v];
+  }
+  function draw(){grid();half();today()}
+  document.querySelectorAll('input[name=v]').forEach(function(r){r.addEventListener("change",draw)});
+  document.getElementById("d").addEventListener("change",today);
+  var now=new Date();if(now.getFullYear()===2027){document.getElementById("d").value="2027-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0")}
+  draw();
+})();
+</script>
+</body>
+</html>
