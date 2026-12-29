@@ -27,6 +27,12 @@ details{border-top:1px solid var(--line);padding:12px 0}
 details summary{font-weight:600;cursor:pointer}
 details p{margin:8px 0 0}
 .days{font-weight:700}
+.scr{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+table.tt{width:100%;border-collapse:collapse;font-size:14px}
+table.tt th,table.tt td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+table.tt thead th{border-top:0;background:var(--tint)}
+@media (max-width:560px){table.tt{font-size:13px}table.tt th,table.tt td{padding:7px 5px}}
+@media (max-width:380px){table.tt{font-size:11.5px}table.tt th,table.tt td{padding:7px 3px}.scr{margin:10px -10px}}
 </style>
 </head>
 <body>
@@ -61,6 +67,24 @@ details p{margin:8px 0 0}
 </table>
 <div class="note" id="why"><p>Enter your rent to see your result.</p></div>
 <p style="font-size:13px;color:var(--soft);margin:10px 0 0">A rough guide for planning, not tax advice. HMRC's own calculation is the final word.</p>
+</div>
+
+<div class="card" id="by-rent">
+<h2>How much tax do I pay on £1,000 a month rental income?</h2>
+<p>About <b>£2,040 a year if you're a basic-rate taxpayer, or £4,080 at the higher rate</b>. If the rent is your only income, there's nothing to pay. That's for 2025-26 with no mortgage and running costs of 15% of the rent: £12,000 rent, less £1,800 of costs, leaves £10,200 to be taxed. Here are other rents worked out the same way. The table shows the tax the rent adds, on top of any tax on your salary.</p>
+<div class="scr" tabindex="0" role="region" aria-label="Tax on rental income by monthly rent"><table class="tt"><thead><tr><th>Rent per month</th><th>Profit per year</th><th>Tax: no other income</th><th>Tax: £30,000 salary</th><th>Tax: £55,000 salary</th></tr></thead><tbody><tr><td><b>£600</b></td><td>£6,120</td><td>£0</td><td>£1,224</td><td>£2,448</td></tr><tr><td><b>£800</b></td><td>£8,160</td><td>£0</td><td>£1,632</td><td>£3,264</td></tr><tr><td><b>£1,000</b></td><td>£10,200</td><td>£0</td><td>£2,040</td><td>£4,080</td></tr><tr><td><b>£1,200</b></td><td>£12,240</td><td>£0</td><td>£2,448</td><td>£4,896</td></tr><tr><td><b>£1,500</b></td><td>£15,300</td><td>£546</td><td>£3,060</td><td>£6,120</td></tr><tr><td><b>£2,000</b></td><td>£20,400</td><td>£1,566</td><td>£4,106</td><td>£8,160</td></tr></tbody></table></div>
+<p class="hint" style="margin-top:10px"><b>Have a mortgage?</b> You get a tax credit of up to 20% of the interest you paid in the year. For example, £4,000 of interest takes £800 off, so £1,000 a month with a £30,000 salary comes to £1,240 instead of £2,040. With no other income and a profit under £12,570, there's no tax to take it off. The credit also can't be more than 20% of your rental profit. Interest that doesn't get the credit is carried forward to next year.</p>
+<p class="hint" style="margin-top:8px">On £2,000 a month with a £30,000 salary, the last £130 of profit is taxed at 40%, which is why the tax is £4,106. The table is for one owner in England, Wales or Northern Ireland with full-year rent. Scottish rates are different. Put your own figures in the calculator above.</p>
+</div>
+
+<div class="card" id="april-2027">
+<h2>Is landlord tax going up in April 2027?</h2>
+<p><b>Yes. From 6 April 2027, tax on rental profit is due to go up by 4p in the pound</b> in England, Wales and Northern Ireland. It doesn't change the 2025-26 return due on 31 January 2027, or the 2026-27 tax year.</p>
+<div class="scr" tabindex="0" role="region" aria-label="Tax on rental profit before and after April 2027"><table class="tt"><thead><tr><th>Tax on rental profit</th><th>Until 5 April 2027</th><th>From 6 April 2027</th></tr></thead><tbody><tr><td>Basic rate</td><td>20%</td><td>24%</td></tr><tr><td>Higher rate</td><td>40%</td><td>44%</td></tr><tr><td>Additional rate</td><td>45%</td><td>49%</td></tr><tr><td>£1,000 a month rent, £30,000 salary</td><td>£2,040 a year</td><td>£2,448 a year</td></tr><tr><td>£1,000 a month rent, £55,000 salary</td><td>£4,080 a year</td><td>£4,488 a year</td></tr></tbody></table></div>
+<p class="hint" style="margin-top:10px">The two examples have no mortgage and running costs of 15% of the rent. The mortgage interest credit is due to go up from 20% to 24% as well, so £4,000 of interest would take off £960 instead of £800 (<a href="https://assets.publishing.service.gov.uk/media/6ae1883fe4367e5c8b0467df/AB26_Policy_Costing.pdf" rel="noopener">Treasury Budget costings, PDF</a>). The same limits apply as now.</p>
+<p class="hint" style="margin-top:8px">The October 2026 Budget announced these rates. Rises to 22%, 42% and 47% are already law, and the last 2p is in this year's Finance Bill, so it could still change. The Welsh Government's draft Budget keeps Wales in line with England.</p>
+<p class="hint" style="margin-top:8px"><b>In Scotland the planned rise is 6p, not 4p.</b> The Scottish Budget on 3 December 2026 proposed rates on rental profit of 25% to 54% from 6 April 2027, up from 19% to 48%. See <a href="https://www.gov.scot/publications/scottish-income-tax-rates-and-bands/pages/2027-to-2028/" rel="noopener">gov.scot: proposed rates and bands for 2027 to 2028</a>.</p>
+<p class="hint" style="margin-top:8px">Main source: <a href="https://www.gov.uk/government/publications/income-tax-changes-to-tax-rates-for-property-and-savings-income/income-tax-changes-to-tax-rates-for-property-and-savings-income" rel="noopener">GOV.UK: changes to tax rates for property and savings income</a>.</p>
 </div>
 
 <div class="card">

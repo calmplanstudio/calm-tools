@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Self Assessment Tax Calculator 2025-26 (UK, self-employed, free)</title>
-<meta name="description" content="Free UK self-employed tax calculator for the 2025-26 tax return due 31 January 2027. Estimate your income tax, Class 4 National Insurance and payments on account. England, Wales, NI and Scotland.">
+<meta name="description" content="Free UK self-employed tax calculator for the 2025-26 tax return due 31 January 2027. Estimate your income tax, National Insurance, student loan and payments on account. England, Wales, NI and Scotland.">
 <link rel="canonical" href="https://calmplanstudio.github.io/calm-tools/self-assessment-calculator.html">
 <link rel="stylesheet" href="style.css">
 <script src="config.js"></script>
@@ -26,6 +26,12 @@ details p{margin:8px 0 0}
 .radio{display:flex;gap:16px;flex-wrap:wrap}
 .radio label{font-weight:500;display:flex;align-items:center;gap:6px;margin:0}
 .radio input{width:auto}
+.scr{overflow-x:auto}
+table.tt{width:100%;border-collapse:collapse;font-size:14px}
+table.tt th,table.tt td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:bottom}
+table.tt th:first-child,table.tt td:first-child{text-align:left}
+@media (max-width:420px){table.tt{font-size:12.5px}table.tt th,table.tt td{padding:7px 2px}}
+@media (max-width:380px){.scr{margin:0 -14px}table.tt{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -58,6 +64,12 @@ details p{margin:8px 0 0}
     <label>Where do you live?</label>
     <div class="radio"><label><input type="radio" name="where" value="ruk" checked>England, Wales or Northern Ireland</label><label><input type="radio" name="where" value="sco">Scotland</label></div>
   </div>
+  <div class="two">
+    <div class="field"><label for="plan">Student loan you're repaying</label><select id="plan"><option value="">None</option><option value="1">Plan 1</option><option value="2">Plan 2</option><option value="4">Plan 4 (Scotland)</option><option value="5">Plan 5</option></select>
+    <p class="hint" style="margin:4px 0 0">More than one plan? Pick the lowest number.</p>
+    <label style="margin-top:8px;font-weight:500"><input type="checkbox" id="pg" style="width:auto;margin-right:6px">I have a Postgraduate Loan</label></div>
+    <div class="field hide" id="sldBox"><label for="sld">Loan repayments your employer took <span class="hint">(2025-26 total from your P60 or payslips, including Postgraduate Loan. Leave blank and we'll estimate it)</span></label><div class="money"><input id="sld" type="number" min="0" step="1" inputmode="decimal"></div></div>
+  </div>
 </div>
 
 <div class="card" aria-live="polite">
@@ -71,10 +83,11 @@ details p{margin:8px 0 0}
     <tr><td>Less payments on account already made</td><td id="paid">£0</td></tr>
     <tr><td>Balancing payment</td><td id="bal">£0</td></tr>
     <tr><td>First payment on account for 2026-27 <span class="hint" id="poaWhy"></span></td><td id="poa1">£0</td></tr>
+    <tr id="slRow" class="hide"><td>Student loan repayment <span class="hint" id="slWhy"></span></td><td id="sl">£0</td></tr>
     <tr class="total"><td><b>To pay by 31 January 2027</b></td><td id="jan">£0</td></tr>
     <tr><td>Second payment on account, due 31 July 2027</td><td id="jul">£0</td></tr>
   </table>
-  <p class="hint" style="margin-bottom:0">Put aside about <b id="pct">0%</b> of your profit for tax and NI.</p>
+  <p class="hint" style="margin-bottom:0">Put aside about <b id="pct">0%</b> of your profit for tax and NI<span id="pctSl"></span>.</p>
   <div class="note" id="msg"></div>
 </div>
 
@@ -91,6 +104,18 @@ details p{margin:8px 0 0}
   <p style="margin-top:14px">Run a small service business? Our ready-made kits include an invoice spreadsheet and client forms for your trade: <a href="https://payhip.com/b/x2NuK">cleaners</a>, <a href="https://payhip.com/b/xRbC1">hairdressers</a>, <a href="https://payhip.com/b/ZB1Np">nail techs</a>, <a href="https://payhip.com/b/ADRPw">dog groomers</a>, <a href="https://payhip.com/b/H7eWC">dog walkers and pet sitters</a> and <a href="https://payhip.com/b/TyjwU">tutors</a>.</p>
 </div>
 
+<div class="card" style="margin-top:18px" id="student-loan">
+  <h2>Self-employed with a student loan: what you repay in January 2027</h2>
+  <p>You repay 9% of your income above your plan's threshold, and it's added to the bill you pay by 31 January 2027. On a £35,000 profit with a Plan 2 loan and no other income, that's 9% of £6,530, which is <b>£587</b> (HMRC rounds down to the pound) on top of your tax and National Insurance.</p>
+  <div class="scr" tabindex="0" role="region" aria-label="Student loan repayments by self-employed profit"><table class="tt"><thead><tr><th>Profit</th><th>Tax and NI</th><th>Plan 1</th><th>Plan 2</th><th>Plan 4</th><th>Post-<br>grad</th></tr></thead><tbody><tr><td><b>£25,000</b></td><td>£3,232</td><td>£0</td><td>£0</td><td>£0</td><td>£240</td></tr><tr><td><b>£30,000</b></td><td>£4,532</td><td>£354</td><td>£137</td><td>£0</td><td>£540</td></tr><tr><td><b>£35,000</b></td><td>£5,832</td><td>£804</td><td>£587</td><td>£202</td><td>£840</td></tr><tr><td><b>£40,000</b></td><td>£7,132</td><td>£1,254</td><td>£1,037</td><td>£652</td><td>£1,140</td></tr><tr><td><b>£50,000</b></td><td>£9,732</td><td>£2,154</td><td>£1,937</td><td>£1,552</td><td>£1,740</td></tr><tr><td><b>£60,000</b></td><td>£13,889</td><td>£3,054</td><td>£2,837</td><td>£2,452</td><td>£2,340</td></tr></tbody></table></div>
+  <p class="hint" style="margin:8px 0 14px">Add your plan's column to the tax and NI column. For someone in England, Wales or Northern Ireland whose only income is the profit shown. In Scotland the income tax is different but the loan repayments are the same. Payments on account are not included.</p>
+  <p><b>2025-26 thresholds:</b> Plan 1 £26,065, Plan 2 £28,470, Plan 4 £32,745, Postgraduate Loan £21,000. You pay 9% above the threshold on Plans 1, 2 and 4, and 6% on a Postgraduate Loan. If you have more than one of Plans 1, 2 and 4, you pay the 9% once, above the lowest of their thresholds. If you have a Postgraduate Loan as well as a plan, you pay both. Plan 5 repayments only started in April 2026, so there's nothing to repay on Plan 5 for 2025-26. On any plan, the earliest you usually start repaying is the April after you leave your course.</p>
+  <p><b>Which income counts:</b> your self-employed profit and any salary, added together. Savings interest, dividends and other unearned income only count if they come to more than £2,000 in the year, but then the whole amount counts, not just the part above £2,000. Rental income can count too. The calculator and table leave all of these out, so your repayment could be higher if you have them.</p>
+  <p><b>If you also have a job:</b> your salary and profit are added together. What your employer has already taken for your student loan comes off, so you don't pay it twice. For example, a £24,000 salary and an £8,000 profit make £32,000. On Plan 2 that's 9% of £3,530, which is £317, all through your tax return because the salary alone is under the threshold.</p>
+  <p><b>Payments on account:</b> the student loan part isn't included in them. You pay it once a year, by 31 January.</p>
+  <p style="margin-bottom:0">Not sure which plan you're on? Sign in to your student loan account to check. More on GOV.UK: <a href="https://www.gov.uk/repaying-your-student-loan" rel="noopener">repaying your student loan</a> and <a href="https://www.gov.uk/guidance/tell-hmrc-about-a-student-loan-in-your-tax-return" rel="noopener">student loans in your tax return</a>.</p>
+</div>
+
 <div class="card" style="margin-top:18px">
   <h2>Self Assessment 2025-26: the key facts</h2>
   <details open><summary>When is the deadline?</summary><p>Your 2025-26 online tax return and any tax you owe are due by <b>31 January 2027</b>. If you file late, HMRC charges a £100 penalty straight away, even if you owe no tax. Paper returns were due by 31 October 2026.</p></details>
@@ -104,7 +129,7 @@ details p{margin:8px 0 0}
 </div>
 
 <p class="noprint" style="font-size:15px">More free tools for the self-employed: <a href="sa103s-boxes-explained.html">SA103S boxes explained</a> · <a href="mileage-log-template-uk.html">Mileage log template</a> · <a href="making-tax-digital-spreadsheet-template.html">Making Tax Digital spreadsheet</a> · <a href="do-i-need-to-file-self-assessment.html">Do I need to file?</a> · <a href="landlord-tax-calculator-uk.html">Landlord tax calculator</a> · <a href="what-should-i-charge-calculator-uk.html">What should I charge?</a></p>
-<footer>A rough estimate for planning, not tax advice. It assumes all your income is self-employed profit or a salary taxed through PAYE, with no savings, dividends, student loan, pension contributions, Gift Aid or High Income Child Benefit Charge. Check your figures on <a href="https://www.gov.uk/self-assessment-tax-returns" rel="noopener">GOV.UK</a>, and use HMRC's own calculation when you file. Next: <a href="payments-on-account-calculator.html">see what you'll pay in January and July</a>.</footer>
+<footer>A rough estimate for planning, not tax advice. It assumes all your income is self-employed profit or a salary taxed through PAYE, with no savings, dividends, pension contributions, Gift Aid or High Income Child Benefit Charge. Check your figures on <a href="https://www.gov.uk/self-assessment-tax-returns" rel="noopener">GOV.UK</a>, and use HMRC's own calculation when you file. Next: <a href="payments-on-account-calculator.html">see what you'll pay in January and July</a>.</footer>
 </div>
 
 <script>
@@ -119,6 +144,8 @@ function tax(income,where){
   BANDS[where].forEach(function(b){var hi=b[0];if(taxable>lo){t+=(Math.min(taxable,hi)-lo)*b[1];}lo=hi;});
   return t;
 }
+var SL={"1":26065,"2":28470,"4":32745}, SLPG=21000;
+function loan(income,plan,pg){function part(t,r){return Math.floor(Math.max(0,income-t)*r/100+1e-6);}return (SL[plan]?part(SL[plan],9):0)+(pg?part(SLPG,6):0);}
 function calc(){
   var where=document.querySelector('input[name=where]:checked').value;
   var turn=num("turn"), ta=document.getElementById("ta").checked;
@@ -131,7 +158,15 @@ function calc(){
   var totalTax=tax(profit+emp,where)+c4, payeShare=totalTax>0?tax(emp,where)/totalTax:0;
   var needPoa=bill>=1000 && payeShare<=0.8;
   var poa1=needPoa?bill/2:0;
-  var jan=Math.max(0,bal+poa1);
+  var plan=document.getElementById("plan").value, pg=document.getElementById("pg").checked, hasLoan=!!plan||pg;
+  var sldEl=document.getElementById("sld"), taken=!(emp>0)?0:(sldEl.value===""?loan(emp,plan,pg):num("sld"));
+  var sl=hasLoan?Math.max(0,loan(profit+emp,plan,pg)-taken):0;
+  document.getElementById("sldBox").classList.toggle("hide",!(hasLoan&&emp>0));
+  document.getElementById("slRow").classList.toggle("hide",!hasLoan);
+  document.getElementById("sl").textContent=gbp(sl);
+  document.getElementById("slWhy").textContent=sl>0?"(once a year, not in payments on account)":(plan==="5"&&!pg?"(Plan 5 repayments started in April 2026)":(profit+emp>0&&loan(profit+emp,plan,pg)>0?"(already covered through your job)":"(income under the threshold)"));
+  document.getElementById("pctSl").textContent=sl>0?" and your student loan":"";
+  var jan=Math.max(0,bal+poa1+sl);
   document.getElementById("profit").textContent=gbp(profit);
   document.getElementById("it").textContent=gbp(it);
   document.getElementById("c4").textContent=gbp(c4);
@@ -142,7 +177,7 @@ function calc(){
   document.getElementById("jan").textContent=gbp(jan);
   document.getElementById("jul").textContent=gbp(poa1);
   document.getElementById("bill").textContent=gbp(bill);
-  document.getElementById("pct").textContent=profit?Math.round(bill/profit*100)+"%":"0%";
+  document.getElementById("pct").textContent=profit?Math.round((bill+sl)/profit*100)+"%":"0%";
   var m=[];
   if(turn<=1000) m.push("With turnover of £1,000 or less, the trading allowance may mean you don't need to report this income at all.");
   else if(!ta && exp<1000 && bill>0) m.push("Your expenses are under £1,000, so the £1,000 trading allowance would lower your bill. Tick the box above to compare.");
@@ -152,7 +187,7 @@ function calc(){
   if(!m.length) m.push("Keep a running total of income and expenses through the year so January has no surprises.");
   document.getElementById("msg").textContent=m.join(" ");
 }
-document.querySelectorAll("input").forEach(function(i){i.addEventListener("input",calc);i.addEventListener("change",calc);});
+document.querySelectorAll("input,select").forEach(function(i){i.addEventListener("input",calc);i.addEventListener("change",calc);});
 calc();
 </script>
 <script type="application/ld+json">

@@ -15,6 +15,11 @@
 .exp .amt{position:relative}
 .exp .amt:before{content:"£";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--soft)}
 .exp .amt input{padding-left:22px}
+.scr{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+table.tt{width:100%;border-collapse:collapse;font-size:14px}
+table.tt th,table.tt td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+table.tt thead th{border-top:0;background:var(--tint)}
+@media (max-width:560px){table.tt{font-size:13px}table.tt th,table.tt td{padding:7px 6px}}
 .total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-top:14px}
 .note{background:var(--tint);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:14px}
 .calc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -68,6 +73,18 @@
 <div class="total"><span>Your allowable expenses (ticked rows)</span><span id="grand">£0.00</span></div>
 <p style="font-size:14px;color:var(--soft);margin-top:6px">If your turnover is under £90,000 you can enter this as one total figure on the short self-employment pages (SA103S). Want the breakdown? See <a href="sa103s-boxes-explained.html">which SA103S box each expense goes in</a>.</p>
 <p class="noprint"><button class="btn" onclick="window.print()">Print my checklist</button> <button class="btn" style="background:var(--tint);color:inherit" onclick="if(confirm('Clear everything?')){localStorage.removeItem('cpsExp');location.reload()}">Clear</button></p>
+</div>
+
+<div class="card noprint">
+<h2>How much you can claim, and what it saves you</h2>
+<p>Expenses don't come straight off your tax bill. They come off your profit, so each <b>£100 you claim saves about £26</b> if you're a basic-rate taxpayer in England, Wales or Northern Ireland (20% Income Tax and 6% Class 4 National Insurance).</p>
+<div class="scr" tabindex="0" role="region" aria-label="Examples of self-employed expenses and the tax they save"><table class="tt"><thead><tr><th>Example for 2025-26</th><th>You claim</th><th>Tax and NI saved</th></tr></thead><tbody><tr><td>Phone: £30 a month, 60% of it for work</td><td>£216</td><td>£56</td></tr><tr><td>Broadband: £35 a month, 40% of it for work</td><td>£168</td><td>£44</td></tr><tr><td>Working from home 60 hours a month all year (flat rate, £18 a month)</td><td>£216</td><td>£56</td></tr><tr><td>Working from home 120 hours a month all year (flat rate, £26 a month)</td><td>£312</td><td>£81</td></tr><tr><td>5,000 business miles in your own car (45p a mile)</td><td>£2,250</td><td>£585</td></tr><tr><td>12,000 business miles in your own car (45p, then 25p after 10,000)</td><td>£5,000</td><td>£1,300</td></tr><tr><td>£600 laptop, 75% of its use for work</td><td>£450</td><td>£117</td></tr><tr><td>£120 public liability insurance</td><td>£120</td><td>£31</td></tr><tr><td>£15 a month bookkeeping app</td><td>£180</td><td>£47</td></tr><tr><td>£90 safety boots and overalls</td><td>£90</td><td>£23</td></tr></tbody></table></div>
+<p style="font-size:14px;color:var(--soft)">The saving is for profits that stay between £12,570 and £50,270 after the expense comes off, with no other income. Between £50,270 and £100,000, each £100 saves about £42. Below £12,570 there's no tax to save. Scottish Income Tax rates are different.</p>
+<h3 style="margin:18px 0 6px">What can I claim without receipts?</h3>
+<p>There's no set amount you can claim without proof. But two common flat rates don't depend on receipts: <b>mileage</b> (for 2025-26, 45p a mile for the first 10,000 miles in a car or van, then 25p) and <b>working from home</b> (£10, £18 or £26 a month, if you work at home for at least 25 hours a month). For those, keep a log of your business miles and your hours at home. The £1,000 trading allowance doesn't need expense receipts either, but you take it instead of claiming expenses.</p>
+<p>For everything else, keep the receipt or invoice. A bank statement helps, but it only shows that you paid, not what you bought. You don't send your records with your return, but HMRC can ask to see them. Keep them until at least 31 January 2032 for a 2025-26 return filed on time. If a record is lost and you can't replace it, you can use an estimate, but you must tell HMRC on the return that it's one.</p>
+<h3 style="margin:18px 0 6px">How do I work out the business share of a bill?</h3>
+<p>Use how much you really use it for work. If your phone costs £360 a year and 60% of your use is for work, you claim £216. For home costs, you can go by rooms and time: if you have 5 rooms, use one only as an office and spend £2,000 a year on heating and electricity, that room's share is £400. If you only work in it one day a week, divide that by 7 and claim about £57. That's instead of the working from home flat rate, not as well as it.</p>
 </div>
 
 <div class="card noprint">

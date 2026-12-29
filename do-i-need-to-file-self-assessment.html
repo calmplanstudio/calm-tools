@@ -23,6 +23,11 @@
 .count b{display:block;font-size:24px}
 .count span{font-size:12px;color:var(--soft)}
 ol.steps li{margin:6px 0}
+.scr{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+table.tt{width:100%;border-collapse:collapse;font-size:14px}
+table.tt th,table.tt td{text-align:left;padding:8px 10px;border-top:1px solid var(--line);vertical-align:top}
+table.tt thead th{border-top:0;background:var(--tint)}
+@media (max-width:560px){table.tt{font-size:13px}table.tt th,table.tt td{padding:7px 6px}}
 details{border-top:1px solid var(--line);padding:12px 0}
 details summary{font-weight:600;cursor:pointer}
 details p{margin:8px 0 0}
@@ -88,6 +93,13 @@ details p{margin:8px 0 0}
 <p>The UK Self-Employed Tax Tracker 2025-26 is an Excel and Google Sheets spreadsheet. Type in your income and expenses and it fills in your SA103S boxes, checks if the £1,000 trading allowance beats your expenses, and estimates your tax, NI and payments on account. £7, instant download.</p>
 <a class="btn" href="https://payhip.com/b/tSE5I">See the Tax Tracker</a>
 <p style="margin:10px 0 0;font-size:14px">New Year sale until 3 January: £5.60 instead of £7. No code needed. Also sell on Vinted or eBay? The <a href="https://payhip.com/b/ljqis">Self Assessment bundle</a> adds the Seller Tax Tracker: £10 for both. Separately they're £12.60 in the New Year sale, or £14 at normal prices.</p>
+</div>
+
+<div class="card">
+<h2>Examples: who needs to file for 2025-26</h2>
+<p>If you have a job and earned <b>more than £1,000</b> from self-employed work on the side, you need to file a return. Count all the money that came in, before taking off any costs. If it came to £1,000 or less, you usually don't.</p>
+<div class="scr" tabindex="0" role="region" aria-label="Examples of who needs to file a 2025-26 tax return"><table class="tt"><thead><tr><th>Your 2025-26 tax year</th><th>File a return?</th><th>Tax on the extra income</th></tr></thead><tbody><tr><td>Job paying £28,000, and £800 from selling crafts</td><td><b class="v-no">No</b></td><td>£0. It's under the £1,000 trading allowance.</td></tr><tr><td>Job paying £28,000, and £1,500 from freelancing</td><td><b class="v-yes">Yes</b></td><td>£100. That's 20% of the £500 above the allowance.</td></tr><tr><td>Job paying £28,000, and £4,000 from a side business with £1,500 of costs</td><td><b class="v-yes">Yes</b></td><td>£500. That's 20% of the £2,500 profit.</td></tr><tr><td>Job paying £28,000, and two side hustles that brought in £700 and £600</td><td><b class="v-yes">Yes</b></td><td>£60. The £1,000 covers both together, so £300 is taxed.</td></tr><tr><td>No job, and £9,000 from self-employment</td><td><b class="v-yes">Yes</b></td><td>£0. It's under the £12,570 personal allowance, but you still file.</td></tr><tr><td>Job paying £28,000, and £1,500 from selling your own old clothes and furniture</td><td><b class="v-no">Usually no</b></td><td>Usually £0, if you sold them for less than you paid.</td></tr><tr><td>Job paying £28,000, and £1,800 in rent</td><td><b class="v-maybe">Tell HMRC</b></td><td>£160. That's 20% of the £800 above the £1,000 property allowance. HMRC can often collect it through your tax code.</td></tr><tr><td>Job paying £28,000, and £900 of savings interest</td><td><b class="v-no">No</b></td><td>£0. It's inside the £1,000 savings allowance for basic-rate taxpayers.</td></tr><tr><td>Two jobs, both taxed through PAYE</td><td><b class="v-no">No</b></td><td>Already taken from your wages.</td></tr><tr><td>Job paying £110,000 and no other income</td><td><b class="v-no">No</b></td><td>Already taken from your wages.</td></tr></tbody></table></div>
+<p style="font-size:14px;color:var(--soft);margin:10px 0 0">For someone in England, Wales or Northern Ireland with no other income or costs than shown. The amounts are Income Tax. No Class 4 National Insurance is due on any of these profits, but student loan repayments can be extra. Scottish income tax rates are different, but the rules on who files are the same. If HMRC has sent you a notice to file, you must file whatever the table says, unless HMRC agrees to cancel it.</p>
 </div>
 
 <div class="card">
